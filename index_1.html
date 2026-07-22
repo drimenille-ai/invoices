@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator - Andrielle Menille</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f3f0 0%, #faf8f6 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: #2c2c2a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: #7C2D2D;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 28px;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #849CA8;
+        }
+
+        .form-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d4d2c8;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #BE7A6A;
+            box-shadow: 0 0 0 3px rgba(190, 122, 106, 0.1);
+        }
+
+        .stripe-container {
+            position: relative;
+        }
+
+        .toggle-visibility {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #849CA8;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stripe-hint {
+            font-size: 12px;
+            color: #849CA8;
+            margin-top: 6px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #7C2D2D;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #5a2121;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(124, 45, 45, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #7C2D2D;
+            border: 1px solid #7C2D2D;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(124, 45, 45, 0.05);
+        }
+
+        .hint-box {
+            background: #f5f3f0;
+            border-left: 3px solid #BE7A6A;
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Invoice Preview Styles */
+        .invoice-container {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            margin-bottom: 2rem;
+            page-break-after: avoid;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #BE7A6A;
+        }
+
+        .invoice-branding {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .invoice-logo {
+            width: 50px;
+            height: 50px;
+            background: #7C2D2D;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .invoice-company {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .invoice-company .name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #7C2D2D;
+        }
+
+        .invoice-company .subtitle {
+            font-size: 12px;
+            color: #849CA8;
+        }
+
+        .invoice-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #7C2D2D;
+        }
+
+        .invoice-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e8e6e1;
+        }
+
+        .detail-section h3 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-section p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .invoice-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e8e6e1;
+        }
+
+        @media (max-width: 640px) {
+            .invoice-meta {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .meta-item {
+            font-size: 12px;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            color: #555;
+            font-size: 13px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        thead {
+            border-bottom: 2px solid #7C2D2D;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 0;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px 0;
+            border-bottom: 1px solid #e8e6e1;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .invoice-total {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        .total-box {
+            width: 200px;
+            border-top: 2px solid #7C2D2D;
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .total-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .total-amount {
+            font-weight: 600;
+            color: #7C2D2D;
+            font-size: 18px;
+        }
+
+        .invoice-footer {
+            border-top: 1px solid #e8e6e1;
+            padding-top: 2rem;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .payment-method {
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-method h4 {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .payment-method p {
+            margin: 2px 0;
+            font-size: 12px;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf {
+            background: #BE7A6A;
+            color: #fff;
+        }
+
+        .btn-pdf:hover {
+            background: #a86858;
+        }
+
+        .btn-stripe {
+            background: #007AFF;
+            color: #fff;
+        }
+
+        .btn-stripe:hover {
+            background: #0051d5;
+        }
+
+        .btn-zelle {
+            background: #849CA8;
+            color: #fff;
+        }
+
+        .btn-zelle:hover {
+            background: #6b7e89;
+        }
+
+        .btn-back {
+            background: transparent;
+            color: #7C2D2D;
+            border: 1px solid #d4d2c8;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-back:hover {
+            background: #f5f3f0;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .preview-actions, .btn-back {
+                display: none;
+            }
+        }
+
+        .alert {
+            background: #fce8e8;
+            border-left: 3px solid #e24b4a;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #991f1f;
+            margin-bottom: 1rem;
+        }
+
+        .success {
+            background: #eaf3de;
+            border-left: 3px solid #639922;
+            color: #27500a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Form Section -->
+        <div id="formSection">
+            <div class="header">
+                <div class="logo-circle">AM</div>
+                <h1>Invoice Generator</h1>
+                <p class="subtitle">Andrielle Menille Consulting & Preparation LLC</p>
+            </div>
+
+            <div class="form-container">
+                <form id="invoiceForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">Client Name *</label>
+                            <input type="text" id="clientName" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount (USD) *</label>
+                            <input type="number" id="amount" placeholder="0.00" step="0.01" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Service Description *</label>
+                        <input type="text" id="service" placeholder="Ex: I-485 Document Preparation, Translation, etc." required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="paymentTerms">Payment Terms</label>
+                            <select id="paymentTerms">
+                                <option value="à vista">Due Immediately</option>
+                                <option value="dias">Due in Days</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="daysGroup" style="display: none;">
+                            <label for="daysUntilDue">Days Until Due</label>
+                            <input type="number" id="daysUntilDue" min="1" max="90" value="5">
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid #e8e6e1; padding-top: 1.5rem; margin-top: 1.5rem;">
+                        <h3 style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 1rem;">Payment Information</h3>
+                        
+                        <div style="background: #f5f3f0; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <p style="font-size: 13px; color: #666; margin-bottom: 0;">Add your payment methods so clients can pay you</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zelleEmail">Zelle Email/Phone</label>
+                            <input type="text" id="zelleEmail" placeholder="andrielle@menilleconsulting.com" value="andrielle@menilleconsulting.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="zelleBank">Zelle Bank Name</label>
+                            <input type="text" id="zelleBank" placeholder="Bank of America" value="Bank of America">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stripeKey">Stripe Publishable Key (Optional)</label>
+                        <div class="stripe-container">
+                            <input type="password" id="stripeKey" placeholder="pk_live_...">
+                            <button type="button" class="toggle-visibility" id="toggleStripe">👁</button>
+                        </div>
+                        <p class="stripe-hint">🔒 Your key stays in your browser. Never sent to any server.</p>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn-primary">Preview Invoice</button>
+                    </div>
+
+                    <div class="hint-box">
+                        💡 <strong>Tip:</strong> Fill all required fields (*) to generate your invoice. You can add your Stripe key later — it's optional and stays safe in your browser.
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div id="previewSection" class="hidden">
+            <button class="btn-action btn-back" onclick="goBackToForm()">← Back to Form</button>
+
+            <div id="invoicePreview" class="invoice-container">
+                <!-- Invoice will be generated here -->
+            </div>
+
+            <div class="preview-actions">
+                <button class="btn-action btn-pdf" onclick="downloadPDF()">📥 Download PDF</button>
+                <button class="btn-action btn-stripe" id="stripeBtn" style="display: none;" onclick="payWithStripe()">💳 Pay with Stripe</button>
+                <button class="btn-action btn-zelle" onclick="copyZelleInfo()">🏦 Copy Zelle Info</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const COMPANY = {
+            name: 'Andrielle Menille Consulting & Preparation LLC',
+            address: '9910 Janette Ln, Clermont, FL 34711',
+            email: 'contato@menilleconsulting.com',
+            phone: '(689) 335-8425',
+            website: 'https://menilleconsultings.com/',
+            zelleEmail: 'andrielle@menilleconsulting.com',
+            zelleBank: 'Bank of America'
+        };
+
+        let currentInvoice = null;
+
+        // Form submission
+        document.getElementById('invoiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const clientName = document.getElementById('clientName').value.trim();
+            const service = document.getElementById('service').value.trim();
+            const amount = document.getElementById('amount').value.trim();
+            const paymentTerms = document.getElementById('paymentTerms').value;
+            const daysUntilDue = document.getElementById('daysUntilDue').value;
+            const stripeKey = document.getElementById('stripeKey').value.trim();
+            const zelleEmail = document.getElementById('zelleEmail').value.trim();
+            const zelleBank = document.getElementById('zelleBank').value.trim();
+
+            if (!clientName || !service || !amount) {
+                showAlert('Please fill in all required fields (*)', false);
+                return;
+            }
+
+            currentInvoice = {
+                id: `INV-${Date.now()}`,
+                clientName,
+                service,
+                amount: parseFloat(amount).toFixed(2),
+                paymentTerms,
+                daysUntilDue: parseInt(daysUntilDue) || 5,
+                stripeKey,
+                zelleEmail,
+                zelleBank,
+                issueDate: new Date().toLocaleDateString('en-US'),
+                dueDate: getDueDate(paymentTerms, daysUntilDue)
+            };
+
+            generatePreview();
+            document.getElementById('formSection').classList.add('hidden');
+            document.getElementById('previewSection').classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            if (stripeKey) {
+                document.getElementById('stripeBtn').style.display = 'inline-block';
+            }
+        });
+
+        // Payment terms toggle
+        document.getElementById('paymentTerms').addEventListener('change', function() {
+            const daysGroup = document.getElementById('daysGroup');
+            if (this.value === 'dias') {
+                daysGroup.style.display = 'block';
+            } else {
+                daysGroup.style.display = 'none';
+            }
+        });
+
+        // Stripe key visibility toggle
+        document.getElementById('toggleStripe').addEventListener('click', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('stripeKey');
+            if (input.type === 'password') {
+                input.type = 'text';
+                this.textContent = '🔒';
+            } else {
+                input.type = 'password';
+                this.textContent = '👁';
+            }
+        });
+
+        function getDueDate(paymentTerms, daysUntilDue) {
+            if (paymentTerms === 'à vista') return 'Due immediately';
+            const date = new Date();
+            date.setDate(date.getDate() + parseInt(daysUntilDue));
+            return date.toLocaleDateString('en-US');
+        }
+
+        function generatePreview() {
+            const html = `
+                <div class="invoice-header">
+                    <div class="invoice-branding">
+                        <div class="invoice-logo">AM</div>
+                        <div class="invoice-company">
+                            <div class="name">Andrielle Menille</div>
+                            <div class="subtitle">Consulting & Preparation LLC</div>
+                        </div>
+                    </div>
+                    <div class="invoice-title">INVOICE</div>
+                </div>
+
+                <div class="invoice-details">
+                    <div class="detail-section">
+                        <h3>From</h3>
+                        <p>${COMPANY.name}</p>
+                        <p>${COMPANY.address}</p>
+                        <p>${COMPANY.email}</p>
+                        <p>${COMPANY.phone}</p>
+                    </div>
+                    <div class="detail-section">
+                        <h3>Bill To</h3>
+                        <p>${currentInvoice.clientName}</p>
+                    </div>
+                </div>
+
+                <div class="invoice-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Invoice #</div>
+                        <div class="meta-value">${currentInvoice.id}</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Issue Date</div>
+                        <div class="meta-value">${currentInvoice.issueDate}</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Due Date</div>
+                        <div class="meta-value">${currentInvoice.dueDate}</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Terms</div>
+                        <div class="meta-value">${currentInvoice.paymentTerms === 'à vista' ? 'Immediate' : currentInvoice.daysUntilDue + ' days'}</div>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th class="text-right">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>${currentInvoice.service}</td>
+                            <td class="text-right">$${currentInvoice.amount}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="invoice-total">
+                    <div class="total-box">
+                        <span class="total-label">Total</span>
+                        <span class="total-amount">$${currentInvoice.amount}</span>
+                    </div>
+                </div>
+
+                <div class="invoice-footer">
+                    <div class="payment-method">
+                        <h4>Payment Methods</h4>
+                        <p><strong>Zelle Transfer</strong></p>
+                        <p>${currentInvoice.zelleEmail}</p>
+                        <p>${currentInvoice.zelleBank}</p>
+                    </div>
+                    <p style="font-size: 11px; color: #999;">Thank you for your business. Contact us at ${COMPANY.email} or ${COMPANY.phone} for questions.</p>
+                </div>
+            `;
+
+            document.getElementById('invoicePreview').innerHTML = html;
+        }
+
+        function goBackToForm() {
+            document.getElementById('previewSection').classList.add('hidden');
+            document.getElementById('formSection').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('invoicePreview');
+            const opt = {
+                margin: 10,
+                filename: `${currentInvoice.id}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function payWithStripe() {
+            if (!currentInvoice.stripeKey) {
+                showAlert('Stripe key not configured', false);
+                return;
+            }
+
+            const amount = Math.round(parseFloat(currentInvoice.amount) * 100);
+            const description = `${currentInvoice.service} - ${currentInvoice.clientName}`;
+            const stripeLink = `https://checkout.stripe.com/pay/${currentInvoice.stripeKey}?amount=${amount}&currency=usd&description=${encodeURIComponent(description)}`;
+            
+            window.open(stripeLink, '_blank');
+        }
+
+        function copyZelleInfo() {
+            const info = `Zelle Payment\n\nEmail: ${currentInvoice.zelleEmail}\nBank: ${currentInvoice.zelleBank}\n\nAmount: $${currentInvoice.amount}\n\nInvoice: ${currentInvoice.id}`;
+            navigator.clipboard.writeText(info).then(() => {
+                showAlert('Zelle information copied to clipboard!', true);
+            }).catch(() => {
+                alert(info);
+            });
+        }
+
+        function showAlert(message, success = false) {
+            const alert = document.createElement('div');
+            alert.className = `alert ${success ? 'success' : ''}`;
+            alert.textContent = message;
+            document.body.insertBefore(alert, document.body.firstChild);
+            
+            setTimeout(() => alert.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
