@@ -1,0 +1,238 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Comercial 1.3</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Comercial</b></span><a href="../com.html">← Trilha Comercial</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../com.html">Guia Comercial</a><a href="../v/video-1.3-mudanca-status-turista-para-estudante-f1.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">1.3 · Mudança de status de turista para estudante (B-1/B-2 → F-1): I-539, I-20 e SEVIS</h1>
+<div class="chips"><span class="chip k">Comercial</span><span class="chip">Vídeo de 13 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 1.3 (13 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Explicar a mudança de status de B-1/B-2 para F-1 e o papel do I-20, do SEVIS e da taxa I-901.</li>
+<li>Aplicar a regra de ouro: o turista não pode começar a estudar antes da aprovação.</li>
+<li>Entender os pontos sensíveis: manter o status até a decisão, a data de início do programa (I-20 adiado) e a intenção pré-concebida.</li>
+<li>Montar o pacote e informar prazo estimado e taxas (I-539, SEVIS e premium).</li>
+<li>Apresentar ao cliente os dois caminhos (mudança de status nos EUA x visto F-1 no consulado) com vantagens e riscos, sem decidir por ele.</li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Admissão legal como B-1 ou B-2 e status mantido até o pedido. (base citada pelo PM: INA 248 e 8 CFR 248.1) <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> I-539 recebido antes do vencimento do I-94; atraso só excepcionalmente, a critério do USCIS. (base citada pelo PM: 8 CFR 248.1) <span class="tag chk">CONFERIR</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Visitante B não pode iniciar o curso antes da aprovação da mudança para F-1; iniciar antes é violação de status. (base citada pelo PM: 8 CFR 214.2(b) e 8 CFR 248.1) <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> I-20 válido, emitido por escola certificada pelo SEVP e assinado pelo DSO e pelo aluno. (base citada pelo PM: 8 CFR 214.2(f)) <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag src">FONTE DIFERENTE DO PM: ICE/SEVP</span> Taxa SEVIS I-901 paga antes do envio. <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Estudo em tempo integral; recursos financeiros suficientes (em regra, pelo menos o valor do I-20 para o primeiro ano); residência no exterior que não pretende abandonar. (base citada pelo PM: INA 101(a)(15)(F)) <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag chk">CONFERIR NO PM</span> Intenção na entrada: análise de intenção pré-concebida e de eventual declaração falsa (PM, Vol. 8, Parte J). A "regra dos 90 dias" é do Departamento de Estado. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></li>
+<li><span class="tag chk">CONFERIR</span> Visto B-2 com anotação de "estudante em potencial" (prospective student): existe como possibilidade consular e muda a análise de intenção. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><span class="tag chk">CONFERIR NO PM — ponto crítico</span> Manutenção de status até a decisão e regra sobre o intervalo entre o vencimento do I-94 e os 30 dias antes do início do programa (extensão "ponte"/bridge): confirmar a orientação vigente.</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Tratamento de I-20 com data de início vencida e de I-20 atualizado pela escola durante o pedido.</li>
+<li><strong>Não podem mudar, em regra:</strong> entrada pelo Visa Waiver/ESTA; trânsito (C); tripulante (D); entrada sem inspeção. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Dependentes (F-2):</strong> cônjuge e filhos solteiros menores de 21 anos, com I-20 próprio e I-539A. <span class="tag chk">CONFERIR NO PM</span></li>
+</ul>
+<h3>Comparativo dos dois caminhos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Mudança de status nos EUA (I-539)</th>
+<th>Visto F-1 no consulado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fonte</td>
+<td><span class="tag pm">REGRA OFICIAL – PM</span> Vol. 2, Parte A <span class="tag chk">CONFERIR</span></td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></td>
+</tr>
+<tr>
+<td>Viagem</td>
+<td>Não precisa sair</td>
+<td>Precisa sair antes do vencimento do I-94</td>
+</tr>
+<tr>
+<td>Prazo</td>
+<td>~9 meses (80% dos casos, consulta de nov/2026); premium ~30 dias <span class="tag chk">CONFERIR</span></td>
+<td><span class="tag fill">PREENCHER: tempo de agendamento no consulado, conferido no site do Departamento de Estado</span></td>
+</tr>
+<tr>
+<td>Pode estudar durante a espera?</td>
+<td>Não</td>
+<td>Não (só após entrar como F-1)</td>
+</tr>
+<tr>
+<td>Custos</td>
+<td>I-539 + SEVIS (+ I-907 opcional)</td>
+<td>SEVIS + taxa consular <span class="tag fill">PREENCHER valor atual no site do Departamento de Estado</span> + eventuais taxas criadas pela lei H.R. 1 de 2025 <span class="tag chk">CONFERIR</span> + viagem</td>
+</tr>
+<tr>
+<td>Resultado se aprovado</td>
+<td>Status F-1, sem visto (para viajar e voltar, precisará do visto)</td>
+<td>Visto F-1 no passaporte e admissão como F-1</td>
+</tr>
+<tr>
+<td>Principais riscos</td>
+<td>Lacuna de status; I-20 vencido; análise da intenção; negativa com I-94 vencido = presença ilegal e risco de NTA</td>
+<td>Negativa do visto (vínculos, intenção); análise da intenção anterior; regras de entrevista e de local de pedido alteradas em 2025 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>Quem decide</td>
+<td>Cliente + advogado <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+<td>Cliente + advogado <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span><br />
+- <strong>I-539 – Mudança de status (ex.: B-2 → F-1): ~9 meses em 80% dos casos</strong> (dado informado pela Dri, consulta oficial na semana de 23 a 28/11/2026).<br />
+- <strong>Premium (I-907) do I-539 para mudança para F/J/M:</strong> 30 dias. <span class="tag chk">CONFERIR</span> O premium acelera só a decisão deste formulário; não garante aprovação. Conferir quando a contagem começa (por exemplo, se depende da biometria). <span class="tag chk">CONFERIR</span><br />
+- <strong>Caminho consular:</strong> <span class="tag fill">PREENCHER: tempo de espera de agendamento do consulado, consultado no site oficial do Departamento de Estado, com data da consulta.</span> <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span><br />
+- <span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é estimativa, não promessa. Sempre informar que pode haver RFE e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-539</td>
+<td>Mudança de status B-1/B-2 → F-1</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>SEVIS I-901</td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: ICE/SEVP – DHS</span> Estudante F-1</td>
+<td>US$ 350</td>
+<td>Pago <strong>antes</strong> de enviar a mudança de status para F-1 ou de ir à entrevista consular <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Premium do I-539 (só F/J/M)</td>
+<td>US$ 1.965</td>
+<td>Valores de 26/02/2024. Pode ter havido reajuste por inflação em 2026 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>Taxa consular do visto F-1</td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></td>
+<td><span class="tag fill">PREENCHER valor atual no site do Departamento de Estado</span></td>
+<td>A lei H.R. 1 (2025) criou taxas adicionais ligadas a vistos <span class="tag chk">CONFERIR</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>Fatores discricionários (alerta de 19/08/2025):</strong> em extensão e mudança de status, o USCIS pode considerar, por exemplo, pedidos anteriores de parole e envolvimento com organizações antiamericanas ou terroristas (PM Vol. 2, Parte A, Cap. 4 e Parte F, Cap. 8; Vol. 1, Parte E, Cap. 8) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span>.</li>
+<li><strong>Regra dos 90 dias:</strong> o PM retirou do Vol. 8 todas as referências à regra dos 90 dias do Departamento de Estado (atualização técnica de 16/07/2021) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span>. Isso confirma que ela é regra consular, e não do PM. A intenção na entrada continua relevante.</li>
+<li><strong>RFE comum:</strong> I-20 com data de início já vencida; prova financeira abaixo do valor do I-20; explicação fraca sobre a mudança de planos; prova de manutenção de status até a decisão <span class="tag chk">CONFERIR NO PM</span>; comprovante SEVIS ausente ou com número diferente.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> início do curso antes da aprovação; intenção pré-concebida ou declaração falsa; lacuna de status; pedido recebido depois do vencimento do I-94; entrada pelo Visa Waiver; recursos insuficientes; trabalho não autorizado; falta à biometria; saída dos EUA com o pedido pendente (abandono).</li>
+<li><strong>Consequências de uma negativa:</strong> o cliente não pode estudar como F-1; a escola encerra ou ajusta o registro no SEVIS; se o I-94 já venceu, presença ilegal em regra a partir do dia seguinte à negativa <span class="tag chk">CONFERIR NO PM</span>; visto cancelado por permanência além do prazo <span class="tag chk">CONFERIR NO PM</span>; risco de NTA pelo memorando do USCIS de 2025 <span class="tag chk">CONFERIR: fonte diferente do PM</span>; dificuldade em pedir o visto F-1 depois.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> I-20 emitido ou matrícula feita antes da viagem; pedido poucos dias ou semanas depois da entrada; cliente que já começou a estudar; trabalho; I-94 vencido ou vencendo; escolha entre os dois caminhos; qualquer overstay anterior; visto negado antes; dependente que quer estudar em tempo integral; cliente que precisa viajar com o pedido pendente.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Você só pode começar o curso depois da aprovação da mudança de status."</td>
+<td>"Pode começar as aulas com o protocolo."</td>
+</tr>
+<tr>
+<td>"A estimativa oficial hoje é de cerca de 9 meses; pode haver RFE, e a escola pode precisar adiar a data do seu I-20."</td>
+<td>"Sai antes do início das aulas."</td>
+</tr>
+<tr>
+<td>"O premium acelera a decisão, mas não garante aprovação."</td>
+<td>"Pagando o premium, aprova em 30 dias."</td>
+</tr>
+<tr>
+<td>"Existem dois caminhos, com vantagens e riscos; a escolha é sua, com o advogado."</td>
+<td>"O melhor é ir ao consulado, é rapidinho."</td>
+</tr>
+<tr>
+<td>"A 'regra dos 90 dias' é do Departamento de Estado; o USCIS analisa a intenção caso a caso."</td>
+<td>"Passou de 90 dias, não tem problema nenhum."</td>
+</tr>
+<tr>
+<td>"Se aprovado aqui, você terá o status F-1, mas não o visto; para viajar e voltar, precisará do visto no consulado."</td>
+<td>"Aprovou, pode viajar e voltar quando quiser."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>O cliente quer começar as aulas enquanto aguarda a decisão, "só para não perder o semestre". Pode? <strong>Resposta:</strong> Não. O visitante B não pode iniciar o curso antes da aprovação; iniciar é violação de status e, em regra, leva à negativa.</li>
+<li>A taxa SEVIS I-901 é paga antes ou depois do envio do I-539? A quem? <strong>Resposta:</strong> Antes do envio, ao SEVP/ICE (não ao USCIS), e o comprovante vai no pacote.</li>
+<li>A "regra dos 90 dias" é do Policy Manual? <strong>Resposta:</strong> Não. É uma orientação do Departamento de Estado para os consulados. O USCIS analisa a intenção na entrada caso a caso.</li>
+<li>Cite uma vantagem e dois riscos do caminho consular. <strong>Resposta:</strong> Vantagem: entra já como estudante, com o visto no passaporte. Riscos (dois entre): custo e tempo da viagem; espera por agendamento; negativa do visto por vínculos ou intenção; análise da intenção na entrada anterior. A escolha é do cliente com o advogado.</li>
+<li>A decisão não saiu e a data de início do I-20 vai passar. O que fazer? <strong>Resposta:</strong> O aluno não pode começar. Combinar com a escola o adiamento da data e a emissão de I-20 atualizado, guardar e enviar ao USCIS quando necessário; se houver dúvida sobre manutenção de status, <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+</ol></article>
+<nav class="pager"><a href="video-1.2-extensao-turista-b1-b2-i539.html"><small>← Anterior · 1.2</small>Extensão de permanência de turista (B-1/B-2) pelo Formulário I-539</a><a class="next" href="video-2.1-visto-t-elegibilidade.html"><small>Próximo · 2.1 →</small>Visto T: elegibilidade e provas</a></nav></main></body></html>

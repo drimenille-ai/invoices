@@ -1,0 +1,293 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Comercial 4.1</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Comercial</b></span><a href="../com.html">← Trilha Comercial</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../com.html">Guia Comercial</a><a href="../v/video-4.1-green-card-familiar-visao-geral.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">4.1 · Green card familiar: visão geral</h1>
+<div class="chips"><span class="chip k">Comercial</span><span class="chip">Vídeo de 14 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 4.1 (14 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Diferenciar os <strong>parentes imediatos</strong> das <strong>categorias de preferência</strong> (F1, F2A, F2B, F3, F4) e saber quem pode peticionar cada uma (cidadão x residente permanente).</li>
+<li>Entender o papel do <strong>I-130</strong> e do <strong>I-130A</strong>, o conceito de <strong>data de prioridade</strong> e para que serve o <strong>Visa Bulletin</strong>.</li>
+<li>Comparar os dois caminhos, <strong>ajuste de status (I-485)</strong> e <strong>processo consular</strong>, com vantagens e riscos de cada um.</li>
+<li>Reconhecer o ponto crítico para brasileiros: a exigência de <strong>inspeção e admissão (ou parole)</strong> para ajustar, os impedimentos da <strong>245(c)</strong> e a exceção da <strong>245(i)</strong>.</li>
+<li>Saber quando parar e <strong>levar o caso ao advogado</strong>.</li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<p><strong>Parentes imediatos (sem limite anual de vistos)</strong> <span class="tag pm">REGRA OFICIAL – PM</span> (base citada pelo PM: INA 201(b)(2)(A)(i)) <span class="tag chk">CONFERIR</span><br />
+- Cônjuge de cidadão americano.<br />
+- Filho(a) solteiro(a) menor de 21 anos de cidadão americano.<br />
+- Pai ou mãe de cidadão americano com 21 anos ou mais.</p>
+<p><strong>Categorias de preferência familiar (com limite anual e fila)</strong> <span class="tag pm">REGRA OFICIAL – PM</span> (base citada pelo PM: INA 203(a)) <span class="tag chk">CONFERIR</span></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Beneficiário</th>
+<th>Quem peticiona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Filho(a) solteiro(a), 21 anos ou mais</td>
+<td>Cidadão americano</td>
+</tr>
+<tr>
+<td>F2A</td>
+<td>Cônjuge e filho(a) solteiro(a) menor de 21 anos</td>
+<td>Residente permanente</td>
+</tr>
+<tr>
+<td>F2B</td>
+<td>Filho(a) solteiro(a), 21 anos ou mais</td>
+<td>Residente permanente</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Filho(a) casado(a)</td>
+<td>Cidadão americano</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Irmão ou irmã</td>
+<td>Cidadão americano com 21 anos ou mais</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Residente permanente NÃO peticiona:</strong> pais, irmãos, filhos casados. <span class="tag pm">REGRA OFICIAL – PM</span></li>
+<li><strong>Definição de "filho" para imigração</strong> (enteado, adotado, filho nascido fora do casamento): tem regras próprias de idade e de data do casamento ou da adoção. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Conversão automática de categoria:</strong> naturalização do peticionário (F2A → parente imediato; F2B → F1), casamento do beneficiário (F1 → F3; F2B → sem categoria), aniversário de 21 anos (parente imediato → F1; F2A → F2B, salvo proteção da CSPA). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>CSPA (Lei de Proteção do Status da Criança):</strong> pode "congelar" a idade do filho para fins de categoria. Cálculo técnico. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Viúvo(a) de cidadão</strong> (petição própria, I-360): fora do escopo deste vídeo. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+</ul>
+<p><strong>Ajuste de status pela INA 245(a)</strong> <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM – Vol. 7, Parte B</span><br />
+- Ter sido <strong>inspecionado e admitido ou ter recebido parole</strong> nos EUA.<br />
+- Ser elegível a um visto de imigrante e ser <strong>admissível</strong> (ou ter perdão aprovado).<br />
+- Ter <strong>visto imediatamente disponível</strong> na data do protocolo (parente imediato: sempre; preferência: data de prioridade disponível pelo Visa Bulletin).<br />
+- Não estar impedido pela <strong>INA 245(c)</strong>.</p>
+<p><strong>Impedimentos da INA 245(c)</strong> (exemplos) <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span><br />
+- Trabalho sem autorização; estar sem status na data do protocolo; não ter mantido status contínuo desde a entrada; violação dos termos do visto de não-imigrante.<br />
+- <strong>Parentes imediatos:</strong> isentos de parte desses impedimentos (por exemplo, overstay e trabalho sem autorização), desde que tenham sido admitidos ou recebido parole. <span class="tag chk">CONFERIR NO PM quais incisos</span><br />
+- <strong>Categorias de preferência (F1, F2A, F2B, F3, F4):</strong> os impedimentos se aplicam. <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Exceção da INA 245(i)</strong> <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM – Vol. 7, Parte C</span><br />
+- Beneficiário (principal ou, em certos casos, derivado) de petição de imigrante ou certificação de trabalho protocolada <strong>até 30/04/2001</strong>, que fosse aprovável quando protocolada. <span class="tag chk">CONFERIR NO PM</span><br />
+- Se a petição ou certificação foi protocolada depois de 14/01/1998, é preciso provar <strong>presença física nos EUA em 21/12/2000</strong>. <span class="tag chk">CONFERIR NO PM</span><br />
+- Exige o suplemento do I-485 próprio da 245(i) e o pagamento de um valor adicional. <span class="tag fill">PREENCHER valor atual no G-1055</span><br />
+- Permite ajustar apesar da entrada sem inspeção e dos impedimentos da 245(c), mas <strong>não</strong> apaga outras causas de inadmissibilidade. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></p>
+<p><strong>Barreiras por presença ilegal (relevantes para quem cogita o processo consular)</strong> (base citada pelo PM: INA 212(a)(9)(B) e 212(a)(9)(C)) <span class="tag chk">CONFERIR NO PM</span><br />
+- Mais de 180 dias e menos de 1 ano de presença ilegal, seguidos de saída: barreira de 3 anos.<br />
+- 1 ano ou mais de presença ilegal, seguido de saída: barreira de 10 anos.<br />
+- Reentrada ou tentativa de reentrada sem inspeção depois de mais de 1 ano de presença ilegal, ou depois de deportação: barreira "permanente". <span class="tag adv">LEVAR AO ADVOGADO</span><br />
+- Perdão provisório (I-601A) existe para alguns casos. Fonte de política: PM, Vol. 9 [parte a confirmar]. <span class="tag adv">LEVAR AO ADVOGADO</span></p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li>
+<p><strong>I-130 – parente imediato (cônjuge, filho, pai/mãe de cidadão):</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>I-130 – categorias de preferência (F1, F2A, F2B, F3, F4):</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>I-485 – ajuste com base familiar:</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>Espera por visto nas categorias de preferência:</strong> depende do Visa Bulletin do mês. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado – Visa Bulletin</span>. Não informar estimativa de anos sem consultar o boletim vigente.</p>
+</li>
+</ul>
+<p><strong>Prática de mercado obrigatória no discurso:</strong> prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-130</td>
+<td>Petição familiar</td>
+<td>US$ 675 (papel) / US$ 625 (online)</td>
+<td></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole, reentry permit)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-864 / I-693</td>
+<td>Declaração de sustento / exame médico</td>
+<td>Sem taxa do USCIS</td>
+<td>Médico civil credenciado cobra à parte</td>
+</tr>
+<tr>
+<td>USCIS Immigrant Fee</td>
+<td>Emissão do green card após visto de imigrante consular</td>
+<td>US$ 235 <span class="tag chk">CONFERIR</span></td>
+<td>Pago ao USCIS depois da emissão do visto</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Suplemento da 245(i):</strong> <span class="tag fill">PREENCHER valor atual no G-1055</span></li>
+<li><strong>I-601A (perdão provisório):</strong> <span class="tag fill">PREENCHER valor atual no G-1055</span></li>
+<li><strong>Taxas consulares (processamento do visto de imigrante e da declaração de sustento no Departamento de Estado):</strong> <span class="tag fill">PREENCHER valor atual</span> <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></li>
+</ul>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>Status U não conta como admissão para o ajuste pela INA 245(a)</strong> (alerta de 03/11/2025, PM Vol. 7, Parte B, Cap. 2, aplicando <em>Sanchez v. Mayorkas</em>) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span>. Quem é U e quer o green card por outro caminho, como uma petição familiar pelo 245(a), não pode usar a concessão do U como admissão. <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>RFE comum:</strong> prova insuficiente do status do peticionário; certidão sem os nomes dos pais ou sem averbações; tradução incompleta ou sem declaração do tradutor; falta de prova da dissolução de casamentos anteriores; prova de vínculo entre irmãos incompleta (F4); I-94 ausente no ajuste.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> parentesco não comprovado; beneficiário inelegível para ajuste (entrada sem inspeção sem 245(i); impedimentos da 245(c) em categoria de preferência); I-485 protocolado sem visto disponível; inadmissibilidade (fraude, antecedentes criminais, presença ilegal, deportação anterior); suspeita de fraude no parentesco. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Consequências de uma negativa:</strong> perda das taxas pagas; fim da autorização de trabalho e do advance parole ligados ao I-485 <span class="tag chk">CONFERIR NO PM</span>; para quem está sem status, risco de NTA e processo de deportação, ampliado pelo memorando de NTA de 2025 <span class="tag chk">CONFERIR – fonte: memorando do USCIS, não o PM</span>; acúmulo de presença ilegal e inadmissibilidade futura. Recurso de I-130 negado: <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+<li><strong>Mudança recente a observar:</strong> em 2025, o USCIS publicou orientações mais rígidas sobre petições familiares e sobre emissão de NTA. <span class="tag chk">CONFERIR – identificar se a fonte é memorando ou atualização do PM e a data</span></li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong></li>
+<li>Entrada sem inspeção (fronteira), mesmo que uma única vez.</li>
+<li>Papel de soltura na fronteira (por exemplo, I-220A ou outro documento de liberação): saber se conta como parole é análise jurídica. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Overstay, trabalho sem autorização ou status perdido em categoria de preferência (especialmente F2A).</li>
+<li>Possível proteção pela 245(i).</li>
+<li>Deportação anterior, saída voluntária, ordem de remoção, processo na corte de imigração.</li>
+<li>Qualquer prisão, acusação ou condenação, no Brasil ou nos EUA.</li>
+<li>Pedido de visto negado anteriormente ou informação falsa em pedido anterior.</li>
+<li>Filho perto dos 21 anos (CSPA) e casos de enteado ou adoção.</li>
+<li>Qualquer cogitação de sair dos EUA para fazer o processo consular.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O I-130 prova o parentesco. Sozinho, ele não dá status, nem trabalho, nem proteção contra deportação."</td>
+<td>"Com o I-130 protocolado você já está legal."</td>
+</tr>
+<tr>
+<td>"Antes de explicar o caminho, preciso entender toda a sua história de entrada e de status nos EUA."</td>
+<td>"Casou com americano, o green card é garantido."</td>
+</tr>
+<tr>
+<td>"Nas categorias de preferência existe fila. Vamos consultar o Visa Bulletin deste mês com você."</td>
+<td>"Em dois anos sai o green card do seu irmão."</td>
+</tr>
+<tr>
+<td>"Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</td>
+<td>"Pode ir ao consulado no Brasil que é rapidinho e você volta."</td>
+</tr>
+<tr>
+<td>"Entrada pela fronteira precisa ser analisada pelo advogado antes de qualquer formulário."</td>
+<td>"Entrou pelo México? Tem a 245(i), dá para resolver."</td>
+</tr>
+<tr>
+<td>"Os valores de referência são estes, mas confirmamos no site do USCIS antes do pagamento."</td>
+<td>"A taxa é sempre essa."</td>
+</tr>
+<tr>
+<td>"Prazo é estimativa. Pode haver RFE, que alonga o processo, e o pedido pode ser negado."</td>
+<td>"Em seis meses está tudo pronto."</td>
+</tr>
+<tr>
+<td>"Seu cônjuge tem green card? Então a categoria é outra, e o seu status atual faz muita diferença."</td>
+<td>"Residente ou cidadão, tanto faz."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais são as três situações de parente imediato? <strong>Resposta:</strong> cônjuge de cidadão americano; filho(a) solteiro(a) menor de 21 anos de cidadão; pai ou mãe de cidadão com 21 anos ou mais.</li>
+<li>Um residente permanente pode peticionar o irmão? <strong>Resposta:</strong> Não. Irmãos (F4) só podem ser peticionados por cidadão americano com 21 anos ou mais.</li>
+<li>O I-130 aprovado dá status ou permissão de trabalho ao beneficiário? <strong>Resposta:</strong> Não. Ele só reconhece o parentesco e o direito de peticionar; status vem do green card (ajuste ou visto consular).</li>
+<li>A esposa de um residente permanente entrou como turista, ficou além do prazo e quer ajustar aqui. Qual é a regra geral? <strong>Resposta:</strong> Em regra, não pode ajustar: ela está na F2A, e os impedimentos da 245(c) se aplicam às categorias de preferência, salvo proteção pela 245(i). <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li>O que é a data de prioridade e onde se acompanha a fila? <strong>Resposta:</strong> Em regra, é a data em que o USCIS recebeu o I-130 corretamente protocolado; a fila é acompanhada no Visa Bulletin mensal do Departamento de Estado.</li>
+</ol></article>
+<nav class="pager"><a href="video-3.3-sijs-jovens-especiais.html"><small>← Anterior · 3.3</small>SIJS: jovens imigrantes especiais (Special Immigrant Juvenile)</a><a class="next" href="video-4.2-green-card-casamento-cidadao.html"><small>Próximo · 4.2 →</small>Green card por casamento com cidadão americano</a></nav></main></body></html>

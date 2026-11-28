@@ -1,0 +1,216 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Prep Work &amp; Case 8.3</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Prep Work & Case</b></span><a href="../case.html">← Trilha Prep Work & Case</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../case.html">Guia Prep Work & Case</a><a href="../v/video-8.3-lawyer-referral-nao-imigratorios-codigo-do-comercial.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">8.3 · Lawyer Referral: casos não imigratórios e o Código do Comercial</h1>
+<div class="chips"><span class="chip k">Prep Work & Case</span><span class="chip">Vídeo de 13 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 8.3 (13 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Explicar por que acidentes, mordidas, quedas, acidentes de trabalho e multas de trânsito estão fora do PM (leis estaduais) e por que o encaminhamento deve ser rápido (existem prazos legais).</li>
+<li>Reconhecer onde o PM toca esses temas: o bom caráter moral na naturalização (trânsito, DUI, mandados pendentes).</li>
+<li>Preencher a ficha de triagem com dados objetivos, datas e documentos, sem opinião nem diagnóstico.</li>
+<li>Fazer a passagem do caso sem prometer resultado, valor ou prazo.</li>
+<li>Aplicar as quatro regras do Código do Comercial em qualquer atendimento.</li>
+</ul>
+<h3>Mapa dos casos: órgão, PM e triagem</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Órgão responsável</th>
+<th>Por que está fora do PM</th>
+<th>Onde o PM toca</th>
+<th>Perguntas de triagem</th>
+<th>Escalar quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acidente de automóvel</td>
+<td>Tribunais estaduais; negociação com seguradoras <span class="tag src">FONTE DIFERENTE DO PM: lei estadual</span></td>
+<td>Responsabilidade civil, regida por lei estadual</td>
+<td>Se houver DUI, prisão, acusação criminal ou mandado: bom caráter moral (PM, Vol. 12, Parte F) <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Data? Cidade e estado? Relatório policial? Atendimento médico? Falou com seguradora? Assinou algo? Já tem advogado?</td>
+<td>Sempre encaminhar rápido (prazos legais). Seguradora pedindo assinatura ou declaração gravada; acusação criminal ou álcool → urgência alta</td>
+</tr>
+<tr>
+<td>Mordida de cachorro</td>
+<td>Tribunais estaduais; seguradoras; autoridades locais <span class="tag src">FONTE DIFERENTE DO PM: lei estadual/local</span></td>
+<td>Responsabilidade civil e normas locais</td>
+<td>Não há ponto direto <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Data e local? Dono do animal? Atendimento médico? Comunicação à autoridade local? Fotos?</td>
+<td>Sempre encaminhar rápido; lesão em criança ou atendimento médico contínuo → prioridade</td>
+</tr>
+<tr>
+<td>Queda em local público ou estabelecimento</td>
+<td>Tribunais estaduais; seguradoras <span class="tag src">FONTE DIFERENTE DO PM: lei estadual</span></td>
+<td>Responsabilidade civil</td>
+<td>Não há ponto direto <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Data? Local exato? O local registrou? Fotos? Testemunhas? Atendimento médico?</td>
+<td>Sempre encaminhar rápido; documento com prazo ou proposta de acordo → urgência alta</td>
+</tr>
+<tr>
+<td>Acidente de trabalho</td>
+<td>Sistema estadual próprio para acidentes de trabalho <span class="tag src">FONTE DIFERENTE DO PM: lei estadual</span></td>
+<td>Lei trabalhista e de seguro estadual</td>
+<td>Não há ponto direto <span class="tag chk">CONFERIR NO PM</span>; medo do cliente ligado ao status → advogado</td>
+<td>Data? Empresa e função? Avisou o empregador (quando)? Atendimento médico? Recebeu algum formulário?</td>
+<td>Sempre encaminhar rápido; cliente com receio por causa do status → acolher e <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Multa de trânsito</td>
+<td>Cortes de trânsito; leis estaduais e municipais <span class="tag src">FONTE DIFERENTE DO PM: lei estadual/municipal</span></td>
+<td>Infração de trânsito, regida por lei estadual e municipal</td>
+<td>Infrações de trânsito, DUI e mandados pendentes podem afetar o bom caráter moral na naturalização (PM, Vol. 12, Parte F) <span class="tag chk">CONFERIR NO PM</span>; perguntas do N-400 sobre prisões e citações <span class="tag chk">CONFERIR nas instruções do N-400</span> → Trilha 7</td>
+<td>Tipo de infração? Data da audiência ou prazo no papel? Houve prisão, acusação criminal, álcool ou drogas? Já faltou a alguma audiência ou deixou de pagar multa? É cidadão americano?</td>
+<td>Acusação criminal, DUI, prisão, mandado ou audiência perdida → advogado da área <strong>e</strong> advogado de imigração (se não cidadão)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ficha de triagem (modelo)</h3>
+<p><strong>Bloco 1 — Identificação</strong><br />
+- ☐ Nome completo · telefone · e-mail · idioma de preferência · cidade e estado.</p>
+<p><strong>Bloco 2 — O fato</strong><br />
+- ☐ Tipo de caso: ( ) automóvel ( ) mordida ( ) queda ( ) trabalho ( ) trânsito ( ) outro.<br />
+- ☐ Data exata · local (cidade e estado).<br />
+- ☐ Resumo de 3 a 5 linhas <strong>com as palavras do cliente</strong> (sem interpretação).</p>
+<p><strong>Bloco 3 — Datas críticas</strong><br />
+- ☐ Data do ocorrido.<br />
+- ☐ Data de audiência (se houver).<br />
+- ☐ Prazo escrito em qualquer documento recebido (copiar exatamente como está no papel).<br />
+- ☐ Data do último contato com seguradora, empregador ou autoridade.</p>
+<p><strong>Bloco 4 — Documentos que o cliente já tem (foto ou cópia; anotar o que falta)</strong><br />
+- ☐ Relatório policial (número, se houver).<br />
+- ☐ Multa, citação ou aviso do tribunal.<br />
+- ☐ Fotos e vídeos; contatos de testemunhas.<br />
+- ☐ Comprovantes de atendimento médico.<br />
+- ☐ Cartas ou e-mails da seguradora; propostas de acordo.<br />
+- ☐ Documentos do empregador (acidente de trabalho).</p>
+<p><strong>Bloco 5 — Situação jurídica</strong><br />
+- ☐ Já tem advogado? (Se sim: não interferir.)<br />
+- ☐ Assinou algum documento ou deu declaração gravada?<br />
+- ☐ Houve prisão, acusação criminal, álcool, drogas ou mandado? Faltou a alguma audiência?</p>
+<p><strong>Bloco 6 — Situação imigratória (só o necessário)</strong><br />
+- ☐ É cidadão americano? ( ) sim ( ) não.<br />
+- ☐ Se não: tem pedido pendente no USCIS? Planeja pedir naturalização? (Se houver item do Bloco 5 marcado → também <span class="tag adv">LEVAR AO ADVOGADO</span> de imigração.)</p>
+<p><strong>Bloco 7 — Encaminhamento</strong><br />
+- ☐ Autorização do cliente para compartilhar os dados com o advogado parceiro.<br />
+- ☐ Urgência: ( ) alta, mesmo dia ( ) normal, o mais rápido possível <span class="tag fill">PREENCHER: prazos internos definidos pela coordenação</span>.<br />
+- ☐ Enviado para · data e hora · canal oficial · responsável.<br />
+- ☐ Próximo passo comunicado ao cliente (quem vai entrar em contato e por qual canal).</p>
+<h3>Para Prep Work &amp; Case: pontos de atenção e passagem do caso</h3>
+<ul>
+<li>Conferir se a ficha está completa nos Blocos 1 a 3 antes do envio; se faltar documento, <strong>enviar mesmo assim</strong> e anotar o que falta (prazo legal correndo).</li>
+<li>Copiar datas e prazos <strong>exatamente</strong> como estão nos documentos; não calcular prazos legais.</li>
+<li>Se o cliente tiver N-400 em preparação ou pendente na Total Help e surgir citação, prisão, DUI ou mandado: <strong>suspender o envio</strong> e avisar o advogado de imigração → Trilha 7.</li>
+<li>Guardar os documentos do caso não imigratório separados do dossiê imigratório, com acesso restrito (dados de saúde e de status).</li>
+<li>Registrar o encaminhamento: data, hora, canal oficial, advogado que recebeu e confirmação de recebimento.</li>
+</ul>
+<h3>Taxas</h3>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<ul>
+<li><strong>Custos dos casos deste vídeo</strong> (multas, custas judiciais, valores de acordos ou indenizações, honorários): <span class="tag src">FONTE DIFERENTE DO PM: consultar o órgão</span>. Honorários são definidos pelo advogado. Não informar nem estimar valores.</li>
+<li><strong>Se o caso envolver naturalização</strong>, use só a tabela central (seção 7 do guia) <span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span>:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N-400</td>
+<td>Naturalização (cidadania)</td>
+<td>US$ 760 (papel) / US$ 710 (online); taxa reduzida: US$ 380</td>
+<td>Taxa reduzida depende da renda <span class="tag chk">CONFERIR</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tempo de processamento</h3>
+<ul>
+<li><strong>Casos deste vídeo (tribunais estaduais, seguradoras, cortes de trânsito, sistema estadual de acidentes de trabalho):</strong> <span class="tag src">FONTE DIFERENTE DO PM: consultar o órgão</span>. Não estimar prazos de processo nem de prescrição. Diga apenas que <strong>existem prazos legais</strong> e que, por isso, o encaminhamento deve ser rápido.</li>
+<li><strong>Se o caso envolver pedido ao USCIS (ex.: N-400):</strong><blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li><span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é <strong>estimativa</strong>, não promessa. Pode haver RFE (pedido de evidências adicionais), e o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum ligado a estes temas:</strong> <span class="tag mk">PRÁTICA DE MERCADO</span> no N-400, pedido de documentos oficiais sobre prisões, citações e o resultado final de casos (inclusive de trânsito) <span class="tag chk">CONFERIR NO PM, Vol. 12, Parte F</span>; documentos de pagamento de multas ou de baixa de mandados.</li>
+<li><strong>Motivos frequentes de NOID ou negativa ligados a estes temas:</strong> falta de bom caráter moral por DUI, mandados pendentes ou outras infrações <span class="tag chk">CONFERIR NO PM, Vol. 12, Parte F</span>; omissão de prisões ou citações no N-400 <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Consequências:</strong> no caso não imigratório, perder um prazo legal pode significar perder o direito; numa corte de trânsito, deixar de comparecer pode gerar mandado; no N-400, negativa por falta de bom caráter moral e, conforme o caso, risco de NTA (ver vídeo 8.2) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> todo caso deste vídeo vai ao advogado da área. Também ao advogado de imigração, se o cliente não for cidadão e houver acusação criminal, DUI, álcool ou drogas, prisão, mandado ou audiência perdida; cliente com receio de buscar direitos por causa do status.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Por que acidentes de automóvel, quedas e mordidas de cachorro estão fora do PM? <strong>Resposta:</strong> Porque são casos de responsabilidade civil, regidos por leis estaduais e resolvidos em tribunais estaduais ou com seguradoras; o PM orienta apenas os pedidos decididos pelo USCIS.</li>
+<li>O cliente pergunta quanto tempo tem para entrar com a ação. O que responder? <strong>Resposta:</strong> Não citar prazo. Dizer que existem prazos legais, que eles variam e que por isso o caso será encaminhado ao advogado rapidamente.</li>
+<li>Cliente com green card, que planeja a cidadania, recebeu uma acusação de DUI. Para quem vai o caso? <strong>Resposta:</strong> Para o advogado da área do caso <strong>e</strong> para o advogado de imigração, porque DUI pode afetar o bom caráter moral na naturalização (PM, Vol. 12, Parte F) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Quais são os 7 blocos da ficha de triagem? <strong>Resposta:</strong> Identificação; o fato; datas críticas; documentos que o cliente já tem; situação jurídica; situação imigratória (só o necessário); encaminhamento.</li>
+<li>Quais são as quatro regras do Código do Comercial? <strong>Resposta:</strong> 1) Não prometer aprovação nem prazo; 2) sempre o lembrete de taxas; 3) separar regra oficial de prática de mercado; 4) usar "vou levar ao advogado e retorno com a orientação".</li>
+</ol></article>
+<nav class="pager"><a href="video-8.2-lawyer-referral-casos-imigratorios.html"><small>← Anterior · 8.2</small>Lawyer Referral: casos imigratórios (deportação, asilo e SIJS)</a></nav></main></body></html>

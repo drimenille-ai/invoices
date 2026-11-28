@@ -102,6 +102,14 @@ INDEX_CSS = """
 .st span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .st em{font-style:normal;color:var(--mute);font-size:13px}
 .st:hover span,.st:focus-visible span{text-decoration:underline}
+.pubcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.pubcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;border:2px solid var(--black);padding:16px 18px;background:var(--bg)}
+.pubcard:first-child{background:var(--gold);color:#151413;border-color:var(--gold)}
+.pubcard strong{font-size:clamp(28px,3.2vw,36px)}
+.pubcard .pk{font-size:13px;font-weight:700}
+.pubcard em{font-style:normal;font-weight:700;margin-top:auto}
+.pubcard:hover em{text-decoration:underline}
+@media(max-width:720px){.pubcards{grid-template-columns:minmax(0,1fr)}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px;color:var(--mute)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--black);vertical-align:-2px;margin-right:6px}
 .legend i.k{background:var(--gold)}
@@ -226,7 +234,7 @@ for i, v in enumerate(videos):
     body = f'''
 <div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
 <header class="band" style="padding-top:8px"><div class="wrap vhead">
-<div class="crumbs"><a href="../t/trilha-{v["trilha"]}.html">Trilha {v["trilha"]} · {html.escape(tn)}</a></div>
+<div class="crumbs"><a href="../t/trilha-{v["trilha"]}.html">Trilha {v["trilha"]} · {html.escape(tn)}</a><a href="../com/{v["slug"]}.html">Ficha Comercial →</a><a href="../case/{v["slug"]}.html">Ficha Prep Work &amp; Case →</a></div>
 <h1 class="disp">{v["num"]} · {html.escape(v["titulo"])}</h1>
 <div class="chips">{"".join(chips)}</div></div></header>
 <main class="band" style="padding-top:0"><article class="doc">{md_to_html(v["md"])}</article>
@@ -259,6 +267,99 @@ for v in videos:
     flag = "" if 10 <= v["dur"] <= 15 else "  <-- DURAÇÃO FORA DE 10-15"
     wflag = "" if 1200 <= v["words"] <= 2000 else "  <-- PALAVRAS"
     print(f'{v["num"]:>5} {v["dur"]:>3}min {v["words"]:>5}w key={int(v["key"])} {v["titulo"][:60]}{flag}{wflag}')
+
+
+# ---------- separação por público ----------
+COM_ORDER = ["Critérios", "Mapa", "Checklist de triagem", "Ficha de triagem", "Comparativo", "Tempo", "Taxas",
+             "Riscos", "Para o Comercial", "Glossário", "Quiz"]
+CASE_ORDER = ["Critérios", "Mapa", "Checklist de documentos", "Checklist de triagem", "Ficha de triagem",
+              "Para Prep Work", "Taxas", "Tempo", "Riscos", "Glossário", "Quiz"]
+PUB = {
+  "com": {"nome": "Comercial", "arq": "guia-comercial.md", "ordem": COM_ORDER,
+          "desc": "O que é cada processo, triagem do cliente, caminhos possíveis, prazos, taxas, riscos para comunicar e o que dizer (e não dizer).",
+          "seq": ["1.1", "8.3", "8.1", "8.2", "1.2", "1.3", "2.1", "2.2", "2.3", "2.4", "5.1", "5.2", "6.1", "7.3"]},
+  "case": {"nome": "Prep Work & Case", "arq": "guia-prep-work-case.md", "ordem": CASE_ORDER,
+           "desc": "Critérios a provar, checklist de documentos, pontos de atenção na montagem, taxas e forma de pagamento, prazos e causas de RFE.",
+           "seq": ["1.1", "7.4", "1.2", "1.3", "2.1", "2.2", "2.3", "2.4", "5.1", "5.2", "6.1", "7.3"]},
+}
+AVISO_FICHA = ("> ⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda **não conferido na fonte**, "
+               "com verificação parcial em 28/11/2026. Itens [CONFERIR NO PM] devem ser validados antes do uso. Não é aconselhamento jurídico.")
+
+def secoes(md):
+    out = {}
+    m = re.search(r"^## Objetivos do vídeo\s*$(.*?)^## ", md, flags=re.M | re.S)
+    if m: out["__obj"] = m.group(1).strip()
+    apoio = md.split("## Material de apoio", 1)[-1]
+    partes = re.split(r"^### ", apoio, flags=re.M)[1:]
+    for p_ in partes:
+        tit, _, corpo = p_.partition("\n")
+        out[tit.strip()] = corpo.strip()
+    return out
+
+def ficha_md(v, pub):
+    sx = secoes(v["md"]); usados = set(); blocos = []
+    for chave in PUB[pub]["ordem"]:
+        for tit, corpo in sx.items():
+            if tit.startswith(chave) and tit not in usados:
+                if pub == "com" and tit.startswith("Checklist de documentos"): continue
+                usados.add(tit); blocos.append(f"### {tit}\n\n{corpo}")
+    obj = sx.get("__obj", "")
+    head = f"## {v['num']} · {v['titulo']}\n\n**Vídeo:** {v['num']} ({v['dur']} min)\n\n"
+    if obj: head += "**O que você vai aprender:**\n\n" + obj + "\n\n"
+    return head + "\n\n".join(blocos)
+
+def ordem_pub(pub):
+    seq = PUB[pub]["seq"]; nums = [v["num"] for v in videos]
+    return [next(v for v in videos if v["num"] == n) for n in seq if n in nums] + \
+           [v for v in videos if v["num"] not in seq]
+
+(ROOT / "por-publico").mkdir(exist_ok=True)
+for pub, cfg in PUB.items():
+    (OUT / pub).mkdir(exist_ok=True)
+    vs = ordem_pub(pub)
+    # documento consolidado (markdown)
+    doc = [f"# Guia de consulta: {cfg['nome']}\n", AVISO_FICHA, "",
+           f"{cfg['desc']}\n",
+           "Cada processo tem um vídeo no treinamento. Assista ao vídeo e use este guia no dia a dia. "
+           "A ordem abaixo começa pelos fundamentos e pelos processos-chave.\n",
+           "## Ordem de estudo\n"]
+    doc += [f"{i}. **{v['num']}** {v['titulo']} ({v['dur']} min)" for i, v in enumerate(vs, 1)]
+    doc.append("")
+    for v in vs:
+        doc.append(ficha_md(v, pub)); doc.append("\n---\n")
+    (ROOT / "por-publico" / cfg["arq"]).write_text("\n".join(doc))
+    # páginas do portal
+    for i, v in enumerate(vs):
+        prev_v = vs[i - 1] if i > 0 else None; next_v = vs[i + 1] if i + 1 < len(vs) else None
+        pager = ""
+        if prev_v: pager += f'<a href="{prev_v["slug"]}.html"><small>← Anterior · {prev_v["num"]}</small>{html.escape(prev_v["titulo"])}</a>'
+        if next_v: pager += f'<a class="next" href="{next_v["slug"]}.html"><small>Próximo · {next_v["num"]} →</small>{html.escape(next_v["titulo"])}</a>'
+        corpo = ficha_md(v, pub).split("\n", 1)[1]
+        body = f'''
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· {cfg["nome"]}</b></span><a href="../{pub}.html">← Trilha {cfg["nome"]}</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../{pub}.html">Guia {cfg["nome"]}</a><a href="../v/{v["slug"]}.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">{v["num"]} · {html.escape(v["titulo"])}</h1>
+<div class="chips"><span class="chip k">{cfg["nome"]}</span><span class="chip">Vídeo de {v["dur"]} min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc">{md_to_html(AVISO_FICHA + chr(10) + chr(10) + corpo)}</article>
+<nav class="pager">{pager}</nav></main>'''
+        (OUT / pub / f'{v["slug"]}.html').write_text(page(f'{cfg["nome"]} {v["num"]}', body, VIDEO_CSS))
+    lista = "".join(f'<li><a href="{pub}/{v["slug"]}.html"><b>{v["num"]}</b> {html.escape(v["titulo"])}</a> · {v["dur"]} min'
+                    f'{" · <strong>processo-chave</strong>" if v["key"] else ""}</li>' for v in vs)
+    body = f'''
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead"><h1 class="disp">Trilha {cfg["nome"]}</h1>
+<p style="max-width:70ch;color:var(--mute);margin:0 0 12px">{cfg["desc"]}</p>
+<div class="chips"><span class="chip">{len(vs)} processos</span><span class="chip">Vídeos: os mesmos do mapa</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc">{md_to_html(AVISO_FICHA)}
+<h2>Ordem de estudo</h2><p>Assista ao vídeo de cada processo e use a ficha {cfg["nome"]} no dia a dia. A ordem começa pelos fundamentos e pelos processos-chave.</p>
+<ol>{lista}</ol></article></main>'''
+    (OUT / f"{pub}.html").write_text(page(f"Trilha {cfg['nome']}", body, VIDEO_CSS))
+
+CARDS = ('<div class="pubcards">' + "".join(
+    f'<a class="pubcard" href="{pub}.html"><span class="pk">Trilha por público</span><strong class="disp">{cfg["nome"]}</strong>'
+    f'<span>{cfg["desc"]}</span><em>Abrir a trilha →</em></a>' for pub, cfg in PUB.items()) + "</div>")
+print("publicos ok")
 
 # ---------- índice (página principal do artifact) ----------
 guia = (ROOT / "_guia-instrutores.md").read_text()
@@ -314,6 +415,7 @@ index = f'''<title>Treinamento Total Help</title>
 <div class="stat gold"><div class="n">{summary["conferir"]}</div><div class="l">marcações [CONFERIR] a validar no PM antes de gravar</div></div>
 </div></div>
 <p class="notice" style="margin-top:22px"><strong>Versão 1, não verificada na fonte.</strong> O site do USCIS bloqueou o acesso automatizado. Por isso o conteúdo foi escrito a partir do conhecimento sobre o USCIS Policy Manual (até meados de 2026). Cada ponto marcado <span class="tag chk">CONFERIR NO PM</span> precisa ser validado no Policy Manual antes da gravação. Uma <a href="verificacao.html"><strong>verificação parcial</strong></a> foi feita em 28/11/2026 com a página de atualizações do Policy Manual (atualizada até 08/05/2026): os itens confirmados aparecem com o rótulo <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span>. Material interno, que não é aconselhamento jurídico.</p>
+{CARDS}
 <div class="map">{"".join(rows)}</div>
 <div class="legend"><span><i class="k"></i>Processo-chave (os mais trabalhados pela Total Help)</span><span><i></i>Demais serviços</span></div>
 </div></section>
@@ -360,6 +462,6 @@ print("index ok")
 ver = (ROOT / "verificacao-pm.md").read_text()
 body = f'''
 <div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="index.html">← Mapa do treinamento</a></div>
-<main class="band"><article class="doc" style="max-width:1100px">{md_to_html(ver).replace("<h1>","<h1 style=\'display:block\' class=\'disp\'>")}</article></main>'''
+<main class="band"><article class="doc" style="max-width:1100px">{md_to_html(ver).replace("<h1>","<h1 style='display:block' class='disp'>")}</article></main>'''
 (OUT / "verificacao.html").write_text(page("Verificação no Policy Manual", body, VIDEO_CSS))
 print("verificacao ok")

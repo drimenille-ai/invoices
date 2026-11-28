@@ -1,0 +1,182 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Prep Work &amp; Case 7.2</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Prep Work & Case</b></span><a href="../case.html">← Trilha Prep Work & Case</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../case.html">Guia Prep Work & Case</a><a href="../v/video-7.2-naturalizacao-processo-riscos.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">7.2 · Naturalização: processo, entrevista e riscos</h1>
+<div class="chips"><span class="chip k">Prep Work & Case</span><span class="chip">Vídeo de 12 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 7.2 (12 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Descrever as etapas do N-400 depois do envio: recibo, biometria, entrevista, decisão e juramento.</li>
+<li>Preparar o cliente para a entrevista e para os testes, com os documentos certos.</li>
+<li>Explicar o que acontece em caso de negativa e o papel do N-336, sem decidir pelo cliente.</li>
+<li>Reconhecer os riscos graves (declaração falsa de cidadania, voto ilegal, antecedentes criminais, viagens longas, risco de NTA) e escalá-los.</li>
+<li>Citar a aquisição de cidadania por filhos (N-600) e saber quando encaminhar.</li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Os requisitos de elegibilidade estão no Vídeo 7.1 (Vol. 12, Partes D, E, F e G). Eles precisam ser cumpridos na data do envio e mantidos até o juramento (residência contínua, bom caráter moral e, na regra de 3 anos, união conjugal) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Verificações de antecedentes e de segurança antes da decisão, incluindo digitais enviadas ao FBI (Vol. 12, Parte B [capítulo a confirmar]).</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Entrevista sob juramento; testes de inglês e civismo; uma segunda oportunidade para a parte em que o requerente falhar, em regra entre 60 e 90 dias após a primeira entrevista (base citada pelo PM: 8 CFR 312.5) <span class="tag chk">CONFERIR</span>.</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Resultados da entrevista: concedido, continuado (por exemplo, com pedido de documentos no formulário N-14) ou negado (Vol. 12, Parte B <span class="tag chk">CONFERIR NO PM</span>).</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Se o USCIS não decidir em até 120 dias após a entrevista, existe a possibilidade de ação em tribunal federal (base citada pelo PM: INA 336(b)) <span class="tag chk">CONFERIR</span> — <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> N-336 (pedido de audiência sobre a negativa): prazo de 30 dias após a decisão, com acréscimo quando a decisão é enviada pelo correio (base citada pelo PM: 8 CFR 336.2) <span class="tag chk">CONFERIR</span>. Após o N-336, revisão em tribunal federal (base citada pelo PM: INA 310(c)) <span class="tag chk">CONFERIR</span>.</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Juramento de lealdade e cerimônia (Vol. 12, Parte J [capítulos a confirmar]); questionário N-445 sobre fatos posteriores à entrevista; devolução do green card; entrega do certificado de naturalização.</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Faltar à biometria, à entrevista ou ao juramento sem justificativa pode levar a abandono, fechamento administrativo ou negativa.</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Filhos (Vol. 12, Parte H [capítulos a confirmar]): filho menor de 18 anos, residente permanente, morando nos EUA sob guarda legal e física do pai ou da mãe cidadão adquire a cidadania automaticamente (base citada pelo PM: INA 320) <span class="tag chk">CONFERIR</span>; prova pelo N-600 ou passaporte. Filhos que moram fora dos EUA: N-600K (base citada pelo PM: INA 322) <span class="tag chk">CONFERIR</span> — <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Memorando de política de 2025 sobre emissão de NTA pelo USCIS (fonte: memorando, não o PM; data e número a confirmar).</li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ Recibo I-797C do N-400 (guardar número do caso e data de prioridade/recebimento).<br />
+- ☐ Aviso de biometria e aviso de entrevista (originais).<br />
+- ☐ N-14, se recebido, com o prazo anotado.<br />
+- ☐ N-445 (questionário do juramento), preenchido com o cliente e conferido.<br />
+- ☐ N-336, se houver negativa e o advogado decidir recorrer.<br />
+- ☐ N-600, se houver filhos que adquiriram cidadania (somente após orientação).</p>
+<p><strong>Documentos pessoais (para a entrevista)</strong><br />
+- ☐ Green card original.<br />
+- ☐ Passaportes atuais e anteriores do período legal.<br />
+- ☐ Documento com foto (carteira de motorista ou ID estadual).<br />
+- ☐ Carta de convocação para a entrevista.</p>
+<p><strong>Provas de elegibilidade (originais na entrevista)</strong><br />
+- ☐ Certidões de casamento e de divórcio (e certidão atualizada com averbação, se brasileira).<br />
+- ☐ Prova de cidadania do cônjuge e de união conjugal (regra de 3 anos).<br />
+- ☐ Transcrições do IRS e acordo de pagamento, se houver.<br />
+- ☐ Comprovantes de pensão alimentícia, se houver.<br />
+- ☐ Decisões finais de todo processo criminal, com orientação prévia do advogado.<br />
+- ☐ Comprovante de registro no Selective Service (homens, quando aplicável).</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa e certificada de todo documento estrangeiro levado à entrevista (ver Vídeo 7.4).</p>
+<p><strong>Taxas</strong><br />
+- ☐ Taxa do N-400 paga no envio; taxa do N-336 ou do N-600 somente após confirmação no G-1055.</p>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Cadastre o número do caso e acompanhe biometria, entrevista e juramento; confirme o endereço do cliente no USCIS.</li>
+<li>Faça um ensaio da entrevista: revise o N-400 com o cliente, item por item, e anote divergências com pedidos anteriores.</li>
+<li>Monte a pasta da entrevista: originais, cópias e traduções certificadas, na ordem do N-400.</li>
+<li>Registre a data de envio para saber qual versão do teste de civismo se aplica <span class="tag chk">CONFERIR</span>.</li>
+<li>Se receber N-14, registre o prazo no mesmo dia e avise o responsável pelo caso.</li>
+<li>Antes do juramento, revise o N-445 com o cliente; qualquer fato novo (prisão, viagem, divórcio) vai ao advogado.</li>
+<li>Em caso de negativa, registre a data de recebimento da decisão e encaminhe imediatamente ao advogado por causa do prazo do N-336.</li>
+<li>Ao final, oriente o cliente a conferir o certificado de naturalização.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N-400</td>
+<td>Naturalização (cidadania)</td>
+<td>US$ 760 (papel) / US$ 710 (online); taxa reduzida: US$ 380</td>
+<td>Taxa reduzida depende da renda <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>N-336</td>
+<td>Pedido de audiência sobre negativa do N-400</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td>Prazo curto para envio <span class="tag chk">CONFERIR NO PM</span></td>
+</tr>
+<tr>
+<td>N-600</td>
+<td>Certificado de cidadania (filhos)</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tempo médio de processamento</h3>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+<p>Valem os mesmos registros para N-336 e N-600, se forem consultados.</p>
+<p><span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é <strong>estimativa</strong>, não promessa. Pode haver pedido de evidências (N-14), e isso alonga a contagem.</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum</strong> (N-14): decisões finais de processos criminais; transcrições de imposto; comprovantes de pensão; prova de união conjugal e da cidadania do cônjuge; documentos de viagens longas; traduções faltando ou incompletas.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> reprovação no segundo teste; testemunho falso na entrevista (omissão de prisões, viagens ou casamentos); barreiras de bom caráter moral; quebra de residência contínua (inclusive entre o envio e o juramento); green card obtido de forma irregular; falta de resposta ao N-14; não comparecimento. No N-400 o NOID é pouco comum; o USCIS costuma decidir após a entrevista <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Consequências de uma negativa:</strong> perda da taxa; prazo curto para N-336; registro das declarações para pedidos futuros; se a pessoa for removível, risco de NTA e processo de deportação, especialmente à luz do memorando de NTA de 2025 <span class="tag chk">CONFERIR</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> qualquer antecedente criminal, em qualquer país, mesmo arquivado ou apagado; declaração falsa de cidadania (formulário de emprego, registro eleitoral, empréstimos, cadastros); registro para votar ou voto; maconha (uso, venda ou trabalho no setor); viagens longas antes ou durante o pedido; casamento que gerou o green card e terminou cedo; impostos ou pensão em atraso; homens sem registro no Selective Service; fatos novos entre a entrevista e o juramento; negativa recebida (N-336 ou novo N-400); demora após a entrevista; filhos com situação de guarda, adoção ou residência no exterior.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Em que momento a pessoa se torna cidadã americana? <strong>Resposta:</strong> No juramento de lealdade, não na aprovação da entrevista.</li>
+<li>O cliente falhou só no teste de civismo. O que acontece? <strong>Resposta:</strong> Em regra, recebe uma segunda chance para repetir só a parte em que falhou, normalmente entre 60 e 90 dias depois <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Qual é o formulário para pedir audiência sobre a negativa do N-400 e qual o cuidado principal? <strong>Resposta:</strong> N-336; o prazo é curto (em regra, 30 dias da decisão) <span class="tag chk">CONFERIR</span>, e a decisão de usá-lo é do advogado.</li>
+<li>Um cliente conta que marcou "cidadão americano" num formulário de emprego. O que o comercial faz? <strong>Resposta:</strong> Não avalia nem minimiza; registra e leva ao advogado ("Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."), pois declaração falsa de cidadania pode gerar inadmissibilidade e deportação.</li>
+<li>A filha de 15 anos de uma cliente tem green card e mora com ela nos EUA. A mãe se naturalizou. Qual formulário pode servir de prova da cidadania da filha? <strong>Resposta:</strong> O N-600 (ou o passaporte americano), sem N-400 para a filha; taxa a conferir no G-1055 e caso confirmado com o advogado.</li>
+</ol></article>
+<nav class="pager"><a href="video-7.1-naturalizacao-elegibilidade.html"><small>← Anterior · 7.1</small>Naturalização: elegibilidade (N-400)</a><a class="next" href="video-8.1-servicos-fora-do-pm.html"><small>Próximo · 8.1 →</small>Serviços de suporte fora do Policy Manual</a></nav></main></body></html>

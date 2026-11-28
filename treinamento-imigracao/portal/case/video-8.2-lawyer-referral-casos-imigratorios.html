@@ -1,0 +1,246 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Prep Work &amp; Case 8.2</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Prep Work & Case</b></span><a href="../case.html">← Trilha Prep Work & Case</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../case.html">Guia Prep Work & Case</a><a href="../v/video-8.2-lawyer-referral-casos-imigratorios.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">8.2 · Lawyer Referral: casos imigratórios (deportação, asilo e SIJS)</h1>
+<div class="chips"><span class="chip k">Prep Work & Case</span><span class="chip">Vídeo de 13 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 8.2 (13 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Explicar o que é o Lawyer Referral e qual é o papel do comercial e do prep work nesse serviço.</li>
+<li>Identificar os órgãos de cada caso: EOIR (tribunais de imigração), ICE, Divisão de Asilo do USCIS e tribunal estadual (SIJS).</li>
+<li>Reconhecer onde o PM toca esses temas (jurisdição do I-485, política de NTA de 2025, ajuste de asilado, SIJS).</li>
+<li>Aplicar os quatro sinais de urgência (audiência, detenção, ordem de deportação, prazos) e escalar no mesmo dia.</li>
+<li>Fazer a passagem do caso com os dados certos e sem prometer resultado.</li>
+</ul>
+<h3>Mapa dos casos: órgão, PM e triagem</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Órgão responsável</th>
+<th>Por que está fora do PM</th>
+<th>Onde o PM toca</th>
+<th>Perguntas de triagem</th>
+<th>Escalar quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deportação (processo de remoção)</td>
+<td>EOIR (tribunais de imigração, Departamento de Justiça) e ICE (Departamento de Segurança Interna) <span class="tag src">FONTE DIFERENTE DO PM: EOIR/ICE</span></td>
+<td>Não é decidido pelo USCIS; tem regras próprias do tribunal e do ICE</td>
+<td>Em geral, o USCIS não decide o I-485 de quem está em processo de remoção, salvo exceções (ex.: certas situações de "arriving alien") (PM, Vol. 7, Parte A) <span class="tag chk">CONFERIR NO PM</span>; memorando de NTA de 2025 <span class="tag chk">CONFERIR: memorando, não o PM</span></td>
+<td>Recebeu NTA ou carta do tribunal? Tem audiência marcada (data, hora, cidade)? Tem A-Number? Já tem advogado? Já teve ordem de deportação?</td>
+<td><strong>Sempre.</strong> Audiência marcada, ordem de deportação ou prazo → no mesmo dia</td>
+</tr>
+<tr>
+<td>Detenção pelo ICE</td>
+<td>ICE <span class="tag src">FONTE DIFERENTE DO PM: ICE</span></td>
+<td>Fiscalização e detenção não são do USCIS</td>
+<td>Não há ponto direto relevante para a triagem <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Nome completo, nascimento, país, A-Number, onde está detido, desde quando? Já tem advogado?</td>
+<td><strong>Sempre, imediatamente</strong></td>
+</tr>
+<tr>
+<td>Asilo afirmativo</td>
+<td>USCIS, Divisão de Asilo (I-589)</td>
+<td>Procedimentos próprios da Divisão de Asilo; não detalhado no PM <span class="tag chk">CONFERIR</span></td>
+<td>Ajuste de status do asilado (green card do asilado): PM, Vol. 7 [Parte e capítulo a confirmar]</td>
+<td>Quando chegou aos EUA (data)? Já pediu asilo? Tem medo de voltar ao país? Tem audiência ou entrevista marcada?</td>
+<td><strong>Sempre.</strong> Qualquer menção a medo de voltar → rápido (prazo de 1 ano previsto na lei, com exceções) <span class="tag src">FONTE DIFERENTE DO PM: INA, seção 208</span> <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>Asilo defensivo</td>
+<td>EOIR (tribunal de imigração)</td>
+<td>Decidido pelo juiz de imigração</td>
+<td>Ajuste de status do asilado, depois da concessão: PM, Vol. 7 <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Está em processo de remoção? Data da próxima audiência? Já tem advogado?</td>
+<td><strong>Sempre, no mesmo dia</strong></td>
+</tr>
+<tr>
+<td>SIJS: etapa estadual</td>
+<td>Tribunal estadual com competência sobre menores</td>
+<td>Lei de cada estado</td>
+<td>(ver linha abaixo)</td>
+<td>Data de nascimento do jovem? Estado onde mora? Há processo no tribunal estadual?</td>
+<td><strong>Sempre.</strong> Jovem perto dos limites de idade → urgente</td>
+</tr>
+<tr>
+<td>SIJS: etapa do USCIS (I-360)</td>
+<td>USCIS</td>
+<td><strong>Está no PM</strong> (Vol. 6, Parte J) <span class="tag chk">CONFERIR NO PM</span> → Trilha 3</td>
+<td>PM, Vol. 6, Parte J; ajuste de status (Vol. 7) <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Já tem a decisão do tribunal estadual? Está em processo de deportação?</td>
+<td>Processo de deportação + SIJS → urgência dupla</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Checklist de triagem (casos imigratórios de advogado)</h3>
+<p><strong>Dados mínimos (coletar na hora)</strong><br />
+- ☐ Nome completo (como aparece nos documentos), data de nascimento, país de nascimento e de cidadania.<br />
+- ☐ A-Number (número de registro de estrangeiro), se houver nos documentos.<br />
+- ☐ Telefone e melhor horário de contato; idioma de preferência; cidade e estado.<br />
+- ☐ Já tem advogado? (Se sim: não interferir; orientar que fale com o advogado dele.)</p>
+<p><strong>Sinais de urgência (qualquer "sim" = escala no mesmo dia)</strong><br />
+- ☐ Audiência marcada no tribunal de imigração (data, hora, cidade).<br />
+- ☐ Detenção pelo ICE (onde, desde quando).<br />
+- ☐ Ordem de deportação (inclusive por não comparecimento).<br />
+- ☐ Prazo correndo (recurso, resposta a notificação, asilo, idade no SIJS).<br />
+- ☐ NTA recebida; comparecimento marcado no ICE; liberado na fronteira com documentos de soltura sem saber a situação do processo.</p>
+<p><strong>Contexto (sem aprofundar; só registrar)</strong><br />
+- ☐ Data de chegada aos EUA e forma de entrada (registrar o que o cliente disser; não avaliar).<br />
+- ☐ Menção a medo de voltar ao país.<br />
+- ☐ Pedidos já feitos ao USCIS ou ao tribunal (números de recibo, cópias).<br />
+- ☐ Endereço atual é o mesmo que consta no tribunal e no USCIS? (Só registrar; a atualização é orientada pelo advogado.)</p>
+<p><strong>Documentos (pedir foto; não exigir tudo antes do encaminhamento)</strong><br />
+- ☐ NTA e qualquer carta do tribunal (EOIR).<br />
+- ☐ Documentos do ICE ou de soltura na fronteira.<br />
+- ☐ Recibos e notificações do USCIS.<br />
+- ☐ Decisões anteriores (negativas, ordens).<br />
+- ☐ SIJS: documento com a data de nascimento e qualquer decisão do tribunal estadual.</p>
+<p><strong>Passagem do caso</strong><br />
+- ☐ Autorização do cliente para compartilhar os dados com o advogado parceiro.<br />
+- ☐ Nível de urgência marcado; enviado pelo canal oficial; data, hora e responsável registrados.<br />
+- ☐ Próximo passo comunicado ao cliente (quem vai entrar em contato e por qual canal), sem prometer resultado.</p>
+<h3>Para Prep Work &amp; Case: pontos de atenção e passagem do caso</h3>
+<ul>
+<li>Nenhum formulário de caso de remoção, asilo ou SIJS é preparado sem a orientação expressa do advogado parceiro.</li>
+<li>Ao receber documentos do cliente, procurar e <strong>destacar</strong> datas (audiência, prazos de resposta, datas de decisões) e o A-Number; avisar o advogado imediatamente se houver data próxima.</li>
+<li>Conferir se o cliente tem algum pedido em andamento na Total Help que possa ser afetado (ex.: I-539, I-485 ou I-130 em preparação) e <strong>suspender o envio</strong> até o advogado se manifestar.</li>
+<li>SIJS: registrar a data de nascimento do jovem em destaque na ficha e calcular, para o advogado, quanto falta para cada limite de idade informado por ele (não usar limite de memória) → Trilha 3.</li>
+<li>Registrar o encaminhamento: data, hora, canal oficial usado, advogado que recebeu e confirmação de recebimento.</li>
+<li>Dados de status imigratório e de detenção são sensíveis: compartilhar só pelo canal oficial e só com quem precisa.</li>
+</ul>
+<h3>Taxas</h3>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<ul>
+<li><strong>Custos do tribunal de imigração, do ICE (ex.: fiança) e do tribunal estadual:</strong> <span class="tag src">FONTE DIFERENTE DO PM: consultar o órgão</span>. Não informar valores. <strong>Honorários do advogado</strong> são definidos pelo advogado; não estimar.</li>
+<li><strong>Pedidos ao USCIS citados</strong>, usando só a tabela central (seção 7 do guia) <span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span>:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-589</td>
+<td>Asilo</td>
+<td>US$ 100 (H.R. 1, 2025) + taxa anual de US$ 100 enquanto o pedido estiver pendente há mais de 1 ano</td>
+<td>Implementação e valores <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-360</td>
+<td>VAWA (autopetição) / SIJS</td>
+<td>VAWA: US$ 0. SIJS: US$ 0 na tabela de 2024</td>
+<td>A lei H.R. 1 (2025) pode ter criado taxa para o SIJS <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tempo de processamento</h3>
+<ul>
+<li><strong>Tribunal de imigração (EOIR), ICE e tribunal estadual:</strong> <span class="tag src">FONTE DIFERENTE DO PM: consultar o órgão</span>. Não estimar tempo de audiência, de decisão ou de detenção.</li>
+<li><strong>Pedidos ao USCIS citados (I-589, I-485, I-360, I-765):</strong><blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li><span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é <strong>estimativa</strong>, não promessa. Pode haver RFE (pedido de evidências adicionais), e o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum ligado a estes temas:</strong> fora do escopo da triagem; o advogado e a equipe de case tratam. <span class="tag mk">PRÁTICA DE MERCADO</span> No ajuste de status do asilado e no I-360 de SIJS, a falta de cópias das decisões anteriores (concessão de asilo, decisões do tribunal estadual) costuma atrasar o caso <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Motivos frequentes de NOID ou negativa ligados a estes temas:</strong> pedido apresentado ao órgão errado (ex.: I-485 no USCIS quando a jurisdição é do juiz) <span class="tag chk">CONFERIR NO PM, Vol. 7, Parte A</span>; asilo fora do prazo legal sem exceção aplicável <span class="tag src">FONTE DIFERENTE DO PM: INA, seção 208</span> <span class="tag chk">CONFERIR</span>; SIJS sem as decisões estaduais exigidas ou fora do limite de idade <span class="tag chk">CONFERIR NO PM, Vol. 6, Parte J</span>.</li>
+<li><strong>Consequências:</strong> audiência perdida pode gerar ordem de deportação; um pedido negado no USCIS pode gerar NTA (memorando de 2025) <span class="tag chk">CONFERIR</span>; pedido de asilo considerado frívolo pode gerar consequências permanentes <span class="tag chk">CONFERIR: INA, seção 208</span>; detenção; inadmissibilidade futura.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> <strong>todas</strong> as deste vídeo. Com audiência marcada, detenção, ordem de deportação ou prazo correndo: <strong>no mesmo dia</strong> <span class="tag fill">PREENCHER: prazo interno definido pela coordenação</span>.</li>
+<li><strong>Mudanças recentes (2025–2026) a acompanhar:</strong> memorando do USCIS de 2025 sobre NTA <span class="tag chk">CONFERIR: memorando, não o PM</span>; ampliação da remoção acelerada pelo Departamento de Segurança Interna em 2025 <span class="tag chk">CONFERIR: ato do DHS, não o PM</span>; taxas do I-589 e de EAD criadas pela lei H.R. 1 (2025) <span class="tag chk">CONFERIR: lei, não o PM</span>.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais órgãos cuidam do processo de deportação e por que ele não está no PM? <strong>Resposta:</strong> O EOIR (tribunais de imigração, do Departamento de Justiça) e o ICE (fiscalização, detenção e acusação). Como não é o USCIS que decide, o processo não é regulado pelo Policy Manual.</li>
+<li>Cliente em processo de remoção pergunta se pode dar entrada no green card direto no USCIS. O que responder? <strong>Resposta:</strong> Não orientar. Em geral, quem decide o I-485 de quem está em processo de remoção é o juiz, salvo exceções <span class="tag chk">CONFERIR NO PM, Vol. 7, Parte A</span>. "Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</li>
+<li>Quais são os quatro sinais de urgência? <strong>Resposta:</strong> Audiência marcada, detenção, ordem de deportação e prazos correndo. Com qualquer um deles, a escala ao advogado é no mesmo dia.</li>
+<li>Um cliente diz que quer "pedir asilo para tirar a permissão de trabalho". Qual a conduta? <strong>Resposta:</strong> Acolher sem julgar, não prometer nada e encaminhar ao advogado, que avalia se existe base real. Asilo não é atalho para documento; pedido frívolo pode ter consequências permanentes <span class="tag chk">CONFERIR: INA, seção 208</span>.</li>
+<li>No SIJS, qual etapa está fora do PM e qual é o principal sinal de urgência? <strong>Resposta:</strong> A etapa do tribunal estadual está fora do PM (lei do estado); a etapa do USCIS (I-360) está no PM, Vol. 6, Parte J <span class="tag chk">CONFERIR NO PM</span>. O principal sinal de urgência é a idade do jovem perto dos limites.</li>
+</ol></article>
+<nav class="pager"><a href="video-8.1-servicos-fora-do-pm.html"><small>← Anterior · 8.1</small>Serviços de suporte fora do Policy Manual</a><a class="next" href="video-8.3-lawyer-referral-nao-imigratorios-codigo-do-comercial.html"><small>Próximo · 8.3 →</small>Lawyer Referral: casos não imigratórios e o Código do Comercial</a></nav></main></body></html>

@@ -1,0 +1,226 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Prep Work &amp; Case 2.2</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Prep Work & Case</b></span><a href="../case.html">← Trilha Prep Work & Case</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../case.html">Guia Prep Work & Case</a><a href="../v/video-2.2-visto-t-processo-familia-green-card.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">2.2 · Visto T: processo, família e green card</h1>
+<div class="chips"><span class="chip k">Prep Work & Case</span><span class="chip">Vídeo de 12 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 2.2 (12 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Descrever o fluxo do pedido de visto T, da triagem à decisão final, sem prometer prazos.</li>
+<li>Explicar quem pode ser incluído como familiar derivado no Suplemento A do I-914.</li>
+<li>Entender o papel do I-192 (perdão de inadmissibilidade) e por que essa decisão é do advogado.</li>
+<li>Conhecer os benefícios e a duração do status T e os requisitos gerais do green card (I-485).</li>
+<li>Apresentar ao cliente os riscos e identificar as situações <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<p><strong>Derivados (Suplemento A)</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Titular com <strong>21 anos ou mais</strong>: cônjuge (T-2) e filhos solteiros menores de 21 (T-3) <span class="tag chk">CONFERIR siglas</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Titular com <strong>menos de 21 anos</strong>: cônjuge, filhos, pais (T-4) e irmãos solteiros menores de 18 (T-5) <span class="tag chk">CONFERIR</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Qualquer idade do titular</strong>, com <strong>perigo atual de retaliação</strong> pela fuga ou pela cooperação da vítima: pais, irmãos solteiros menores de 18 e filhos adultos ou menores de um derivado (T-6) <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Marco para idade e estado civil (data do pedido do titular ou do derivado) e proteções contra a perda de elegibilidade por idade durante o processo.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Prazo para apresentar o Suplemento A depois do I-914 (junto ou depois, enquanto o titular mantém o pedido ou o status) e procedimento consular para familiares no exterior.</p>
+<p><strong>Inadmissibilidade (I-192)</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Perdão discricionário específico para o visto T (base citada pelo PM: INA 212(d)(13)) <span class="tag chk">CONFERIR</span>; peso maior quando a inadmissibilidade tem ligação com a vitimização <span class="tag chk">CONFERIR NO PM</span>; algumas causas podem não ser perdoáveis <span class="tag chk">CONFERIR NO PM quais</span>.</p>
+<p><strong>Status e benefícios</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Status T por até <strong>4 anos</strong> <span class="tag chk">CONFERIR NO PM</span>; extensão quando a autoridade policial atesta a necessidade, em circunstâncias excepcionais, ou com I-485 pendente <span class="tag chk">CONFERIR NO PM; extensão pelo I-539</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> EAD: titular, decorrente do status; derivados, por I-765 <span class="tag chk">CONFERIR NO PM categorias</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Limite anual de <strong>5.000</strong> vistos T para titulares; derivados fora do limite <span class="tag chk">CONFERIR</span>.<br />
+- <strong><span class="tag src">FONTE DIFERENTE DO PM: HHS</span></strong> Acesso a certos benefícios e serviços públicos por certificação do HHS <span class="tag chk">CONFERIR</span>.</p>
+<p><strong>Green card (I-485)</strong> (base citada pelo PM: INA 245(l)) <span class="tag chk">CONFERIR</span><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Presença física contínua de <strong>3 anos</strong> desde a primeira admissão como T, <strong>ou</strong> pelo período da investigação ou do processo, se a autoridade competente atestar que terminou, o que for menor <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Bom caráter moral no período <span class="tag chk">CONFERIR</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Cooperação com pedidos razoáveis, <strong>ou</strong> exceção (menor de 18; trauma) <span class="tag chk">CONFERIR</span>, <strong>ou</strong> sofrimento extremo envolvendo dano incomum e grave se removido.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Admissível ou com perdão.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Status T válido na data do protocolo do I-485 <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Limites de ausência que quebram a presença contínua e exceções (ausência a pedido da autoridade).<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Ajuste de status dos derivados e exigência de exame médico (I-693) nas instruções do I-485 para a categoria.</p>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ <strong>I-914</strong> (edição atual), assinado, com respostas consistentes com a declaração.<br />
+- ☐ <strong>I-914, Suplemento A</strong>, um por familiar: dados completos, assinaturas exigidas <span class="tag chk">CONFERIR quem assina</span>.<br />
+- ☐ <strong>I-914, Suplemento B</strong> (opcional), se o advogado decidir usar.<br />
+- ☐ <strong>I-192</strong> (se houver inadmissibilidade) + <strong>I-912</strong> se o advogado indicar pedido de dispensa de taxa e a categoria permitir <span class="tag chk">CONFERIR</span>.<br />
+- ☐ <strong>I-765</strong> para derivados nos EUA (e outros casos indicados pelo advogado).<br />
+- ☐ <strong>G-28</strong> do advogado parceiro.<br />
+- ☐ Na fase do green card: <strong>I-485</strong> e formulários associados indicados pelo advogado; <strong>I-539</strong> para extensão de status, quando cabível.</p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Do titular e de <strong>cada</strong> familiar: passaporte, certidão de nascimento; <strong>certidão de casamento</strong> para cônjuge; certidões de nascimento que provem o vínculo de pais e irmãos (cópias legíveis).<br />
+- ☐ Prova de idade e estado civil dos familiares na data relevante <span class="tag chk">CONFERIR NO PM</span>.<br />
+- ☐ Fotos no padrão das instruções <span class="tag chk">CONFERIR</span>.</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Para derivados por perigo de retaliação: provas da ameaça atual (mensagens, boletins, declarações) <span class="tag chk">CONFERIR NO PM</span>.<br />
+- ☐ Para o I-192: antecedentes criminais completos (certidões de cada processo, decisão final), histórico de entradas e saídas e declaração explicando a ligação com o tráfico, conforme orientação do advogado.<br />
+- ☐ Para o I-485: aprovação do I-914 (I-797), prova de presença contínua (registros de trabalho, aluguel, escola, médico), prova de bom caráter moral, prova de cooperação ou exceção, carimbos do passaporte e registros de viagens.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa para o inglês, com certificado do tradutor, de todas as certidões estrangeiras dos familiares.</p>
+<p><strong>Taxas</strong><br />
+- ☐ Conferir no G-1055 os valores e as isenções aplicáveis ao I-192, I-765, I-485 e I-131 para a categoria T.</p>
+<p><strong>Prazos de controle (prep work)</strong><br />
+- ☐ Data de vencimento do status T de cada membro da família (alerta com antecedência; o I-485 precisa ser protocolado com status válido).<br />
+- ☐ Data em que se completa o período de presença contínua exigido para o I-485 <span class="tag chk">CONFERIR NO PM a regra de contagem</span>.<br />
+- ☐ Prazo de cada RFE ou NOID: somente a data escrita no aviso do USCIS.</p>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li><strong>Mapa familiar no início do caso:</strong> nome, data de nascimento, estado civil, país onde está cada familiar e se há ameaça atual; enviar ao advogado para decisão sobre o Suplemento A.</li>
+<li><strong>Datas críticas de idade:</strong> marcar filhos perto dos 21 e irmãos perto dos 18 e avisar o advogado imediatamente.</li>
+<li><strong>Antecedentes para o I-192:</strong> reunir certidões completas de cada ocorrência (inclusive casos arquivados ou extintos) e linha do tempo de entradas e saídas; não filtrar o que "parece irrelevante".</li>
+<li><strong>Controle do status:</strong> planilha com vencimento do status T de cada pessoa, data prevista de elegibilidade ao I-485 e alertas antecipados.</li>
+<li><strong>Viagens:</strong> registrar qualquer plano de viagem do cliente e levar ao advogado antes de qualquer passo.</li>
+<li><strong>Consistência:</strong> os dados do titular e dos familiares devem ser iguais em todos os formulários (grafia de nomes, datas, endereços).</li>
+<li><strong>Sigilo:</strong> endereço de correspondência seguro (o advogado define se usa endereço alternativo); nunca enviar documentos do caso para endereços ou e-mails a que o agressor tenha acesso.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-914 (Visto T)</td>
+<td>Pedido de status T</td>
+<td>US$ 0</td>
+<td>Suplementos também sem taxa <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-192</td>
+<td>Perdão de inadmissibilidade para T/U</td>
+<td>US$ 1.100</td>
+<td>Isenção ou fee waiver conforme a categoria <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica</span></td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole, reentry permit)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-539</td>
+<td>Extensão ou mudança de status de não-imigrante</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span>. Conferir se há isenção para extensão de status T <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li>
+<p>I-914 e I-914 Suplemento A:</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>I-192 (visto T):</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>I-485 com base em status T:</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+</ul>
+<p><strong><span class="tag mk">PRÁTICA DE MERCADO</span></strong> Prazo é <strong>estimativa</strong>, não promessa. Sempre informe ao cliente que pode haver RFE e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> prova insuficiente do vínculo familiar (certidões ausentes ou sem tradução); prova insuficiente do perigo de retaliação para derivados; antecedentes sem documentação completa para o I-192; no I-485, lacunas na prova de presença contínua ou de bom caráter moral.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> inadmissibilidade sem perdão concedido; familiar fora das categorias ou acima da idade permitida; no I-485, status T vencido antes do protocolo, quebra da presença contínua ou falta de bom caráter moral.</li>
+<li><strong>Consequências de uma negativa:</strong> perda da proteção e possível permanência sem status; risco de NTA e processo de deportação <span class="tag chk">CONFERIR o memorando de NTA de 2025 e sua aplicação a T; fonte: memorando, não o PM</span>; familiares derivados dependem do pedido do titular; viagens feitas sem orientação podem impedir o retorno.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> todo caso de visto T. Com prioridade: processo de remoção ou ordem de deportação; antecedentes criminais; saída e retorno aos EUA; familiar em perigo no país de origem; vítima ou familiar menor de idade; vítima ainda em contato com o traficante; filho perto de completar 21 anos ou irmão perto de completar 18; casamento ou divórcio durante o processo; qualquer plano de viagem; status T perto do vencimento; dúvida entre T, U, VAWA ou asilo.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Um titular de 25 anos pode incluir os pais no Suplemento A? <strong>Resposta:</strong> em regra, não; titular com 21 anos ou mais inclui cônjuge e filhos. Pais e irmãos solteiros menores de 18 podem entrar, em qualquer idade do titular, se houver perigo atual de retaliação <span class="tag chk">CONFERIR NO PM</span>. Decisão do advogado.</li>
+<li>Para que serve o formulário I-192 no visto T? <strong>Resposta:</strong> para pedir o perdão de inadmissibilidade (por exemplo, entrada irregular ou antecedentes ligados ao tráfico). É discricionário e a decisão de usá-lo é do advogado.</li>
+<li>Por quanto tempo dura o status T e o titular pode trabalhar? <strong>Resposta:</strong> até 4 anos <span class="tag chk">CONFERIR NO PM</span>, com possibilidade de extensão em situações específicas; o titular tem autorização de trabalho decorrente do status.</li>
+<li>Cite três requisitos para o green card com base no visto T. <strong>Resposta:</strong> presença física contínua pelo período exigido (3 anos ou fim da investigação ou do processo, o que for menor), bom caráter moral, cooperação ou exceção ou dano incomum e grave, admissibilidade ou perdão, e status T válido ao protocolar <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>O cliente com status T quer viajar ao Brasil para ver a mãe doente. O que o comercial faz? <strong>Resposta:</strong> acolhe, não autoriza nem desaconselha por conta própria e leva imediatamente ao advogado: viagens podem impedir o retorno e quebrar a presença contínua.</li>
+</ol></article>
+<nav class="pager"><a href="video-2.1-visto-t-elegibilidade.html"><small>← Anterior · 2.1</small>Visto T: elegibilidade e provas</a><a class="next" href="video-2.3-visto-u-elegibilidade-certificacao.html"><small>Próximo · 2.3 →</small>Visto U: elegibilidade e certificação</a></nav></main></body></html>

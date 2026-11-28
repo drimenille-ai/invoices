@@ -1,0 +1,260 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Prep Work &amp; Case 2.4</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Prep Work & Case</b></span><a href="../case.html">← Trilha Prep Work & Case</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../case.html">Guia Prep Work & Case</a><a href="../v/video-2.4-visto-u-processo-bfd-lista-espera-green-card.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">2.4 · Visto U: processo, bona fide determination, lista de espera, família e green card</h1>
+<div class="chips"><span class="chip k">Prep Work & Case</span><span class="chip">Vídeo de 12 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 2.4 (12 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Descrever o fluxo do pedido de visto U, da certificação à decisão final.</li>
+<li>Explicar o limite anual de vistos U, a lista de espera e o que é deferred action.</li>
+<li>Entender a bona fide determination (BFD) e a autorização de trabalho (EAD) que ela pode trazer, sem confundi-la com aprovação.</li>
+<li>Conhecer as regras gerais de família (Suplemento A e I-929), do perdão de inadmissibilidade (I-192) e do green card (I-485).</li>
+<li>Responder à pergunta "quanto tempo demora?" com honestidade, e explicar por que todo caso de U passa pelo advogado.</li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<p><strong>Limite anual e lista de espera</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Limite de <strong>10.000</strong> vistos U por ano fiscal para titulares (U-1); derivados fora do limite <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Pedido elegível sem visto disponível → <strong>lista de espera</strong>; quem está nos EUA recebe <strong>deferred action</strong> (ou parole, conforme o caso) e pode receber EAD <span class="tag chk">CONFERIR NO PM</span>; ordem de chamada pela data de protocolo <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Deferred action <strong>não é status</strong> e pode ser revista.</p>
+<p><strong>Bona fide determination (BFD)</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Processo criado em 2021 <span class="tag chk">CONFERIR NO PM data e capítulo</span>: pedido completo e protocolado corretamente, Suplemento B assinado e válido, declaração pessoal, checagem de antecedentes concluída.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Se o pedido é considerado de boa-fé, o USCIS pode, de forma <strong>discricionária</strong>, conceder deferred action e EAD (categoria a confirmar, possivelmente (c)(14)) <span class="tag chk">CONFERIR NO PM</span>; conferir se o I-765 deve acompanhar o I-918 ou ser protocolado depois <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Se a BFD não é concedida, o pedido segue para a análise de elegibilidade à lista de espera.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> BFD com EAD apenas para quem está nos EUA (titular e derivados presentes no país).<br />
+- <strong><span class="tag chk">CONFERIR</span></strong> Mudanças de 2025–2026 na BFD, na lista de espera, na política de NTA (memorando de 2025) e no fim da extensão automática de EAD em renovações, com indicação de quando a fonte é memorando, regra ou lei, e não o PM.</p>
+<p><strong>Família</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Titular com <strong>21 anos ou mais</strong>: cônjuge (U-2) e filhos solteiros menores de 21 (U-3). Titular com <strong>menos de 21</strong>: também pais (U-4) e irmãos solteiros menores de 18 (U-5) <span class="tag chk">CONFERIR NO PM siglas e marcos de idade</span>.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Proteções contra a perda de elegibilidade por idade (filho que completa 21 anos; irmão que completa 18) e marco de referência da idade.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Momento de apresentação do Suplemento A (junto com o I-918 ou depois) e procedimento consular para familiares no exterior.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>I-929</strong>: pedido, na fase do green card, para certos familiares do titular que nunca tiveram status U derivado <span class="tag chk">CONFERIR NO PM requisitos</span>.</p>
+<p><strong>Inadmissibilidade</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Perdão amplo e discricionário pelo <strong>I-192</strong>, no interesse público ou nacional (base citada pelo PM: INA 212(d)(14)) <span class="tag chk">CONFERIR</span>; antecedentes graves pesam <span class="tag chk">CONFERIR NO PM</span>.</p>
+<p><strong>Status e green card</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Status U por até <strong>4 anos</strong>, com hipóteses de extensão (atestado da autoridade, circunstâncias excepcionais, I-485 pendente) <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> I-485 (base citada pelo PM: INA 245(m)) <span class="tag chk">CONFERIR</span>: presença física contínua de <strong>3 anos</strong> desde a admissão como U; não recusa injustificada de ajuda depois de receber o status; permanência justificada por razões humanitárias, união familiar ou interesse público; não incidência nas causas graves de inadmissibilidade (participação em perseguição nazista, genocídio, tortura ou execuções extrajudiciais) <span class="tag chk">CONFERIR NO PM</span>; status U válido ao protocolar <span class="tag chk">CONFERIR NO PM</span>; decisão discricionária.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Limites de ausência que quebram a presença contínua e exceções (ausência a pedido da autoridade).<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Tempo em lista de espera ou com BFD não conta como tempo no status U.<br />
+- <strong><span class="tag chk">CONFERIR</span></strong> Exigência ou dispensa do exame médico (I-693) nas instruções do I-485 para a categoria U.</p>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ <strong>I-918</strong> (edição atual), assinado.<br />
+- ☐ <strong>I-918, Suplemento B</strong>, assinado nos 6 meses anteriores ao protocolo <span class="tag chk">CONFERIR NO PM</span>.<br />
+- ☐ <strong>I-918, Suplemento A</strong>, um por familiar.<br />
+- ☐ <strong>I-192</strong> (se houver inadmissibilidade) + <strong>I-912</strong>, se o advogado indicar pedido de dispensa de taxa e a categoria permitir <span class="tag chk">CONFERIR</span>.<br />
+- ☐ <strong>I-765</strong> para EAD (BFD, lista de espera ou derivados), conforme orientação do advogado <span class="tag chk">CONFERIR NO PM categoria</span>.<br />
+- ☐ <strong>G-28</strong> do advogado parceiro.<br />
+- ☐ Na fase do green card: <strong>I-485</strong>; <strong>I-929</strong> para familiares elegíveis, se o advogado indicar; <strong>I-539</strong> para extensão de status, quando cabível.</p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Do titular e de <strong>cada</strong> familiar: passaporte, certidão de nascimento; certidão de casamento (cônjuge); certidões que provem o vínculo com pais e irmãos.<br />
+- ☐ Registros de entradas e saídas dos EUA (para presença contínua e inadmissibilidade).</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Todas as provas do vídeo 2.3 (declaração, B.O., processo, laudos, provas de dano e de ajuda).<br />
+- ☐ Para o I-192: certidões completas de antecedentes (inclusive casos arquivados) e declaração sobre fatores favoráveis, conforme orientação do advogado.<br />
+- ☐ Para o I-485: aprovação do I-918 (I-797), prova de presença contínua por 3 anos (trabalho, aluguel, escola, médico, impostos), passaporte com carimbos e registro de viagens, provas de que não houve recusa injustificada de ajudar (pode incluir nova declaração da autoridade, se o advogado indicar), provas humanitárias, de união familiar ou de interesse público.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa para o inglês, com certificado do tradutor, de toda certidão ou documento estrangeiro.</p>
+<p><strong>Taxas</strong><br />
+- ☐ Conferir no G-1055 os valores e as isenções do Suplemento A, I-192, I-765, I-485, I-929, I-131 e I-539 para a categoria U.</p>
+<p><strong>Prazos de controle (prep work)</strong><br />
+- ☐ Data-limite de protocolo pela validade do Suplemento B.<br />
+- ☐ Validade do EAD (BFD ou lista de espera) e data para pedir a renovação, considerando que regras de extensão automática mudaram em 2025 <span class="tag chk">CONFERIR</span>.<br />
+- ☐ Data de vencimento do status U de cada membro da família; data em que se completam os 3 anos de presença contínua.<br />
+- ☐ Prazo de cada RFE ou NOID: somente a data escrita no aviso do USCIS.</p>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li><strong>Pacote completo desde o início:</strong> a BFD depende de pedido completo; conferir, antes do envio, I-918, Suplemento B válido, declaração pessoal, provas e I-765 (se indicado), com assinaturas e traduções.</li>
+<li><strong>Calendário do caso:</strong> validade do Suplemento B, recibo, biometria, BFD, validade do EAD, eventual inclusão na lista de espera, aprovação, vencimento do status U, data dos 3 anos para o I-485.</li>
+<li><strong>Familiares:</strong> mapa familiar com datas de nascimento e estado civil; alertas para filhos perto de 21 e irmãos perto de 18; informar o advogado.</li>
+<li><strong>Antecedentes novos:</strong> se o cliente informar qualquer prisão ou acusação depois do protocolo, avisar o advogado imediatamente.</li>
+<li><strong>Colaboração contínua:</strong> registrar qualquer contato da autoridade pedindo ajuda e levar ao advogado; não orientar o cliente a recusar ou aceitar.</li>
+<li><strong>Presença contínua:</strong> guardar provas ano a ano (contratos, contas, declarações de impostos, registros escolares e médicos) para o futuro I-485.</li>
+<li><strong>Sigilo:</strong> endereço e canal seguros; documentos do caso nunca enviados a contas a que o agressor tenha acesso.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-918 (Visto U)</td>
+<td>Pedido de status U</td>
+<td>US$ 0</td>
+<td>Suplemento B (certificação policial) sem taxa</td>
+</tr>
+<tr>
+<td>I-918 Suplemento A</td>
+<td>Familiar derivado do U</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td>Valor não consta da tabela central do guia</td>
+</tr>
+<tr>
+<td>I-192</td>
+<td>Perdão de inadmissibilidade para T/U</td>
+<td>US$ 1.100</td>
+<td>Isenção ou fee waiver conforme a categoria <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica</span></td>
+</tr>
+<tr>
+<td>I-929</td>
+<td>Familiar de titular U na fase do green card</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td>Valor não consta da tabela central do guia</td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole, reentry permit)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-539</td>
+<td>Extensão ou mudança de status de não-imigrante</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span>. Conferir se há isenção para extensão de status U <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<p><strong>Não informe anos de espera de memória.</strong> Para cada etapa abaixo, use:</p>
+<ul>
+<li>
+<p>I-918 (pedido principal, até a decisão final):</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>Bona fide determination (BFD) e EAD relacionado:</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>Análise para a lista de espera:</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>I-918 Suplemento A:</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>I-192 (visto U):</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>I-485 com base em status U e I-929:</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+</ul>
+<p><strong><span class="tag mk">PRÁTICA DE MERCADO</span></strong> Prazo é <strong>estimativa</strong>, não promessa. Sempre informe ao cliente que pode haver RFE e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>Status U não conta como admissão para o ajuste pela INA 245(a)</strong> (alerta de 03/11/2025, PM Vol. 7, Parte B, Cap. 2, aplicando <em>Sanchez v. Mayorkas</em>) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span>. Quem é U e quer o green card por outro caminho, como uma petição familiar pelo 245(a), não pode usar a concessão do U como admissão. <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>RFE comum:</strong> Suplemento B vencido ou incompleto; pacote incompleto que impede a BFD; antecedentes sem certidões completas; familiar sem prova do vínculo; no I-485, lacunas na prova dos 3 anos de presença contínua ou falta de prova de que não houve recusa de ajuda.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> certificação inválida ou retirada; inadmissibilidade sem perdão; antecedentes graves que pesam na discricionariedade; no I-485, status vencido antes do protocolo, quebra da presença contínua ou recusa injustificada de ajudar.</li>
+<li><strong>Consequências de uma negativa:</strong> perda da deferred action e do EAD ligados ao pedido; permanência sem status; possível NTA e processo de deportação <span class="tag chk">CONFERIR o memorando de NTA de 2025 e sua aplicação a U; fonte: memorando, não o PM</span>; familiares derivados dependem do pedido do titular.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> todo caso de visto U. Com prioridade: processo ou ordem de deportação; antecedentes criminais, inclusive novos depois do protocolo; BFD negada; EAD perto de vencer; certificação retirada ou autoridade que pede nova colaboração; qualquer plano de viagem; filho perto de 21 anos ou irmão perto de 18; casamento ou divórcio durante o processo; status U perto do vencimento; dúvida entre U, T, VAWA ou asilo.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>O que acontece quando o USCIS considera o pedido elegível, mas os 10.000 vistos do ano já foram usados? <strong>Resposta:</strong> a pessoa entra na lista de espera; se estiver nos EUA, recebe deferred action e pode receber EAD <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Bona fide determination é a aprovação do visto U? <strong>Resposta:</strong> não. É uma análise preliminar (pedido completo, certificação válida, declaração, antecedentes) que pode levar, de forma discricionária, a deferred action e EAD.</li>
+<li>Deferred action dá status legal ao cliente? <strong>Resposta:</strong> não. É uma decisão administrativa de não priorizar a remoção; não é status e pode ser revista.</li>
+<li>Cite três requisitos do green card com base no visto U. <strong>Resposta:</strong> 3 anos de presença física contínua desde a admissão como U; não ter recusado, sem motivo razoável, ajudar as autoridades; permanência justificada por razões humanitárias, união familiar ou interesse público; status U válido ao protocolar <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>O cliente pergunta: "Quantos anos falta para sair meu visto U?". O que o comercial responde? <strong>Resposta:</strong> que existe lista de espera, que o prazo é uma estimativa consultada na página oficial do USCIS (com data da consulta), que pode haver RFE e que não há prazo garantido; não informa anos de memória.</li>
+</ol></article>
+<nav class="pager"><a href="video-2.3-visto-u-elegibilidade-certificacao.html"><small>← Anterior · 2.3</small>Visto U: elegibilidade e certificação</a><a class="next" href="video-5.1-eb1a-criterios-e-analise.html"><small>Próximo · 5.1 →</small>EB-1A: critérios e análise em duas etapas</a></nav></main></body></html>

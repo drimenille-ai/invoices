@@ -1,0 +1,187 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Prep Work &amp; Case 2.3</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Prep Work & Case</b></span><a href="../case.html">← Trilha Prep Work & Case</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../case.html">Guia Prep Work & Case</a><a href="../v/video-2.3-visto-u-elegibilidade-certificacao.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">2.3 · Visto U: elegibilidade e certificação</h1>
+<div class="chips"><span class="chip k">Prep Work & Case</span><span class="chip">Vídeo de 12 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 2.3 (12 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Explicar o que é o visto U e as diferenças práticas em relação ao visto T.</li>
+<li>Reconhecer os cinco requisitos centrais: crime qualificado, dano substancial, informação sobre o crime, ajuda às autoridades e ligação do crime com os EUA.</li>
+<li>Entender o Suplemento B do I-918: quem certifica, por que é obrigatório, por que ninguém pode obrigar a autoridade a assinar e qual é a validade.</li>
+<li>Saber o que compõe a declaração pessoal e as demais provas.</li>
+<li>Acolher a vítima de crime com segurança, sem julgamento e sem promessas.</li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Vítima de <strong>atividade criminosa qualificada</strong> (lista da lei, incluindo tentativa, conspiração ou solicitação e "atividade semelhante" com elementos substancialmente parecidos) <span class="tag chk">CONFERIR NO PM lista completa e redação</span>. Lista de referência para o slide: abdução; contato sexual abusivo; chantagem; violência doméstica; extorsão; cárcere privado; mutilação genital feminina; agressão grave; fraude na contratação de mão de obra estrangeira; tomada de reféns; incesto; servidão involuntária; sequestro; homicídio culposo; homicídio doloso; obstrução da justiça; peonagem; perjúrio; prostituição; estupro; agressão sexual; exploração sexual; comércio de escravos; perseguição (stalking); tortura; tráfico; intimidação de testemunha; restrição criminosa ilegal <span class="tag chk">CONFERIR NO PM tradução e itens</span>.</li>
+<li><strong><span class="tag chk">CONFERIR NO PM</span></strong> <strong>Vítima indireta:</strong> quando a vítima direta morreu em homicídio ou é menor de idade ou incapaz, certos familiares (cônjuge; filhos menores de 21; se a vítima direta tinha menos de 21, pais e irmãos solteiros menores de 18) podem pedir; também a hipótese de "vítima espectadora" (bystander).</li>
+<li><strong><span class="tag chk">CONFERIR NO PM</span></strong> Quem participou do crime não é considerado vítima dele.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Dano físico ou mental substancial</strong> resultante da vitimização, avaliado por fatores como natureza do ferimento, gravidade da conduta, gravidade e duração do dano, dano permanente ou sério e agravamento de condição anterior; uma série de atos pode, em conjunto, ser substancial <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Possui informação</strong> confiável sobre o crime; se menor de 16 anos ou incapaz, pai, mãe, responsável legal ou representante pode possuí-la e prestá-la <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Foi, é ou provavelmente será útil</strong> às autoridades (polícia, promotoria, juiz ou outra autoridade com responsabilidade de investigar ou processar); dever contínuo de não recusar, sem motivo razoável, ajuda pedida <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> O crime <strong>ocorreu nos EUA</strong> (incluindo território indígena e instalações militares) ou em seus territórios e possessões, <strong>ou violou lei dos EUA</strong> que permita processo extraterritorial <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Certificação (I-918 Suplemento B)</strong> obrigatória, assinada por autoridade certificadora (chefe do órgão, supervisor designado ou juiz) e assinada nos <strong>6 meses anteriores</strong> ao protocolo do I-918 <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Declaração pessoal</strong> assinada descrevendo os fatos da vitimização <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Admissível ou com perdão pelo <strong>I-192</strong> (vídeo 2.4).</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> O USCIS considera <strong>qualquer prova crível</strong>, mas a certificação é indispensável <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Base legal citada pelo PM: INA 101(a)(15)(U), INA 214(p) e 8 CFR 214.14 <span class="tag chk">CONFERIR</span>.</li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ <strong>I-918</strong> (Petition for U Nonimmigrant Status): edição atual; assinado; respostas consistentes com a declaração e a certificação.<br />
+- ☐ <strong>I-918, Suplemento B</strong>: assinado pela autoridade certificadora; <strong>data de assinatura dentro dos 6 meses anteriores ao protocolo</strong> <span class="tag chk">CONFERIR NO PM</span>; conferir nas instruções se a assinatura precisa ser original ou se cópia é aceita <span class="tag chk">CONFERIR</span>; todos os campos preenchidos pela autoridade (crime, papel da vítima, ajuda prestada).<br />
+- ☐ <strong>I-918, Suplemento A</strong>, um por familiar, se houver (vídeo 2.4).<br />
+- ☐ <strong>I-192</strong>, se houver inadmissibilidade (vídeo 2.4).<br />
+- ☐ <strong>I-765</strong>, se o advogado indicar (vídeo 2.4).<br />
+- ☐ <strong>G-28</strong> do advogado parceiro.</p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte e outros documentos de identidade (cópias legíveis).<br />
+- ☐ Certidão de nascimento (prova de idade, importante para vítimas menores de 16 anos e para os familiares).<br />
+- ☐ I-94 ou registro de entrada, se houver.</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ <strong>Declaração pessoal</strong> assinada e datada: crime, dano, ajuda às autoridades e, se houver, inadmissibilidade (conforme orientação do advogado).<br />
+- ☐ Boletins de ocorrência, medidas protetivas, documentos do processo criminal (denúncia, sentença, intimações como testemunha).<br />
+- ☐ Provas do dano: laudos médicos, relatórios de terapia ou de psicólogo, fotos, registros de emergência, declarações de pessoas próximas.<br />
+- ☐ Provas da ajuda: intimações, cartas da promotoria, registros de depoimento.<br />
+- ☐ Para vítima indireta: certidão de óbito da vítima direta ou prova da incapacidade e prova do vínculo familiar <span class="tag chk">CONFERIR NO PM</span>.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa para o inglês de todo documento estrangeiro, com certificado do tradutor.</p>
+<p><strong>Taxas</strong><br />
+- ☐ Confirmar no G-1055 que o I-918 e o Suplemento B continuam sem taxa; conferir o Suplemento A e o I-192.</p>
+<p><strong>Prazos de controle (prep work)</strong><br />
+- ☐ <strong>Data de assinatura do Suplemento B</strong> e a data-limite de protocolo (6 meses) <span class="tag chk">CONFERIR NO PM</span>; alerta com antecedência para não perder a certificação.<br />
+- ☐ Prazo de cada RFE ou NOID: somente a data escrita no aviso do USCIS.</p>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li><strong>Controle da certificação:</strong> registrar a data de assinatura do Suplemento B no sistema assim que ele chegar; calcular a data-limite de protocolo (6 meses) <span class="tag chk">CONFERIR NO PM</span>; montar o pacote para protocolar com folga.</li>
+<li><strong>Conferência do Suplemento B:</strong> autoridade e signatário identificados; crime marcado; campos sobre dano e ajuda preenchidos; assinatura e data presentes. Qualquer falha vai ao advogado antes do envio; o prep work não contata a autoridade por conta própria.</li>
+<li><strong>Consistência:</strong> datas, local do crime e nome do agressor iguais na declaração, no B.O., na certificação e no I-918.</li>
+<li><strong>Provas do dano:</strong> pedir ao cliente laudos e relatórios de terapia existentes; se não houver, informar o advogado (não indicar profissionais por conta própria sem orientação).</li>
+<li><strong>Sigilo e segurança:</strong> canal de contato seguro registrado na ficha; nada de recados por voz; correspondência para endereço seguro definido pelo advogado.</li>
+<li><strong>Antecedentes e entradas/saídas:</strong> registrar tudo por escrito para o advogado avaliar o I-192.</li>
+<li><strong>Atendimento informado pelo trauma:</strong> não repetir perguntas sobre o crime já respondidas; usar a ficha do caso.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-918 (Visto U)</td>
+<td>Pedido de status U</td>
+<td>US$ 0</td>
+<td>Suplemento B (certificação policial) sem taxa</td>
+</tr>
+<tr>
+<td>I-918 Suplemento A</td>
+<td>Familiar derivado do U</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td>Valor não consta da tabela central do guia</td>
+</tr>
+<tr>
+<td>I-192</td>
+<td>Perdão de inadmissibilidade para T/U</td>
+<td>US$ 1.100</td>
+<td>Isenção ou fee waiver conforme a categoria <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li>I-918 (pedido de status U):<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+</ul>
+<p><strong><span class="tag mk">PRÁTICA DE MERCADO</span></strong> Prazo é <strong>estimativa</strong>, não promessa. Sempre informe ao cliente que pode haver RFE e que o RFE reinicia ou alonga a contagem. Não informe anos de espera de memória (ver vídeo 2.4).</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> Suplemento B incompleto, sem assinatura de autoridade competente ou assinado há mais de 6 meses no protocolo; declaração pessoal que não descreve o dano ou a ajuda prestada; dano substancial sem laudos ou provas; divergências entre B.O., certificação e declaração; traduções incompletas.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> ausência de certificação válida; crime que não é qualificado nem "semelhante"; dano não substancial; recusa injustificada de ajudar; crime sem ligação com os EUA; inadmissibilidade sem perdão; credibilidade comprometida.</li>
+<li><strong>Consequências de uma negativa:</strong> a pessoa continua sem status e sem a proteção do U; pode haver NTA, a notificação para comparecer ao juiz de imigração <span class="tag chk">CONFERIR o memorando de NTA de 2025 e sua aplicação a U; fonte: memorando, não o PM</span>; a autoridade pode retirar a certificação se a vítima deixar de colaborar <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> <strong>todo caso de visto U</strong>, sem exceção. Com prioridade: perigo imediato ou vítima que mora com o agressor; processo de remoção ou ordem de deportação; antecedentes criminais; crime ocorrido fora dos EUA; crime cujo nome não aparece na lista; vítima indireta; vítima menor de 16 anos ou incapaz; autoridade que recusou a certificação; certificação perto de vencer; dúvida entre U, T, VAWA ou asilo.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Qual é a principal diferença do Suplemento B no visto U em comparação com o visto T? <strong>Resposta:</strong> no visto U, o Suplemento B (certificação) é obrigatório; no visto T, o Suplemento B é opcional.</li>
+<li>Por quanto tempo a certificação do Suplemento B é aceita? <strong>Resposta:</strong> ela precisa ter sido assinada nos 6 meses anteriores ao protocolo do I-918 <span class="tag chk">CONFERIR NO PM</span>. Se vencer, é preciso obter nova certificação.</li>
+<li>A cliente foi vítima de furto no estacionamento. Ela é elegível ao visto U? <strong>Resposta:</strong> furto, sozinho, não está na lista de crimes qualificados; mas o comercial não decide: leva ao advogado, que verifica se o episódio envolveu algum crime qualificado ou semelhante.</li>
+<li>A ajuda às autoridades precisa ter resultado em condenação do agressor? <strong>Resposta:</strong> não. A pessoa deve ter sido, estar sendo ou provavelmente vir a ser útil, e não pode recusar, sem motivo razoável, ajuda pedida depois.</li>
+<li>Uma pessoa que hoje mora no Brasil pode pedir o visto U? <strong>Resposta:</strong> pode, desde que o crime tenha ocorrido nos EUA ou violado lei dos EUA e os demais requisitos sejam cumpridos. Avaliação do advogado.</li>
+</ol></article>
+<nav class="pager"><a href="video-2.2-visto-t-processo-familia-green-card.html"><small>← Anterior · 2.2</small>Visto T: processo, família e green card</a><a class="next" href="video-2.4-visto-u-processo-bfd-lista-espera-green-card.html"><small>Próximo · 2.4 →</small>Visto U: processo, bona fide determination, lista de espera, família e green card</a></nav></main></body></html>

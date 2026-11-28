@@ -1,0 +1,195 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Comercial 4.3</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Comercial</b></span><a href="../com.html">← Trilha Comercial</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../com.html">Guia Comercial</a><a href="../v/video-4.3-residencia-condicional-i-751.html">Abrir o vídeo completo (roteiro) →</a></div>
+<h1 class="disp">4.3 · Residência condicional e o I-751</h1>
+<div class="chips"><span class="chip k">Comercial</span><span class="chip">Vídeo de 12 min</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><blockquote>
+<p>⚠️ Material interno, versão 1. Conteúdo do USCIS Policy Manual ainda <strong>não conferido na fonte</strong>, com verificação parcial em 28/11/2026. Itens <span class="tag chk">CONFERIR NO PM</span> devem ser validados antes do uso. Não é aconselhamento jurídico.</p>
+</blockquote>
+<p><strong>Vídeo:</strong> 4.3 (12 min)</p>
+<p><strong>O que você vai aprender:</strong></p>
+<ul>
+<li>Identificar quando o green card por casamento é <strong>condicional</strong> (2 anos) e quando é definitivo (10 anos).</li>
+<li>Dominar a <strong>janela de 90 dias</strong> antes do vencimento para o <strong>I-751 conjunto</strong>.</li>
+<li>Diferenciar o <strong>pedido conjunto</strong> do <strong>pedido com dispensa</strong> (divórcio com casamento de boa-fé, agressão ou crueldade extrema, sofrimento extremo) e a situação de viuvez.</li>
+<li>Explicar a <strong>extensão da validade do cartão pelo recibo</strong> do I-751.</li>
+<li>Reconhecer os <strong>riscos de perder o prazo</strong> e quando levar o caso ao advogado.</li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong>Quem é residente condicional:</strong> quem obteve a residência com base em casamento (ou como filho derivado) quando o casamento tinha <strong>menos de 2 anos na data da concessão</strong> (aprovação do ajuste ou admissão com visto de imigrante). <span class="tag pm">REGRA OFICIAL – PM</span> (base citada pelo PM: INA 216) <span class="tag chk">CONFERIR</span></li>
+<li><strong>Validade do cartão condicional:</strong> 2 anos a partir da data em que a pessoa se tornou residente. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Pedido conjunto (I-751):</strong> <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Protocolado nos <strong>90 dias anteriores</strong> ao 2º aniversário da residência (data de vencimento do cartão).</li>
+<li>Os dois cônjuges assinam; casamento ainda existente (não anulado nem terminado).</li>
+<li>Casamento celebrado de acordo com as leis do local, não para obter benefício imigratório, e sem pagamento para o casamento (exceto honorários legítimos). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Pedido com dispensa (waiver) ou pedido individual:</strong> <span class="tag pm">REGRA OFICIAL – PM</span> (base citada pelo PM: INA 216(c)(4)) <span class="tag chk">CONFERIR</span></li>
+<li>Casamento de boa-fé terminado por divórcio ou anulação (divórcio já concluído). <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Agressão ou crueldade extrema contra o residente condicional ou o filho dele, pelo cônjuge cidadão ou residente; não exige divórcio; proteções de confidencialidade. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li>Sofrimento extremo (extreme hardship) causado pela perda do status e pela saída do país. <span class="tag chk">CONFERIR NO PM se só conta o sofrimento surgido durante a residência condicional</span></li>
+<li>Morte do cônjuge: pedido individual com certidão de óbito. <span class="tag chk">CONFERIR NO PM se é tratado como dispensa ou como pedido individual próprio</span></li>
+<li>Em regra, a dispensa pode ser pedida a qualquer momento depois da concessão da residência condicional, sem depender da janela de 90 dias. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Filhos condicionais:</strong> podem ser incluídos no I-751 do pai ou da mãe quando obtiveram a residência ao mesmo tempo ou dentro de prazo próximo; caso contrário, apresentam pedido próprio. <span class="tag chk">CONFERIR NO PM prazo exato</span></li>
+<li><strong>Protocolo atrasado:</strong> aceito só com explicação escrita de justa causa e circunstâncias atenuantes; decisão discricionária do USCIS. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Término da residência condicional:</strong> automático no 2º aniversário se o I-751 não for protocolado; também pode ocorrer antes se o casamento for anulado ou terminado (exceto por morte) ou se houver pagamento pelo casamento. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Revisão na corte de imigração:</strong> depois de negativa ou término, a questão pode ser revista pelo juiz de imigração no processo de remoção. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Extensão por recibo:</strong> recibo do I-751 + cartão vencido = prova de status por <strong>48 meses</strong> após o vencimento, segundo a política adotada em 2023. <span class="tag chk">CONFERIR período NO PM</span></li>
+<li><strong>Naturalização:</strong> cônjuge de cidadão, em regra, após 3 anos de residência e de casamento e vida em comum; a condição precisa ser removida antes da naturalização, e o USCIS pode decidir o I-751 junto com o N-400. <span class="tag chk">CONFERIR NO PM, Vol. 12</span> (ver Trilha 7)</li>
+</ul>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li><strong>I-751 – remoção de condição:</strong><blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+</ul>
+<p><strong>Prática de mercado obrigatória no discurso:</strong> prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p><strong>Forma de pagamento:</strong> desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). <span class="tag pm">REGRA OFICIAL – PM</span> Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span></p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-751</td>
+<td>Remoção de condição (green card de 2 anos por casamento)</td>
+<td>US$ 750</td>
+<td></td>
+</tr>
+<tr>
+<td>N-400</td>
+<td>Naturalização (cidadania)</td>
+<td>US$ 760 (papel) / US$ 710 (online); taxa reduzida: US$ 380</td>
+<td>Taxa reduzida depende da renda <span class="tag chk">CONFERIR</span>. Citado só como referência para o planejamento futuro (Trilha 7)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> provas de vida em comum só anteriores ao green card ou concentradas num curto período; declarações de terceiros sem os dados mínimos; divórcio informado como pendente (o USCIS pode pedir a sentença final) <span class="tag chk">CONFERIR NO PM</span>; cópia do cartão ausente; filhos não incluídos ou incluídos indevidamente.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> prova insuficiente de que o casamento foi de boa-fé; dispensa por divórcio sem divórcio concluído; protocolo atrasado sem justa causa aceita; indícios de fraude matrimonial; não comparecimento à biometria ou entrevista. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Consequências de uma negativa:</strong> término da residência condicional, perda do status, emissão de NTA e processo de remoção (com possível revisão pelo juiz de imigração) <span class="tag chk">CONFERIR NO PM</span>; achado de fraude pode gerar a barreira permanente da INA 204(c).</li>
+<li><strong>Consequências de perder o prazo:</strong> término automático da residência no 2º aniversário; presença sem status; risco de NTA, ampliado pelo memorando de NTA de 2025 <span class="tag chk">CONFERIR – fonte: memorando, não o PM</span>; dificuldade para trabalhar e viajar.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong></li>
+<li>Prazo do I-751 já vencido.</li>
+<li>Divórcio pendente, litigioso ou concluído antes do protocolo.</li>
+<li>Separação de fato, ainda que o casal aceite assinar junto.</li>
+<li>Violência doméstica ou crueldade extrema (ver Trilha 3 – VAWA).</li>
+<li>Morte do cônjuge.</li>
+<li>Prisão, acusação ou condenação desde a residência.</li>
+<li>Viagens longas ao exterior ou residência fora dos EUA durante o período condicional.</li>
+<li>Cliente com NTA, audiência ou carta de término de status.</li>
+<li>Cliente que quer pedir a cidadania com o I-751 pendente.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Seu green card é condicional. Em até dois anos haverá uma segunda etapa, o I-751, com prazo certo e custo próprio."</td>
+<td>"Agora você é residente para sempre, não precisa fazer mais nada."</td>
+</tr>
+<tr>
+<td>"A janela para o pedido conjunto abre 90 dias antes do vencimento do cartão. Vamos te avisar."</td>
+<td>"Manda quando der, não tem pressa."</td>
+</tr>
+<tr>
+<td>"Se o casamento terminou, pode existir um caminho pela dispensa. Vou levar ao advogado e retorno com a orientação."</td>
+<td>"Divorciou, perdeu o green card."</td>
+</tr>
+<tr>
+<td>"O recibo do I-751, junto com o cartão vencido, prova seu status por um período; guarde o original."</td>
+<td>"Cartão vencido não vale nada, não viaje nunca."</td>
+</tr>
+<tr>
+<td>"Se o prazo já passou, precisamos do advogado antes de qualquer protocolo."</td>
+<td>"Atrasou um pouco, sem problema, é só mandar."</td>
+</tr>
+<tr>
+<td>"Você está seguro conosco para falar disso; vou encaminhar ao advogado com total sigilo." (caso de violência)</td>
+<td>"Me conta tudo o que ele fez para eu ver se dá."</td>
+</tr>
+<tr>
+<td>"O valor de referência é este, mas confirmamos no site do USCIS antes do pagamento."</td>
+<td>"A taxa não muda."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quando o green card por casamento é condicional? <strong>Resposta:</strong> Quando o casamento tem menos de 2 anos na data da concessão da residência (aprovação do ajuste ou entrada com visto de imigrante), e não na data do protocolo.</li>
+<li>Quando o I-751 conjunto deve ser protocolado? <strong>Resposta:</strong> Nos 90 dias anteriores ao vencimento do cartão condicional (2º aniversário da residência).</li>
+<li>A cliente se divorciou um ano depois de receber o green card condicional. Ela perdeu o direito de remover a condição? <strong>Resposta:</strong> Não necessariamente. Ela pode pedir a dispensa por casamento de boa-fé terminado em divórcio, provando que o casamento era verdadeiro. Levar ao advogado.</li>
+<li>O que o recibo do I-751 faz pelo cliente? <strong>Resposta:</strong> Junto com o green card vencido, prova a continuidade do status por um período após o vencimento (48 meses pela política de 2023 <span class="tag chk">CONFERIR período</span>), para trabalho e viagem.</li>
+<li>O que acontece se o I-751 não for protocolado? <strong>Resposta:</strong> A residência condicional termina automaticamente no 2º aniversário; a pessoa fica sem status e pode receber NTA. Protocolo atrasado só com justificativa escrita de justa causa, sem garantia de aceitação.</li>
+</ol></article>
+<nav class="pager"><a href="video-4.2-green-card-casamento-cidadao.html"><small>← Anterior · 4.2</small>Green card por casamento com cidadão americano</a><a class="next" href="video-4.4-visto-k1-noivos.html"><small>Próximo · 4.4 →</small>Visto K-1 (noivo ou noiva de cidadão americano)</a></nav></main></body></html>
