@@ -3,7 +3,7 @@
 **Trilha:** 1 — Status de Não-Imigrante dentro dos EUA · **Instrutor(a):** Instrutor(a) da Trilha 1
 **Duração estimada:** 11 min (~1.450 palavras de narração)
 **Público:** Comercial · Prep Work & Case
-**Base no Policy Manual:** PM, Vol. 2 (Não-Imigrantes), Parte F (estudantes F) [CONFERIR se a parte tem conteúdo publicado e quais capítulos]; PM, Vol. 2, Parte A (mudança de status e reinstatement) [capítulo a confirmar]; PM, Vol. 10 (Autorização de trabalho), para o I-765 de OPT [Parte a confirmar] · Base regulatória que o PM aplica: 8 CFR 214.2(f) [CONFERIR] · Fora do PM: SEVP/ICE (SEVIS, regras do DSO, assinatura de viagem), Departamento de Estado (visto F-1).
+**Base no Policy Manual:** PM, Vol. 2 (Não-Imigrantes), Parte F (Students), Caps. 1 a 9: Cap. 3 curso em tempo integral e carga reduzida, Cap. 4 transferência, Cap. 5 treinamento prático, Cap. 6 trabalho, Cap. 7 ausências, Cap. 9 dependentes [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]; PM, Vol. 2, Parte A (mudança de status e reinstatement) [capítulo a confirmar] · Base regulatória que o PM aplica: 8 CFR 214.2(f) [CONFERIR] · Fora do PM: SEVP/ICE (SEVIS, regras do DSO, assinatura de viagem), Departamento de Estado (visto F-1).
 
 > ⚠️ **Aviso de versão (v1):** conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), **sem verificação direta na fonte**, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados [CONFERIR NO PM] devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e **não é aconselhamento jurídico**.
 
@@ -101,6 +101,8 @@
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule); SEVIS: ICE/SEVP – DHS]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Pedido | Formulário | Valor de referência |
 |---|---|---|
@@ -144,7 +146,7 @@
 5. O que é o reinstatement e quem decide se o cliente deve pedir? **Resposta:** É o pedido ao USCIS (I-539) para restabelecer o status de F-1 depois de uma violação. A decisão de pedir, ou de seguir outro caminho, é do advogado.
 
 ### Pontos a conferir no Policy Manual antes de gravar
-- [ ] Se o PM, Vol. 2, Parte F, tem conteúdo publicado sobre manutenção de status F-1 e quais capítulos.
+- [x] Vol. 2, Parte F, publicada (Caps. 1 a 9) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Alerta de 27/08/2024: aulas online, transferência, período de graça e STEM OPT. Conferir o texto desses capítulos.
 - [ ] Carga mínima por tipo de curso (inclusive cursos de inglês) e limite de aulas online.
 - [ ] Prazo para comunicar mudança de endereço (10 dias) e se o AR-11 também é exigido do F-1.
 - [ ] Regras de transferência (prazo para iniciar na nova escola) e de carga reduzida (motivos e limites).

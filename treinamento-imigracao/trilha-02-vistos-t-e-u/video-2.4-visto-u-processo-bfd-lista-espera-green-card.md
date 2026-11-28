@@ -151,6 +151,8 @@
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
@@ -165,6 +167,7 @@
 | I-912 | Pedido de isenção de taxa (fee waiver) | Sem taxa | Só para formulários e categorias elegíveis |
 
 ### Riscos e sinais de alerta
+- **Status U não conta como admissão para o ajuste pela INA 245(a)** (alerta de 03/11/2025, PM Vol. 7, Parte B, Cap. 2, aplicando *Sanchez v. Mayorkas*) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Quem é U e quer o green card por outro caminho, como uma petição familiar pelo 245(a), não pode usar a concessão do U como admissão. [LEVAR AO ADVOGADO]
 - **RFE comum:** Suplemento B vencido ou incompleto; pacote incompleto que impede a BFD; antecedentes sem certidões completas; familiar sem prova do vínculo; no I-485, lacunas na prova dos 3 anos de presença contínua ou falta de prova de que não houve recusa de ajuda.
 - **Motivos frequentes de NOID ou negativa:** certificação inválida ou retirada; inadmissibilidade sem perdão; antecedentes graves que pesam na discricionariedade; no I-485, status vencido antes do protocolo, quebra da presença contínua ou recusa injustificada de ajudar.
 - **Consequências de uma negativa:** perda da deferred action e do EAD ligados ao pedido; permanência sem status; possível NTA e processo de deportação [CONFERIR o memorando de NTA de 2025 e sua aplicação a U; fonte: memorando, não o PM]; familiares derivados dependem do pedido do titular.

@@ -180,6 +180,8 @@ Resumindo: o L-1 exige relação qualificada entre as empresas, um ano contínuo
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
@@ -193,6 +195,7 @@ Resumindo: o L-1 exige relação qualificada entre as empresas, um ano contínuo
 | Taxas consulares | Visto L no consulado | [PREENCHER: valor atual no site do Departamento de Estado] | [FONTE DIFERENTE DO PM: Departamento de Estado] |
 
 ### Riscos e sinais de alerta
+- **Empresa individual (sole proprietorship) não pode pedir L-1 para o próprio dono**, porque não é uma pessoa jurídica separada dele (alerta de 20/10/2023, PM Vol. 2, Parte L) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Cliente com firma individual: [LEVAR AO ADVOGADO] antes de qualquer promessa.
 - **RFE comum:** relação societária mal documentada ou contraditória; falta de prova de que a empresa no exterior continua fazendo negócios; descrição de cargo genérica, sem funções e percentuais; organograma sem folha de pagamento correspondente; L-1B sem demonstrar por que o conhecimento é diferente do comum; escritório novo sem contrato de locação adequado ou sem prova do investimento.
 - **Motivos frequentes de NOID ou negativa:** beneficiário que faz principalmente trabalho operacional; empresa nos EUA sem operação real; ano de trabalho no exterior não comprovado; perda da relação qualificada (venda, fechamento, mudança de participação); extensão de escritório novo sem crescimento; inconsistências ou fraude.
 - **Consequências de uma negativa:** perda das taxas e, muitas vezes, de parte do investimento; o beneficiário e os dependentes L-2 podem ficar sem status, acumular presença ilegal e receber um NTA, situação que o memorando do USCIS de 2025 sobre NTA ampliou [CONFERIR: a fonte é um memorando, não o PM]; a negativa fica no histórico e pesa em pedidos futuros (inclusive de green card); fraude ou declaração falsa pode gerar inadmissibilidade. [CONFERIR NO PM]

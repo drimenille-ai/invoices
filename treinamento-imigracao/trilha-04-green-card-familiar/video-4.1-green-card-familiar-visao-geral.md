@@ -145,6 +145,8 @@
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
@@ -160,6 +162,7 @@
 - **Taxas consulares (processamento do visto de imigrante e da declaração de sustento no Departamento de Estado):** [PREENCHER valor atual] [FONTE DIFERENTE DO PM: Departamento de Estado]
 
 ### Riscos e sinais de alerta
+- **Status U não conta como admissão para o ajuste pela INA 245(a)** (alerta de 03/11/2025, PM Vol. 7, Parte B, Cap. 2, aplicando *Sanchez v. Mayorkas*) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Quem é U e quer o green card por outro caminho, como uma petição familiar pelo 245(a), não pode usar a concessão do U como admissão. [LEVAR AO ADVOGADO]
 - **RFE comum:** prova insuficiente do status do peticionário; certidão sem os nomes dos pais ou sem averbações; tradução incompleta ou sem declaração do tradutor; falta de prova da dissolução de casamentos anteriores; prova de vínculo entre irmãos incompleta (F4); I-94 ausente no ajuste.
 - **Motivos frequentes de NOID ou negativa:** parentesco não comprovado; beneficiário inelegível para ajuste (entrada sem inspeção sem 245(i); impedimentos da 245(c) em categoria de preferência); I-485 protocolado sem visto disponível; inadmissibilidade (fraude, antecedentes criminais, presença ilegal, deportação anterior); suspeita de fraude no parentesco. [CONFERIR NO PM]
 - **Consequências de uma negativa:** perda das taxas pagas; fim da autorização de trabalho e do advance parole ligados ao I-485 [CONFERIR NO PM]; para quem está sem status, risco de NTA e processo de deportação, ampliado pelo memorando de NTA de 2025 [CONFERIR – fonte: memorando do USCIS, não o PM]; acúmulo de presença ilegal e inadmissibilidade futura. Recurso de I-130 negado: [LEVAR AO ADVOGADO].

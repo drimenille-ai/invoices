@@ -126,6 +126,8 @@
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
@@ -167,6 +169,7 @@
 | "Os valores são de referência e serão conferidos no site do USCIS antes do pagamento." | "O pacote todo custa exatamente isso." |
 
 ### Para Prep Work & Case: pontos de atenção na montagem
+- **I-693:** em regra, o exame médico vale só para o pedido com o qual foi apresentado, como o I-485 (alerta de 11/06/2025, PM Vol. 8, Parte B, Cap. 4) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Não reaproveitar exame de outro pedido.
 - **Linha do tempo migratória e conjugal** dos dois cônjuges antes de qualquer formulário: entradas, status, casamentos e divórcios, filhos, endereços dos últimos anos, empregos.
 - **Consistência total** entre I-130, I-130A, I-485, I-864 e documentos: nomes, datas, endereços, empregos. Divergência gera RFE ou dúvida na entrevista.
 - **I-864:** use a tabela de renda vigente (I-864P) e confira se a renda atual e a do último imposto atendem ao mínimo; se não, avalie copatrocinador ou membro da casa e explique ao cliente o peso jurídico do compromisso. [CONFERIR]

@@ -122,6 +122,8 @@ Nome do arquivo: `video-<trilha>.<n>-<slug>.md` (ex.: `video-2.1-visto-t-elegibi
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
 
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
+
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
 | I-539 | Extensão ou mudança de status de não-imigrante | US$ 470 (papel) / US$ 420 (online) | Biometria incluída na taxa desde 2024 [CONFERIR] |
@@ -143,7 +145,7 @@ Nome do arquivo: `video-<trilha>.<n>-<slug>.md` (ex.: `video-2.1-visto-t-elegibi
 | I-918 (Visto U) | Pedido de status U | US$ 0 | Suplemento B (certificação policial) sem taxa |
 | I-192 | Perdão de inadmissibilidade para T/U | US$ 1.100 | Isenção ou fee waiver conforme a categoria [CONFERIR] |
 | I-360 | VAWA (autopetição) / SIJS | VAWA: US$ 0. SIJS: US$ 0 na tabela de 2024 | A lei H.R. 1 (2025) pode ter criado taxa para o SIJS [CONFERIR] |
-| I-912 | Pedido de isenção de taxa (fee waiver) | Sem taxa | Só para formulários e categorias elegíveis |
+| I-912 | Pedido de isenção de taxa (fee waiver) | Sem taxa | Só para formulários e categorias elegíveis. A lei H.R. 1 tornou algumas taxas inelegíveis para isenção (PM Vol. 1, Parte B, Cap. 4, alerta de 21/08/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM] |
 | I-589 | Asilo | US$ 100 (H.R. 1, 2025) + taxa anual de US$ 100 enquanto o pedido estiver pendente há mais de 1 ano | Implementação e valores [CONFERIR] |
 | USCIS Immigrant Fee | Emissão do green card após visto de imigrante consular | US$ 235 [CONFERIR] | Pago ao USCIS depois da emissão do visto |
 | **SEVIS I-901** | [FONTE DIFERENTE DO PM: ICE/SEVP – DHS] | F-1/M-1: US$ 350 · J-1: US$ 220 (J de curta duração: US$ 35) | Pago **antes** de enviar a mudança de status para F-1 ou de ir à entrevista consular [CONFERIR] |

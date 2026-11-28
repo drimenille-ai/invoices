@@ -28,6 +28,7 @@ TRILHAS = {
 CHAVE = ["extens", "mudança de status", "visto t", "visto u", "divórcio", "niw", "eb-1a", "eb-3"]
 
 TAGS = [
+    (r"\[(CONFIRMADO[^\]]*)\]", "ok"),
     (r"\[(REGRA OFICIAL[^\]]*)\]", "pm"),
     (r"\[(PRÁTICA DE MERCADO[^\]]*)\]", "mk"),
     (r"\[(FONTE DIFERENTE DO PM[^\]]*)\]", "src"),
@@ -58,6 +59,7 @@ th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px soli
 th{font-weight:700;border-bottom:2px solid var(--ink)}
 .tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
 .tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
 .tag.chk{color:var(--chk);background:var(--chkb)}
 .tag.src{color:var(--src);background:var(--srcb);white-space:normal}
 .tag.adv{color:var(--adv);background:var(--advb)}
@@ -311,7 +313,7 @@ index = f'''<title>Treinamento Total Help</title>
 <div class="stat"><div class="n">~{horas:.1f}h</div><div class="l">de conteúdo gravado</div></div>
 <div class="stat gold"><div class="n">{summary["conferir"]}</div><div class="l">marcações [CONFERIR] a validar no PM antes de gravar</div></div>
 </div></div>
-<p class="notice" style="margin-top:22px"><strong>Versão 1, não verificada na fonte.</strong> O site do USCIS bloqueou o acesso automatizado. Por isso o conteúdo foi escrito a partir do conhecimento sobre o USCIS Policy Manual (até meados de 2026). Cada ponto marcado <span class="tag chk">CONFERIR NO PM</span> precisa ser validado no Policy Manual antes da gravação. Material interno, que não é aconselhamento jurídico.</p>
+<p class="notice" style="margin-top:22px"><strong>Versão 1, não verificada na fonte.</strong> O site do USCIS bloqueou o acesso automatizado. Por isso o conteúdo foi escrito a partir do conhecimento sobre o USCIS Policy Manual (até meados de 2026). Cada ponto marcado <span class="tag chk">CONFERIR NO PM</span> precisa ser validado no Policy Manual antes da gravação. Uma <a href="verificacao.html"><strong>verificação parcial</strong></a> foi feita em 28/11/2026 com a página de atualizações do Policy Manual (atualizada até 08/05/2026): os itens confirmados aparecem com o rótulo <span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span>. Material interno, que não é aconselhamento jurídico.</p>
 <div class="map">{"".join(rows)}</div>
 <div class="legend"><span><i class="k"></i>Processo-chave (os mais trabalhados pela Total Help)</span><span><i></i>Demais serviços</span></div>
 </div></section>
@@ -337,12 +339,13 @@ index = f'''<title>Treinamento Total Help</title>
 <li><span class="tag chk">CONFERIR NO PM</span> Validar na fonte antes de gravar.</li>
 <li><span class="tag src">FONTE DIFERENTE DO PM</span> Taxas, prazos, SEVIS ou regra consular.</li>
 <li><span class="tag adv">LEVAR AO ADVOGADO</span> Comercial e prep work não decidem; escalar.</li>
+<li><span class="tag ok">CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM</span> Confirmado no PDF de atualizações do PM.</li>
 <li><span class="tag fill">PREENCHER</span> Dado a consultar no site oficial e completar.</li>
 </ul></div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap ref">
 <div><h2 class="disp">Taxas de referência</h2>
-<p class="reminder">⚠️ Os valores das taxas de imigração e da taxa SEVIS podem ser alterados sem aviso prévio. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p class="reminder">⚠️ Os valores das taxas de imigração e da taxa SEVIS podem ser alterados sem aviso prévio. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.<br>Desde 28/10/2025, o USCIS só aceita pagamento eletrônico (cartão ou débito em conta pelo G-1650). Pagamento em papel só com isenção (G-1651).</p>
 <p style="font-size:14px;color:var(--mute);margin:0">Fonte diferente do PM: tabela do USCIS em vigor desde 01/04/2024 (G-1055) e taxa SEVIS do ICE/SEVP. Valores não conferidos no site nesta versão.</p>
 {md_to_html(sec7)}</div>
 <div><h2 class="disp">Tempos de processamento</h2>{md_to_html(sec8)}</div>
@@ -352,3 +355,11 @@ index = f'''<title>Treinamento Total Help</title>
 '''
 (OUT / "index.html").write_text(index)
 print("index ok")
+
+# ---------- página de verificação ----------
+ver = (ROOT / "verificacao-pm.md").read_text()
+body = f'''
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="index.html">← Mapa do treinamento</a></div>
+<main class="band"><article class="doc" style="max-width:1100px">{md_to_html(ver).replace("<h1>","<h1 style=\'display:block\' class=\'disp\'>")}</article></main>'''
+(OUT / "verificacao.html").write_text(page("Verificação no Policy Manual", body, VIDEO_CSS))
+print("verificacao ok")

@@ -108,6 +108,8 @@
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
@@ -115,6 +117,8 @@
 | I-290B | Moção após negativa (decisão do advogado) | [PREENCHER valor atual no G-1055] | |
 
 ### Riscos e sinais de alerta
+- **Pedido fora do prazo:** o PM trata de quando o USCIS pode, a seu critério, aceitar extensão ou mudança de status pedida depois do vencimento (alerta de 24/01/2024, PM Vol. 2, Parte A, Cap. 4) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. É exceção, nunca estratégia. [LEVAR AO ADVOGADO]
+- **Fatores discricionários (alerta de 19/08/2025):** em extensão e mudança de status, o USCIS pode considerar, por exemplo, pedidos anteriores de parole e envolvimento com organizações antiamericanas ou terroristas (PM Vol. 2, Parte A, Cap. 4 e Parte F, Cap. 8; Vol. 1, Parte E, Cap. 8) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM].
 - **RFE comum:** motivo genérico ou sem prova; falta de prova financeira atual; falta de prova de vínculos com o Brasil; declaração sem data de saída; carta de apoio sem os documentos de quem sustenta; I-94 ausente.
 - **Motivos frequentes de NOID ou negativa:** pedido recebido depois do vencimento do I-94; entrada pelo Visa Waiver; trabalho ou curso regular; intenção imigrante (petição de green card, petição familiar ou de trabalho, asilo); motivo incompatível com turismo; sequência de extensões; falta à biometria; RFE sem resposta; saída dos EUA com o pedido pendente (abandono).
 - **Consequências de uma negativa:** em regra, presença ilegal a partir do dia seguinte à negativa, se o I-94 já venceu [CONFERIR NO PM]; obrigação de sair o quanto antes; visto cancelado por permanência além do prazo [CONFERIR NO PM]; risco de NTA pelo memorando do USCIS de 2025 [CONFERIR: fonte diferente do PM]; barreiras de 3 ou 10 anos ao sair, conforme o tempo acumulado; dificuldade em vistos futuros.

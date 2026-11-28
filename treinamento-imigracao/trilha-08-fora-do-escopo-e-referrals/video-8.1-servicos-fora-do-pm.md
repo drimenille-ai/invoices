@@ -110,6 +110,8 @@
 
 ### Taxas
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 - **Custos de outros órgãos** (taxas consulares, governo do Canadá, passaporte, IRS, registro de empresa no estado, custas judiciais de divórcio): [FONTE DIFERENTE DO PM: consultar o órgão]. Não informar valores de memória. Mudanças de 2025 em custos ligados a vistos (por exemplo, a taxa criada pela lei H.R. 1 de 2025 vinculada à emissão de vistos) devem ser confirmadas no órgão [CONFERIR].
 - **Quando o caso vira pedido ao USCIS**, use só a tabela central (seção 7 do guia) [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]:

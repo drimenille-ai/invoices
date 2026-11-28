@@ -103,6 +103,8 @@
 
 ### Taxas
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 - **Custos do tribunal de imigração, do ICE (ex.: fiança) e do tribunal estadual:** [FONTE DIFERENTE DO PM: consultar o órgão]. Não informar valores. **Honorários do advogado** são definidos pelo advogado; não estimar.
 - **Pedidos ao USCIS citados**, usando só a tabela central (seção 7 do guia) [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]:

@@ -18,6 +18,7 @@ Treinamento em vídeo para o **setor comercial** e para a equipe de **prep work 
 | 8 | Serviços fora do escopo do Policy Manual: triagem e encaminhamento (Lawyer Referral) | `trilha-08-fora-do-escopo-e-referrals/` |
 
 - `_guia-instrutores.md`: regras comuns, modelo de cada vídeo, **tabela central de taxas** e **tempos de processamento**.
+- `verificacao-pm.md`: **verificação parcial** feita em 28/11/2026 com a página de atualizações do Policy Manual (atualizada até 08/05/2026): citações confirmadas, mudanças de 2021–2026 e o que ainda falta conferir.
 - `portal/`: versão navegável em HTML, gerada a partir destes arquivos.
 
 ## O que cada vídeo traz
@@ -38,6 +39,7 @@ Treinamento em vídeo para o **setor comercial** e para a equipe de **prep work 
 - **[CONFERIR NO PM]**: validar na fonte antes de gravar.
 - **[FONTE DIFERENTE DO PM: órgão]**: taxas, prazos, SEVIS ou regra consular.
 - **[LEVAR AO ADVOGADO]**: o comercial e o prep work não decidem; escalar.
+- **[CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]**: citação ou mudança confirmada no PDF de atualizações do PM (o texto do capítulo ainda não foi lido).
 - **[PREENCHER]**: dado a consultar no site oficial e completar.
 
 ## Antes de gravar (passo a passo)

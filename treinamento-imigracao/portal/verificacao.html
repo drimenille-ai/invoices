@@ -1,0 +1,412 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Verificação no Policy Manual</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.ok{color:var(--pm);background:var(--pmb);border:1px solid currentColor;white-space:normal}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="index.html">← Mapa do treinamento</a></div>
+<main class="band"><article class="doc" style="max-width:1100px"><h1 style='display:block' class='disp'>Verificação com a página de atualizações do USCIS Policy Manual</h1>
+<p><strong>Data da verificação:</strong> 28/11/2026 · <strong>Documento usado:</strong> PDF enviado pela Dri, "Policy Manual | USCIS", com a página inicial e a lista de atualizações do Policy Manual ("Current as of May 8, 2026"). São 193 alertas de política e atualizações técnicas, de maio de 2021 a maio de 2026, cada um com resumo e seções afetadas (volume, parte e capítulo).</p>
+<blockquote>
+<p><strong>O que este PDF permite e o que não permite verificar.</strong> Ele traz os <strong>títulos oficiais</strong> de volumes, partes e capítulos e os <strong>resumos das mudanças</strong> de 2021 a 2026. Ele <strong>não</strong> traz o texto dos capítulos. Por isso, critérios em detalhe, prazos legais, listas de documentos e exceções continuam marcados <span class="tag chk">CONFERIR NO PM</span>. Valores de taxas e tempos de processamento não estão no Policy Manual em nenhum caso.</p>
+</blockquote>
+<h2>1. Mudanças de 2021–2026 que afetam o treinamento</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Alerta (resumo)</th>
+<th>Seção do PM</th>
+<th>Efeito no treinamento</th>
+<th>Ajuste feito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28/10/2025 (anunciada em 29/08/2025)</td>
+<td>Pagamento só eletrônico: cartão ou débito em conta (Formulário G-1650). Pagamento em papel só com isenção (G-1651)</td>
+<td>Vol. 1, Parte B, Cap. 3</td>
+<td>Todas as seções de taxas</td>
+<td>Linha "Forma de pagamento" incluída nos 29 vídeos, no guia e no portal</td>
+</tr>
+<tr>
+<td>21/08/2025</td>
+<td>Lei H.R. 1: taxas que <strong>não aceitam</strong> isenção (fee waiver); datas que definem a taxa correta e o prazo</td>
+<td>Vol. 1, Parte B, Caps. 4 e 6</td>
+<td>I-912 e taxas humanitárias</td>
+<td>Nota no guia; quais taxas: conferir no PM e no G-1055</td>
+</tr>
+<tr>
+<td>18/12/2025</td>
+<td>Implementação da nova taxa de parole (H.R. 1)</td>
+<td>Vol. 3, Parte F, Cap. 1</td>
+<td>Trilha 8 (referrals)</td>
+<td>Só citado aqui</td>
+</tr>
+<tr>
+<td>19/08/2025</td>
+<td>Fatores discricionários: pedidos anteriores de parole, envolvimento com organizações antiamericanas ou terroristas</td>
+<td>Vol. 1, Parte E, Cap. 8; Vol. 2, Parte A, Cap. 4 e Parte F, Cap. 8; Vol. 7, Parte A, Cap. 10; Vol. 10, Parte A, Cap. 4</td>
+<td>Extensão, mudança de status, ajuste, EAD</td>
+<td>Risco incluído nos vídeos 1.2 e 1.3</td>
+</tr>
+<tr>
+<td>24/01/2024</td>
+<td>Quando o USCIS pode aceitar, a seu critério, extensão ou mudança de status pedida com atraso</td>
+<td>Vol. 2, Parte A, Cap. 4</td>
+<td>Vídeo 1.2</td>
+<td>Risco incluído no 1.2</td>
+</tr>
+<tr>
+<td>16/07/2021</td>
+<td>Retiradas do Vol. 8 todas as referências à regra dos 90 dias do Departamento de Estado</td>
+<td>Vol. 8</td>
+<td>Vídeo 1.3</td>
+<td>Confirmado no 1.3: é regra consular, não do PM</td>
+</tr>
+<tr>
+<td>20/07/2021</td>
+<td>Orientação sobre mudança de status para F-1</td>
+<td>Vol. 2</td>
+<td>Vídeo 1.3</td>
+<td>Conferir o texto atual (Vol. 2, Parte F, Cap. 8)</td>
+</tr>
+<tr>
+<td>20/12/2023</td>
+<td>Publicada a Parte F do Vol. 2 (estudantes F e M), Caps. 1 a 9</td>
+<td>Vol. 2, Parte F</td>
+<td>Vídeos 1.3 e 1.4</td>
+<td>Citações corrigidas no 1.3 e no 1.4</td>
+</tr>
+<tr>
+<td>27/08/2024 e 25/09/2024</td>
+<td>STEM OPT, aulas online, transferência, período de graça e estudo no exterior; prazo de 60 dias para pedir o STEM OPT após a recomendação do DSO</td>
+<td>Vol. 2, Parte F, Caps. 3, 4, 5 e 7</td>
+<td>Vídeo 1.4</td>
+<td>Citado no 1.4; conferir o texto</td>
+</tr>
+<tr>
+<td>28/02/2025 (referenciado em 12/06/2025)</td>
+<td>Memorando "Issuance of Notices to Appear (NTAs) in Cases Involving Inadmissible and Deportable Aliens"</td>
+<td>Vol. 1, Parte E, Cap. 8; Vol. 7, Partes A, B e Q; Vol. 12, Parte D</td>
+<td>Risco de NTA citado em várias trilhas</td>
+<td><strong>Existência e data confirmadas</strong>; o conteúdo continua a conferir</td>
+</tr>
+<tr>
+<td>27/11/2025</td>
+<td>Efeito da Proclamação Presidencial 10949 (INA 212(f)) nos benefícios discricionários. Uma decisão judicial de 05/06/2026 (final em 11/06/2026) anulou os memorandos PM 602-0192 e PM 602-0194 e o alerta PA 2025-26</td>
+<td>Vol. 1, Parte E, Cap. 8; Vol. 7, Parte A, Cap. 10; Vol. 9, Parte A, Cap. 5; Vol. 10, Parte A, Cap. 4</td>
+<td>Nacionais dos países da proclamação</td>
+<td>Só citado aqui; a lista de países não está no PDF</td>
+</tr>
+<tr>
+<td>08/05/2026</td>
+<td>Ação diferida reafirmada como uso <strong>extraordinário</strong> de discricionariedade</td>
+<td>Vol. 1, Parte I</td>
+<td>Vistos T e U (BFD), SIJS</td>
+<td>Risco a observar; não prometer ação diferida</td>
+</tr>
+<tr>
+<td>06/06/2025</td>
+<td><strong>Eliminada</strong> a consideração automática de ação diferida e EAD para SIJ que espera visto</td>
+<td>Vol. 6, Parte J, Cap. 4</td>
+<td>Vídeo 3.3</td>
+<td>Texto do 3.3 corrigido</td>
+</tr>
+<tr>
+<td>22/12/2025</td>
+<td>VAWA: orientação atualizada em todos os capítulos (1 a 6)</td>
+<td>Vol. 3, Parte D</td>
+<td>Vídeos 3.1 e 3.2</td>
+<td><strong>Prioridade de conferência</strong>: o texto dos instrutores pode estar desatualizado</td>
+</tr>
+<tr>
+<td>22/12/2025</td>
+<td>Aplicação do 8 U.S.C. 1367(a)(1) e (a)(2) (confidencialidade) e endereço seguro</td>
+<td>Vol. 1, Parte A, Cap. 7</td>
+<td>Trilhas 2 e 3</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>23/10/2024</td>
+<td>Regra final do visto T incorporada ao PM</td>
+<td>Vol. 3, Parte B, Caps. 1 a 13; Vol. 9, Parte O</td>
+<td>Vídeos 2.1 e 2.2</td>
+<td>Citações confirmadas</td>
+</tr>
+<tr>
+<td>21/11/2024</td>
+<td>Ajuste de status de vítimas de tráfico (T)</td>
+<td>Vol. 7, Parte J, Caps. 1 a 5</td>
+<td>Vídeo 2.2</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>14/06/2021 e 11/08/2023</td>
+<td>Bona fide determination do U, EAD e ação diferida; BFD dos familiares</td>
+<td>Vol. 3, Parte C, Cap. 5</td>
+<td>Vídeo 2.4</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>03/11/2025</td>
+<td><strong>Status U não é "admissão"</strong> para o ajuste pela INA 245(a) (<em>Sanchez v. Mayorkas</em>)</td>
+<td>Vol. 7, Parte B, Cap. 2</td>
+<td>Vídeos 2.4 e 4.1</td>
+<td>Risco incluído no 2.4 e no 4.1</td>
+</tr>
+<tr>
+<td>01/08/2025</td>
+<td>Petições familiares: triagem, verificação de antecedentes, entrevistas e decisões</td>
+<td>Vol. 6, Parte B, Caps. 1 a 5</td>
+<td>Vídeos 4.1 e 4.2</td>
+<td>Conferir o texto</td>
+</tr>
+<tr>
+<td>17/10/2025</td>
+<td>Relações conjugais que qualificam para a petição de cônjuge</td>
+<td>Vol. 6, Parte B, Cap. 6</td>
+<td>Vídeo 4.2</td>
+<td>Conferir o texto</td>
+</tr>
+<tr>
+<td>08/08/2025</td>
+<td>Cálculo da idade pelo CSPA (vigência em 15/08/2025)</td>
+<td>Vol. 7, Parte A, Cap. 7</td>
+<td>Trilha 4 (filhos)</td>
+<td>Conferir o texto</td>
+</tr>
+<tr>
+<td>11/06/2025</td>
+<td>O I-693 vale, em regra, só para o pedido com o qual foi apresentado</td>
+<td>Vol. 8, Parte B, Cap. 4</td>
+<td>Vídeo 4.2 (prep work)</td>
+<td>Incluído no 4.2</td>
+</tr>
+<tr>
+<td>12/12/2023</td>
+<td>Residentes condicionais por família (I-751)</td>
+<td>Vol. 6, Parte I, Caps. 1 a 7</td>
+<td>Vídeo 4.3</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>02/10/2024</td>
+<td>Esclarecimento dos critérios de habilidade extraordinária</td>
+<td>Vol. 6, Parte F, Cap. 2</td>
+<td>Vídeo 5.1</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>15/01/2025</td>
+<td>Qualificação no EB-2 para petições NIW</td>
+<td>Vol. 6, Parte F, Cap. 5</td>
+<td>Vídeo 5.2</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>10/01/2025</td>
+<td>Portabilidade AC21 vale para quem tem NIW, <strong>sem</strong> precisar do Suplemento J ao trocar de emprego</td>
+<td>Vol. 7, Parte E, Cap. 5</td>
+<td>Vídeo 5.3</td>
+<td>Conferir se o 5.3 menciona</td>
+</tr>
+<tr>
+<td>04/08/2025</td>
+<td>Diretrizes ligadas à ordem executiva sobre esportes femininos (O-1, EB-1A, EB-2)</td>
+<td>Vol. 2, Parte M, Cap. 4; Vol. 6, Parte F, Caps. 2 e 5</td>
+<td>Atletas</td>
+<td>Só citado aqui</td>
+</tr>
+<tr>
+<td>18/12/2025</td>
+<td>Novo sistema FLAG do Departamento do Trabalho e petições de atletas</td>
+<td>Vol. 6, Parte E, Cap. 6; Parte F, Caps. 5 e 7</td>
+<td>Vídeo 6.1</td>
+<td>Só citado aqui</td>
+</tr>
+<tr>
+<td>05/01/2024</td>
+<td>Capacidade do empregador de pagar o salário oferecido</td>
+<td>Vol. 6, Parte E, Cap. 4</td>
+<td>Vídeo 6.1</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>08/01/2025</td>
+<td>Provas para O-1A, com exemplos para tecnologias críticas e emergentes</td>
+<td>Vol. 2, Parte M, Caps. 3, 4 e 9</td>
+<td>Vídeo 6.2</td>
+<td>Citação confirmada (Parte M = O-1)</td>
+</tr>
+<tr>
+<td>20/10/2023</td>
+<td><strong>Empresa individual (sole proprietorship) não pode pedir L-1 para o próprio dono</strong></td>
+<td>Vol. 2, Parte L</td>
+<td>Vídeo 6.3</td>
+<td>Risco incluído no 6.3</td>
+</tr>
+<tr>
+<td>20/10/2025</td>
+<td>Implementado o <strong>"2025 Naturalization Civics Test"</strong></td>
+<td>Vol. 12, Parte E, Caps. 1 e 2</td>
+<td>Vídeo 7.1</td>
+<td>Existência confirmada; banco de perguntas e nota mínima a conferir</td>
+</tr>
+<tr>
+<td>29/08/2025</td>
+<td>Bom caráter moral, voto ilegal e falsa alegação de cidadania na naturalização</td>
+<td>Vol. 12, Parte F, Caps. 1 e 5</td>
+<td>Vídeos 7.1 e 7.2</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>20/08/2025</td>
+<td>Falsa alegação de cidadania (inadmissibilidade)</td>
+<td>Vol. 8, Parte K, Caps. 2 e 4</td>
+<td>Vídeo 7.2</td>
+<td>Citação confirmada</td>
+</tr>
+<tr>
+<td>09/12/2022</td>
+<td>O recibo do N-400 pode estender a validade do green card</td>
+<td>Vol. 12</td>
+<td>Vídeo 7.2</td>
+<td>Conferir se o 7.2 menciona</td>
+</tr>
+<tr>
+<td>19/12/2025</td>
+<td>Revogado o processamento acelerado de naturalização para certos beneficiários de SSI</td>
+<td>Vol. 12, Parte B, Cap. 3 e Parte D, Cap. 6</td>
+<td>Vídeo 7.2</td>
+<td>Só citado aqui</td>
+</tr>
+<tr>
+<td>04/12/2025</td>
+<td>Novos prazos máximos de validade do EAD para certas categorias (vigência em 05/12/2025)</td>
+<td>Vol. 10, Parte A, Cap. 4</td>
+<td>EAD com I-485, asilo e outros</td>
+<td>Conferir quais categorias</td>
+</tr>
+<tr>
+<td>24/06/2022</td>
+<td>Barreira de 3 ou 10 anos: quem pede nova admissão depois de 3 ou 10 anos da saída não é inadmissível por ela, mesmo que tenha voltado aos EUA nesse período</td>
+<td>Vol. 8, Parte O</td>
+<td>Vídeo 1.1</td>
+<td>Conferir se o 1.1 menciona</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Citações confirmadas (títulos oficiais das seções)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Trilha</th>
+<th>Citação confirmada no PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Vol. 1, Parte E (Cap. 6 Evidence, Cap. 8 Discretionary Analysis, Cap. 9 Rendering a Decision, Cap. 10 Post-Decision Actions) · Vol. 1, Parte A, Cap. 10 (Changes of Address) · Vol. 2, Parte A, Cap. 4 (Extension of Stay, Change of Status, and Extension of Petition Validity) · Vol. 2, Parte F, Caps. 1 a 9 (Students) · Vol. 8, Parte O, Cap. 6 (presença ilegal)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Vol. 3, Parte B (Victims of Trafficking), Caps. 1 a 13 · Vol. 3, Parte C (Victims of Crimes), Cap. 5 (Bona Fide Determination Process) · Vol. 7, Parte J (ajuste T), Caps. 1 a 5 · Vol. 9, Parte O (Victims of Trafficking: waivers)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Vol. 3, Parte D (Violence Against Women Act), Caps. 1 a 6 · Vol. 6, Parte J (SIJ), Caps. 1 a 4 · Vol. 7, Parte F, Cap. 7 (ajuste de SIJ) · Vol. 1, Parte A, Cap. 7 (confidencialidade, 8 U.S.C. 1367)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Vol. 6, Parte B, Caps. 1 a 7 (Cap. 6 Spouses) · Vol. 6, Parte I, Caps. 1 a 7 (residentes condicionais; Cap. 5 dispensa do pedido conjunto) · Vol. 7, Parte A (Cap. 7 CSPA) e Parte B (Cap. 2 requisitos; Cap. 7 e Cap. 8 barreiras) · Vol. 8, Parte B, Cap. 4 (exame médico) · Vol. 8, Parte G, Cap. 6 (Affidavit of Support)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Vol. 6, Parte E (Employment-Based Immigration) · Vol. 6, Parte F, Cap. 2 (Extraordinary Ability) e Cap. 5 (Advanced Degree or Exceptional Ability) · Vol. 7, Parte E, Cap. 5 (AC21)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Vol. 6, Parte F, Cap. 7 (Skilled Worker, Professional, or Other Worker) · Vol. 6, Parte E, Cap. 4 (Ability to Pay) e Cap. 6 (Permanent Labor Certification) · Vol. 2, Parte M (O-1: Cap. 3 Petitioners, Cap. 4 O-1 Beneficiaries, Cap. 7 Documentation, Cap. 9 Admission/Extension/Change) · Vol. 2, Parte L (Intracompany Transferees: Cap. 5 Ownership and Control, Cap. 10 Period of Stay)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Vol. 12, Parte D (Cap. 2 admissão como residente, Cap. 6 jurisdição, residência e envio antecipado) · Parte E, Cap. 2 (English and Civics Testing) · Parte F, Cap. 5 (Conditional Bars) · Parte G, Cap. 2 (Marriage and Marital Union for Naturalization) · Parte H (filhos) · Parte J (juramento)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Vol. 4 (Refugees and Asylees) · Vol. 7, Partes L e M (ajuste de refugiados e asilados, Cap. 5) · Vol. 8, Parte K (falsa alegação de cidadania) · Vol. 7, Parte Q (rescisão)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Continua sem verificação (exige o texto dos capítulos)</h2>
+<ul>
+<li><strong>Critérios em detalhe</strong> de todos os processos: prazos legais, exceções, listas de provas e números (por exemplo: 3 de 10 critérios, 1 ano nos últimos 3, 48 meses de extensão do I-751, 30 e 18 meses de presença física).</li>
+<li><strong>Visto E-2:</strong> a página confirma que existe uma Parte E no Vol. 2, com Cap. 1 (Purpose and Background) e Cap. 3 (Filing and Documentation), mas <strong>não</strong> mostra o título da parte. A lista de países com tratado não está no PM.</li>
+<li><strong>B-1/B-2</strong> (Vol. 2, Parte B), <strong>K-1</strong> e <strong>ajuste do visto U</strong> (parte do Vol. 7): não aparecem na lista de seções afetadas.</li>
+<li><strong>Traduções certificadas:</strong> nenhuma atualização no período trata do tema.</li>
+<li><strong>Teste de civismo de 2025:</strong> a implementação está confirmada (20/10/2025); o tamanho do banco de perguntas e a nota mínima não estão no PDF.</li>
+<li><strong>Valores de taxas e tempos de processamento:</strong> não fazem parte do PM em nenhum caso.</li>
+</ul>
+<h2>4. Próximo passo sugerido</h2>
+<p>Para fechar a verificação dos processos-chave, exporte em PDF estes capítulos (cada página do capítulo, pelo navegador):</p>
+<ol>
+<li>Vol. 2, Parte A, Cap. 4: extensão e mudança de status</li>
+<li>Vol. 2, Parte F, Cap. 8: mudança de status para estudante</li>
+<li>Vol. 3, Parte B, Caps. 2 e 6: visto T (elegibilidade e BFD)</li>
+<li>Vol. 3, Parte C: visto U (elegibilidade e Cap. 5, BFD)</li>
+<li>Vol. 3, Parte D: VAWA (atualizado em 22/12/2025)</li>
+<li>Vol. 6, Parte F, Caps. 2, 5 e 7: EB-1A, EB-2 NIW e EB-3</li>
+<li>Vol. 6, Parte B, Cap. 6 e Parte I, Cap. 5: cônjuges e dispensa do I-751 (divórcio)</li>
+<li>Vol. 12, Parte G, Cap. 2: união conjugal na naturalização (divórcio)</li>
+<li>Vol. 1, Parte B, Caps. 3 e 4: taxas, pagamento e isenções</li>
+<li>Vol. 1, Parte E, Cap. 6: provas (inclui a exigência de tradução)</li>
+</ol></article></main></body></html>

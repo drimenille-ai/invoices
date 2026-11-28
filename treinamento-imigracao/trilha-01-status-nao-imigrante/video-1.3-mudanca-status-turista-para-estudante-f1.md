@@ -3,7 +3,7 @@
 **Trilha:** 1 — Status de Não-Imigrante dentro dos EUA · **Instrutor(a):** Instrutor(a) da Trilha 1
 **Duração estimada:** 13 min (~1.680 palavras de narração)
 **Público:** Comercial · Prep Work & Case
-**Base no Policy Manual:** PM, Vol. 2 (Não-Imigrantes), Parte A (extensão de permanência e mudança de status) [capítulo a confirmar]; PM, Vol. 2, Parte F (estudantes F) [CONFERIR se a parte tem conteúdo publicado]; PM, Vol. 8 (Admissibilidade), Parte J (fraude e declaração falsa) [a confirmar]; PM, Vol. 1, Partes B, C e E [capítulos a confirmar] · Fora do PM: ICE/SEVP (SEVIS I-901), Departamento de Estado (visto F-1 consular e "regra dos 90 dias"), G-1055, USCIS Processing Times
+**Base no Policy Manual:** PM, Vol. 2 (Não-Imigrantes), Parte A (extensão de permanência e mudança de status) [capítulo a confirmar]; PM, Vol. 2, Parte F (Students), Caps. 1 a 9, publicada em 20/12/2023; Cap. 8: mudança de status [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]; PM, Vol. 8 (Admissibilidade), Parte J (fraude e declaração falsa) [a confirmar]; PM, Vol. 1, Partes B, C e E [capítulos a confirmar] · Fora do PM: ICE/SEVP (SEVIS I-901), Departamento de Estado (visto F-1 consular e "regra dos 90 dias"), G-1055, USCIS Processing Times
 
 > ⚠️ **Aviso de versão (v1):** conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), **sem verificação direta na fonte**, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados [CONFERIR NO PM] devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e **não é aconselhamento jurídico**.
 
@@ -128,6 +128,8 @@
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
@@ -137,6 +139,8 @@
 | Taxa consular do visto F-1 | [FONTE DIFERENTE DO PM: Departamento de Estado] | [PREENCHER valor atual no site do Departamento de Estado] | A lei H.R. 1 (2025) criou taxas adicionais ligadas a vistos [CONFERIR] |
 
 ### Riscos e sinais de alerta
+- **Fatores discricionários (alerta de 19/08/2025):** em extensão e mudança de status, o USCIS pode considerar, por exemplo, pedidos anteriores de parole e envolvimento com organizações antiamericanas ou terroristas (PM Vol. 2, Parte A, Cap. 4 e Parte F, Cap. 8; Vol. 1, Parte E, Cap. 8) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM].
+- **Regra dos 90 dias:** o PM retirou do Vol. 8 todas as referências à regra dos 90 dias do Departamento de Estado (atualização técnica de 16/07/2021) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Isso confirma que ela é regra consular, e não do PM. A intenção na entrada continua relevante.
 - **RFE comum:** I-20 com data de início já vencida; prova financeira abaixo do valor do I-20; explicação fraca sobre a mudança de planos; prova de manutenção de status até a decisão [CONFERIR NO PM]; comprovante SEVIS ausente ou com número diferente.
 - **Motivos frequentes de NOID ou negativa:** início do curso antes da aprovação; intenção pré-concebida ou declaração falsa; lacuna de status; pedido recebido depois do vencimento do I-94; entrada pelo Visa Waiver; recursos insuficientes; trabalho não autorizado; falta à biometria; saída dos EUA com o pedido pendente (abandono).
 - **Consequências de uma negativa:** o cliente não pode estudar como F-1; a escola encerra ou ajusta o registro no SEVIS; se o I-94 já venceu, presença ilegal em regra a partir do dia seguinte à negativa [CONFERIR NO PM]; visto cancelado por permanência além do prazo [CONFERIR NO PM]; risco de NTA pelo memorando do USCIS de 2025 [CONFERIR: fonte diferente do PM]; dificuldade em pedir o visto F-1 depois.

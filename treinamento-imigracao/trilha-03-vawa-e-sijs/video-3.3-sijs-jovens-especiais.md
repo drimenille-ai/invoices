@@ -56,9 +56,9 @@ Existe ainda um caso especial: se o jovem está sob a custódia do HHS, o Depart
 ### [06:30–08:05] O I-360, a ação diferida e o EAD
 **Fala:** "Com a ordem em mãos, vem o I-360. O pacote inclui, entre outros, o formulário, a ordem do tribunal com as conclusões, a prova da idade, como certidão de nascimento ou passaporte, e as provas da base factual. Não há derivados no SIJS: irmãos e pais não entram no pedido [CONFERIR NO PM]. Pela tabela de referência de 2024, o I-360 de SIJS não tinha taxa, mas a lei H.R. 1, de 2025, pode ter criado uma taxa para o SIJS [CONFERIR no G-1055]. Pelo meu conhecimento, a lei prevê que o USCIS decida o I-360 de SIJS em até 180 dias [CONFERIR NO PM], mas isso não vale para o green card nem para a fila do visto. E o USCIS pode emitir RFE, NOID ou negar.
 
-E a autorização de trabalho? Em 2022, o Policy Manual passou a prever que o USCIS considerasse conceder ação diferida, com possibilidade de EAD, a quem tem SIJ aprovado e espera o visto. Pelo meu conhecimento, essa política foi revogada ou alterada em 2025, e a situação pode ter mudado de novo por decisão judicial [CONFERIR NO PM e com o advogado]. Então, a regra prática é simples: o comercial não promete ação diferida nem EAD no SIJS."
+E a autorização de trabalho? Em 2022, o Policy Manual passou a prever que o USCIS considerasse conceder ação diferida, com possibilidade de EAD, a quem tem SIJ aprovado e espera o visto. Mas, em 6 de junho de 2025, o USCIS eliminou do Policy Manual essa consideração automática de ação diferida e de EAD para quem tem SIJ e espera o visto (PM, Vol. 6, Parte J, Cap. 4) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Se houve decisão judicial depois disso, quem confirma é o advogado. Então, a regra prática é simples: o comercial não promete ação diferida nem EAD no SIJS."
 
-**Na tela:** "I-360 (SIJ): ordem estadual + prova de idade + base factual · sem derivados [CONFERIR]". "Taxa: US$ 0 na tabela de 2024 · H.R. 1 (2025) pode ter criado taxa [CONFERIR no G-1055]". "Decisão em até 180 dias? [CONFERIR NO PM]". Alerta: "Ação diferida/EAD para SIJ: política de 2022 possivelmente revogada ou alterada em 2025 [CONFERIR] → NÃO PROMETER".
+**Na tela:** "I-360 (SIJ): ordem estadual + prova de idade + base factual · sem derivados [CONFERIR]". "Taxa: US$ 0 na tabela de 2024 · H.R. 1 (2025) pode ter criado taxa [CONFERIR no G-1055]". "Decisão em até 180 dias? [CONFERIR NO PM]". Alerta: "Ação diferida/EAD para SIJ: política de 2022 eliminada pelo USCIS em 06/06/2025 (Vol. 6, Parte J, Cap. 4) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM] [CONFERIR] → NÃO PROMETER".
 
 ### [08:05–10:00] Fila da EB-4, Visa Bulletin e I-485
 **Fala:** "Depois da aprovação, vem a fila. O SIJS faz parte da quarta preferência de imigração por emprego, a EB-4, de imigrantes especiais. Essa categoria tem um número limitado de vistos por ano, com limites por país. A vez do jovem é medida pela data de prioridade, que é a data do protocolo do I-360 [CONFERIR NO PM]. Para saber se a vez chegou, consulta-se o Visa Bulletin do Departamento de Estado, na tabela que o USCIS indicar para o mês. Em anos recentes, a EB-4 teve espera para vários países, e essa espera pode ser longa. Não estime em anos sem consultar o boletim do mês.
@@ -105,7 +105,7 @@ E por que sempre o advogado? Porque o SIJS envolve duas justiças, a estadual e 
 - [CONFERIR NO PM] Consentimento específico do HHS quando o jovem está sob custódia do HHS e o processo estadual pretende alterar custódia ou local de acolhimento.
 - [CONFERIR NO PM] Sem derivados no I-360 de SIJS.
 - [CONFERIR NO PM] Prazo legal de decisão do I-360 de SIJS em até 180 dias (não se aplica ao I-485 nem à fila).
-- [CONFERIR NO PM] Ação diferida para SIJ aprovado aguardando visto: política de 2022, possivelmente revogada ou alterada em 2025, com possível efeito de decisão judicial. Situação atual: confirmar com o advogado.
+- [CONFERIR NO PM] Ação diferida para SIJ aprovado aguardando visto: política de 2022, eliminada pelo USCIS em 06/06/2025 (Vol. 6, Parte J, Cap. 4) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]. Situação atual: confirmar com o advogado.
 - [REGRA OFICIAL – PM] Classificação na EB-4; data de prioridade = protocolo do I-360. [CONFERIR NO PM] · Disponibilidade: [FONTE DIFERENTE DO PM: Departamento de Estado – Visa Bulletin]
 - [CONFERIR NO PM, Vol. 7, Parte F] No ajuste: tratado como admitido em parole; motivos de inadmissibilidade que não se aplicam (por exemplo, encargo público, entrada sem inspeção, certas falsas declarações, certos requisitos de documentação); perdão especial para outros, com exceções (certos crimes, tráfico de drogas, segurança).
 - [REGRA OFICIAL – PM] Pais naturais e adotivos anteriores não recebem nenhum benefício imigratório por essa relação, nem depois da naturalização do jovem. [CONFERIR NO PM se vale também para o pai/mãe não abusivo]
@@ -149,6 +149,8 @@ Observações:
 [FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)]
 
 > ⚠️ **Lembrete obrigatório:** os valores das taxas de imigração e da taxa SEVIS **podem ser alterados sem aviso prévio**. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.
+>
+> **Forma de pagamento:** desde 28/10/2025, o USCIS exige pagamento eletrônico (cartão de crédito ou débito, ou débito em conta pelo Formulário G-1650). Pagamento em papel, como cheque ou money order, só com pedido de isenção (Formulário G-1651). [REGRA OFICIAL – PM] Vol. 1, Parte B, Cap. 3 (alertas de 29/08/2025 e 28/10/2025) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]
 
 | Formulário | Uso | Valor de referência | Observações |
 |---|---|---|---|
@@ -197,7 +199,7 @@ Custos da fase estadual (custas judiciais, honorários do advogado): fora do G-1
 2. Quais são as três conclusões que a ordem do tribunal estadual precisa conter? **Resposta:** (1) dependência ou custódia; (2) reunificação inviável com um ou ambos os pais por abuso, negligência, abandono ou base semelhante na lei estadual; (3) não ser do melhor interesse do jovem voltar ao país de nacionalidade ou de última residência habitual. [CONFERIR NO PM]
 3. Uma mãe chega com o filho de 17 anos, que foi abandonado pelo pai. O que o comercial faz primeiro? **Resposta:** Acolhe sem pedir o relato do abuso, coleta só os dados mínimos (data de nascimento, estado civil, estado onde mora, processos em andamento, segurança) e encaminha com urgência ao advogado, porque a idade pode estar perto do limite do tribunal estadual. Também deve saber que, se o filho obtiver o SIJS, a mãe não poderá receber benefício imigratório por meio dele [CONFERIR NO PM]; o advogado explicará isso.
 4. O I-360 de SIJS foi aprovado. O jovem já pode pedir o green card? **Resposta:** Só quando houver visto disponível na EB-4 para a data de prioridade dele, conforme o Visa Bulletin e a tabela indicada pelo USCIS. Antes disso, não se envia o I-485 (salvo se o visto já estava disponível no protocolo [CONFERIR NO PM]).
-5. A família pergunta se o jovem vai receber autorização de trabalho enquanto espera na fila. O que dizer? **Resposta:** Que não podemos prometer: a política de ação diferida e EAD para SIJ foi criada em 2022 e possivelmente revogada ou alterada em 2025 [CONFERIR NO PM]; o advogado vai explicar a situação atual.
+5. A família pergunta se o jovem vai receber autorização de trabalho enquanto espera na fila. O que dizer? **Resposta:** Que não podemos prometer: a política de ação diferida e EAD para SIJ foi criada em 2022 e eliminada pelo USCIS em 06/06/2025 (Vol. 6, Parte J, Cap. 4) [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM] [CONFERIR NO PM]; o advogado vai explicar a situação atual.
 
 ### Pontos a conferir no Policy Manual antes de gravar
 - [ ] Capítulos do PM, Vol. 6, Parte J (requisitos, provas, consentimento, decisão).
@@ -210,7 +212,7 @@ Custos da fase estadual (custas judiciais, honorários do advogado): fora do G-1
 - [ ] Consentimento específico do HHS: quando é exigido.
 - [ ] Ausência de derivados no SIJS.
 - [ ] Prazo legal de 180 dias para decidir o I-360 de SIJS.
-- [ ] Ação diferida e EAD para SIJ: política de 2022, revogação ou alteração em 2025 e eventual decisão judicial posterior.
+- [ ] Ação diferida e EAD para SIJ: política de 2022, eliminada em 06/06/2025 [CONFIRMADO NA PÁGINA DE ATUALIZAÇÕES DO PM]; falta conferir se houve decisão judicial posterior.
 - [ ] EB-4: data de prioridade e protocolo concomitante do I-485 quando há visto disponível.
 - [ ] Vol. 7, Parte F: parole presumido, motivos de inadmissibilidade que não se aplicam, perdão especial e suas exceções; I-864 não exigido.
 - [ ] Restrição aos pais naturais e adotivos anteriores, inclusive o pai/mãe não abusivo.
