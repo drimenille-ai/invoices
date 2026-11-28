@@ -1,7 +1,7 @@
 # Vídeo 6.3 — L-1 (L-1A e L-1B): transferência intracompanhia
 
 **Trilha:** 6 — EB-3 Skilled Worker e vistos de trabalho e negócios: O-1, L-1 e E-2 · **Instrutor(a):** Instrutor(a) da Trilha 6
-**Duração estimada:** 14 min (~1.750 palavras de narração)
+**Duração estimada:** 12 min (~1.600 palavras de narração)
 **Público:** Comercial · Prep Work & Case
 **Base no Policy Manual:** PM, Vol. 2 (Nonimmigrants), parte sobre Intracompany Transferees (L) [CONFERIR letra da parte (pelo conhecimento do instrutor, Parte L) e se todos os capítulos estão publicados; capítulos: a confirmar] · Autorização de trabalho do cônjuge L-2: [CONFERIR em qual volume do PM está a política atual] · Visto no consulado: [FONTE DIFERENTE DO PM: Departamento de Estado]
 
@@ -16,12 +16,12 @@
 
 ## Roteiro de gravação
 
-### [00:00–01:00] Abertura
+### [00:00–01:15] Abertura
 **Fala:** "Olá! Neste vídeo da Trilha 6, vamos falar do L-1, o visto de transferência intracompanhia. É o visto para quem trabalha numa empresa fora dos Estados Unidos e vai ser transferido para uma empresa do mesmo grupo dentro dos Estados Unidos. No nosso público, ele aparece muito com empresários brasileiros que querem abrir uma filial ou uma subsidiária nos Estados Unidos e se transferir para gerenciá-la. É um caminho legítimo, mas tem regras rígidas, e é um dos vistos em que o USCIS mais desconfia de estruturas montadas 'só no papel'. Neste vídeo, vamos ver o L-1A e o L-1B, a relação que precisa existir entre as empresas, o requisito de um ano de trabalho fora dos Estados Unidos, as regras do escritório novo, os dependentes L-2 e os riscos que mais derrubam esses casos. A nossa base é o PM, o Policy Manual do USCIS, no Volume 2, na parte sobre transferidos intracompanhia. [CONFERIR NO PM a letra da parte]"
 
 **Na tela:** "Trilha 6 · Vídeo 6.3 — L-1: transferência intracompanhia". Diagrama: "Empresa no exterior" ⇄ "Empresa nos EUA", com a seta "mesmo grupo".
 
-### [01:00–02:45] O que é o L-1: L-1A e L-1B
+### [01:15–02:30] O que é o L-1: L-1A e L-1B
 **Fala:** "O L-1 tem duas variações. [REGRA OFICIAL – PM]
 
 O L-1A é para executivos e gerentes. É quem dirige a empresa ou uma área importante dela, ou quem gerencia outras pessoas ou uma função essencial da empresa.
@@ -34,7 +34,7 @@ E, nos dois casos, é preciso provar três coisas: que existe uma relação qual
 
 **Na tela:** dois cartões: **L-1A** = executivo ou gerente · **L-1B** = conhecimento especializado. Abaixo, "Os 3 requisitos": 1. Relação qualificada entre as empresas · 2. 1 ano contínuo fora dos EUA · 3. Função qualificada nos EUA.
 
-### [02:45–04:45] A relação qualificada entre as empresas
+### [02:30–04:15] A relação qualificada entre as empresas
 **Fala:** "Primeiro requisito: a relação qualificada entre as empresas. O regulamento, aplicado pelo PM, reconhece quatro formas. [REGRA OFICIAL – PM] [CONFERIR NO PM]
 
 A matriz, que é a empresa principal, com filiais ou subsidiárias. A filial, que é um escritório da mesma empresa em outro local, sem ser uma pessoa jurídica separada. A subsidiária, que é uma empresa separada controlada pela matriz: em regra, a matriz tem mais da metade, ou metade com poder de controle, ou até menos da metade, se tiver o controle de fato. E a afiliada, que é uma empresa irmã, controlada pelo mesmo dono ou pelo mesmo grupo de donos, mais ou menos nas mesmas proporções. [CONFERIR NO PM]
@@ -45,7 +45,7 @@ Para o prep work, isso significa provar a estrutura societária dos dois lados: 
 
 **Na tela:** organograma simples com quatro caixas: **Matriz** · **Filial** (mesma pessoa jurídica) · **Subsidiária** (controlada pela matriz) · **Afiliada** (mesmos donos, proporções parecidas). Rodapé: "'Fazer negócios' = atividade regular, sistemática e contínua, nos EUA e em pelo menos 1 outro país."
 
-### [04:45–05:45] Um ano contínuo nos últimos três anos
+### [04:15–05:15] Um ano contínuo nos últimos três anos
 **Fala:** "Segundo requisito: o beneficiário precisa ter trabalhado pelo menos um ano contínuo, em tempo integral, para a empresa qualificada fora dos Estados Unidos, dentro dos três anos anteriores ao pedido. [REGRA OFICIAL – PM] [CONFERIR NO PM]
 
 Esse trabalho precisa ter sido em função executiva, gerencial ou de conhecimento especializado. Viagens curtas aos Estados Unidos nesse período, em regra, não interrompem a contagem, mas o tempo passado nos Estados Unidos não conta como tempo trabalhado fora. [CONFERIR NO PM]
@@ -54,7 +54,7 @@ Na prática, o cliente que é dono da empresa no Brasil precisa provar que traba
 
 **Na tela:** linha do tempo de 3 anos antes do pedido, com um trecho destacado de "1 ano contínuo, tempo integral, fora dos EUA". Nota: "Tempo nos EUA não conta como tempo fora."
 
-### [05:45–07:45] Executivo ou gerente x conhecimento especializado
+### [05:15–07:00] Executivo ou gerente x conhecimento especializado
 **Fala:** "Terceiro requisito: a função. E é aqui que muitos casos caem.
 
 No L-1A, a lei define o que é função executiva e o que é função gerencial. [CONFERIR NO PM] Em resumo, o executivo dirige a gestão da empresa ou de uma área principal, define metas e políticas, tem ampla liberdade de decisão e responde só a níveis mais altos, como a diretoria ou os acionistas. O gerente administra a empresa, um departamento ou uma função; supervisiona e controla o trabalho de outros supervisores, de profissionais ou de gerentes, ou gerencia uma função essencial; e tem autoridade para contratar e demitir, ou para recomendar essas e outras decisões de pessoal.
@@ -67,7 +67,7 @@ No L-1B, o conhecimento especializado é um conhecimento especial dos produtos, 
 - **L-1A — executivo ou gerente:** dirige, define metas, decide; supervisiona supervisores ou profissionais, ou gerencia função essencial; autoridade sobre pessoal. "Título não importa: importam as funções reais."
 - **L-1B — conhecimento especializado:** conhecimento especial dos produtos, técnicas ou processos da empresa; diferente do comum no mercado.
 
-### [07:45–09:30] Escritório novo (new office)
+### [07:00–08:30] Escritório novo (new office)
 **Fala:** "Agora, um tema muito comum no nosso público: o escritório novo, ou new office. É quando a empresa nos Estados Unidos ainda não está operando há pelo menos um ano. [REGRA OFICIAL – PM] [CONFERIR NO PM]
 
 Nesse caso, há exigências extras. A empresa precisa provar que já garantiu um espaço físico suficiente para funcionar, o que normalmente significa um contrato de locação comercial. No L-1A, precisa mostrar que o beneficiário exerceu função executiva ou gerencial no exterior e que a empresa americana vai ter condições de sustentar uma função executiva ou gerencial em até um ano. Para isso, entram o tamanho do investimento, a capacidade financeira para pagar o beneficiário e começar a operar, e a estrutura da organização. [CONFERIR NO PM]
@@ -76,7 +76,7 @@ E aqui está o ponto mais importante: no escritório novo, a aprovação inicial
 
 **Na tela:** "Escritório novo (new office)": ✔ espaço físico garantido · ✔ investimento e capacidade de pagar · ✔ plano para sustentar função executiva ou gerencial em até 1 ano. Destaque: "Aprovação inicial: em regra, até 1 ano [CONFERIR]". Seta para "Extensão: provar operação real, equipe e estrutura".
 
-### [09:30–10:45] Duração total, dupla intenção e dependentes L-2
+### [08:30–09:30] Duração total, dupla intenção e dependentes L-2
 **Fala:** "Fora do escritório novo, o L-1 é aprovado, inicialmente, por até três anos, com extensões de até dois anos. O limite total é de sete anos para o L-1A e de cinco anos para o L-1B. [CONFERIR NO PM]
 
 O L-1 admite a chamada dupla intenção: ter um pedido de green card em andamento não impede, por si só, o L-1. [CONFERIR NO PM] E o L-1A conversa com o EB-1C, o green card de executivo ou gerente multinacional. Esse planejamento, se o cliente quiser, é do advogado.
@@ -85,7 +85,7 @@ Os dependentes têm o status L-2: o cônjuge e os filhos solteiros menores de 21
 
 **Na tela:** "Duração": inicial até 3 anos · extensões de até 2 anos · máximo: L-1A 7 anos / L-1B 5 anos [CONFERIR]. "L-2": cônjuge (trabalho pelo status, conforme política atual [CONFERIR]) · filhos solteiros < 21 (estudam, não trabalham).
 
-### [10:45–12:30] Riscos comuns
+### [09:30–11:00] Riscos comuns
 **Fala:** "Vamos aos riscos. Primeiro o problema, depois a solução.
 
 Risco um: empresa nos Estados Unidos sem operação real. Empresa aberta só para o visto, sem clientes, sem faturamento, sem contrato de locação, ou com escritório virtual. Isso costuma gerar RFE, o pedido de evidências adicionais, NOID, o aviso de intenção de negar, negativa e até suspeita de fraude. [CONFERIR NO PM]
@@ -104,7 +104,7 @@ As consequências de uma negativa vão da perda do investimento até ficar sem s
 3. "CEO" que faz o trabalho operacional.
 4. Empresa no exterior parada ou fechada.
 
-### [12:30–14:00] Prazos, taxas e encerramento
+### [11:00–12:30] Prazos, taxas e encerramento
 **Fala:** "Sobre prazos e taxas. O tempo de processamento do I-129 para o L-1 é consultado no site oficial do USCIS. [FONTE DIFERENTE DO PM: USCIS Processing Times] Existe processamento premium, pago à parte, que acelera a decisão, mas não muda a análise nem garante aprovação. A taxa do I-129 para o L-1 varia conforme o tamanho do empregador, e a ela se somam a Asylum Program Fee, a taxa do programa de asilo, e, nas petições iniciais, uma taxa de prevenção de fraude, cujo valor deve ser conferido. Tudo está no material de apoio e deve ser confirmado no site oficial antes de qualquer pagamento. E lembre sempre o cliente: prazo é estimativa, e pode haver RFE.
 
 Resumindo: o L-1 exige relação qualificada entre as empresas, um ano contínuo de trabalho fora dos Estados Unidos nos últimos três anos e função executiva, gerencial ou de conhecimento especializado. O escritório novo tem prazo inicial reduzido e uma extensão exigente. E cargo bonito no papel não substitui operação real. No próximo vídeo, vamos ao E-2, com um alerta muito importante para o comercial. Até lá!"
