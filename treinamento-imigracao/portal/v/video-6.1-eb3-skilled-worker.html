@@ -1,0 +1,391 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>6.1 EB-3: trabalhador qualificado, profissional e outros trabalhadores</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-6.html">Trilha 6 · EB-3, O-1, L-1 e E-2</a></div>
+<h1 class="disp">6.1 · EB-3: trabalhador qualificado, profissional e outros trabalhadores</h1>
+<div class="chips"><span class="chip k">Processo-chave</span><span class="chip">14 min</span><span class="chip">~1896 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 6.1 — EB-3: trabalhador qualificado, profissional e outros trabalhadores</h1>
+<p><strong>Trilha:</strong> 6 — EB-3 Skilled Worker e vistos de trabalho e negócios: O-1, L-1 e E-2 · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 6<br />
+<strong>Duração estimada:</strong> 14 min (~1.750 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 6, Parte F (classificações de imigração por emprego) [capítulo do EB-3: a confirmar; conferir se está publicado ou "reservado" e se regras gerais, como a capacidade de pagar, ficam na Parte E] · PM, Vol. 7, Parte E (ajuste de status por emprego, incluindo a portabilidade) [capítulos: a confirmar] · Certificação de trabalho (PERM): <span class="tag src">FONTE DIFERENTE DO PM: Departamento do Trabalho – DOL</span> · Visa Bulletin e processo consular: <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar as três subcategorias do EB-3 (skilled worker, professional e other workers) e por que todas dependem de um empregador.</li>
+<li>Descrever as três etapas do processo: certificação de trabalho no DOL, I-140 no USCIS e green card (ajuste de status ou processo consular).</li>
+<li>Reconhecer o que o USCIS analisa no I-140: capacidade de pagar, requisitos da vaga x qualificação do beneficiário e data de prioridade.</li>
+<li>Explicar o Visa Bulletin como conceito, sem prometer datas.</li>
+<li>Identificar os riscos que mais derrubam casos de EB-3 e saber quando levar ao advogado.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:15] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá, seja bem-vindo e bem-vinda à Trilha 6 do nosso treinamento interno. Neste primeiro vídeo, vamos falar do EB-3, a categoria de green card por emprego para trabalhadores qualificados, profissionais e outros trabalhadores. Esse tema aparece muito no atendimento, porque muita gente chega dizendo: 'tem uma empresa nos Estados Unidos querendo me contratar, então eu consigo o green card'. Às vezes, sim. Mas o caminho é longo, tem várias etapas e depende muito mais do empregador do que o cliente imagina. Antes de começar, um lembrete que vale para a trilha inteira: a Total Help faz suporte imigratório e encaminhamento a advogados. Nós não somos escritório de advocacia e não damos aconselhamento jurídico. Tudo o que envolve estratégia ou risco vai para o advogado parceiro. Ao final deste vídeo, você vai saber explicar as três subcategorias do EB-3, as três etapas do processo e os riscos que mais derrubam esses casos."</p>
+<p class="tela"><strong>Na tela:</strong> "Trilha 6 · Vídeo 6.1 — EB-3: trabalhador qualificado, profissional e outros trabalhadores". Selo: "Total Help: suporte imigratório e encaminhamento a advogados. Não é escritório de advocacia."</p>
+<h3>[01:15–03:30] O que é o EB-3: as três subcategorias</h3>
+<p class="fala"><strong>Fala:</strong> "O EB-3 é a terceira preferência de imigração baseada em emprego. A nossa fonte é o Policy Manual, o Manual de Políticas do USCIS, que é o Serviço de Cidadania e Imigração dos Estados Unidos. Vamos chamar de PM daqui para frente. O EB-3 tem três subcategorias. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></p>
+<p>A primeira é o skilled worker, o trabalhador qualificado. É a vaga que exige pelo menos dois anos de treinamento ou de experiência. Pense num cozinheiro especializado, num técnico de manutenção industrial, num soldador. Em alguns casos, um curso relevante feito depois do ensino médio pode contar como treinamento, mas isso é analisado caso a caso. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>A segunda é o professional, o profissional. É a vaga que exige diploma de bacharelado dos Estados Unidos ou um diploma estrangeiro equivalente, e o bacharelado precisa ser a exigência normal para aquela ocupação. Um detalhe importante: nessa subcategoria, anos de experiência não substituem o diploma. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>A terceira é a de other workers, os outros trabalhadores. É a vaga que exige menos de dois anos de treinamento ou de experiência, e que não pode ser temporária nem sazonal. Essa subcategoria tem um limite anual de vistos menor que as outras, e por isso a fila costuma ser mais longa. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>O que une as três? Em regra, o EB-3 exige uma oferta de emprego permanente e em tempo integral de um empregador nos Estados Unidos, e exige a certificação de trabalho. O cliente não pode pedir sozinho: quem pede é o empregador, que chamamos de peticionário. Isso é bem diferente do EB-1A ou do EB-2 com NIW, a dispensa por interesse nacional, que vimos na Trilha 5, em que a própria pessoa pode ser a peticionária. Se o cliente ainda não tem um empregador disposto a patrocinar, ele ainda não tem um caso de EB-3."</p>
+<p class="tela"><strong>Na tela:</strong> três colunas:<br />
+- <strong>Skilled worker:</strong> vaga exige 2+ anos de treinamento ou experiência.<br />
+- <strong>Professional:</strong> vaga exige bacharelado (EUA ou equivalente estrangeiro).<br />
+- <strong>Other workers:</strong> menos de 2 anos; não temporária nem sazonal; fila costuma ser maior.<br />
+Rodapé: "Em todas: oferta de emprego + empregador como peticionário."</p>
+<h3>[03:30–05:15] Etapa 1: oferta de emprego e certificação de trabalho (PERM)</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos às etapas. A primeira, na maioria dos casos, nem acontece no USCIS. Ela acontece no Departamento do Trabalho dos Estados Unidos, o DOL. É a certificação de trabalho, conhecida pela sigla PERM. <span class="tag src">FONTE DIFERENTE DO PM: Departamento do Trabalho – DOL</span></p>
+<p>Em termos simples, a certificação de trabalho é o documento em que o DOL atesta duas coisas: que não há trabalhadores americanos qualificados, disponíveis e dispostos a ocupar aquela vaga; e que a contratação do estrangeiro não vai prejudicar os salários e as condições de trabalho de quem já trabalha em funções parecidas nos Estados Unidos. Para chegar a essa certificação, o empregador passa por etapas próprias do DOL, como a definição do salário da vaga e um processo de recrutamento. <span class="tag chk">CONFERIR as regras atuais no DOL</span></p>
+<p>Atenção, time: o nosso treinamento usa o PM como fonte única. As regras detalhadas do PERM são do Departamento do Trabalho e não estão no PM. Por isso, não vamos ensinar aqui prazos de anúncio, tipos de anúncio ou regras de recrutamento, e vocês também não devem explicar esses detalhes ao cliente. Quando o cliente perguntar como funciona o recrutamento, a resposta é: 'Essa etapa é conduzida pelo empregador e pelo advogado, segundo as regras do Departamento do Trabalho.'</p>
+<p>Vocês também podem ouvir falar de uma lista chamada Schedule A. Algumas ocupações dessa lista, como a enfermagem, dispensam o recrutamento tradicional, e o pedido vai direto ao USCIS com documentação própria. <span class="tag chk">CONFERIR NO PM</span> Apareceu cliente da área de enfermagem? É caso para o advogado avaliar o caminho."</p>
+<p class="tela"><strong>Na tela:</strong> linha do tempo com três caixas: <strong>1. DOL — certificação de trabalho (PERM)</strong> → <strong>2. USCIS — I-140</strong> → <strong>3. Green card — I-485 (EUA) ou consulado</strong>. Na caixa 1, o selo "Fonte: Departamento do Trabalho (fora do PM)". Nota: "Schedule A (ex.: enfermagem): caminho próprio → advogado."</p>
+<h3>[05:15–07:45] Etapa 2: o I-140 e o que o USCIS analisa</h3>
+<p class="fala"><strong>Fala:</strong> "Com a certificação aprovada, vem a segunda etapa: o formulário I-140, a petição de imigrante para trabalhador estrangeiro, que o empregador apresenta ao USCIS. Aqui, sim, estamos no terreno do PM. O USCIS olha, principalmente, três pontos. <span class="tag pm">REGRA OFICIAL – PM</span></p>
+<p>Primeiro ponto: a capacidade de pagar. O empregador precisa provar que consegue pagar o salário oferecido desde a data de prioridade até o trabalhador receber o green card. As provas básicas são relatórios anuais, declarações de imposto de renda federais ou demonstrações financeiras auditadas. O USCIS também costuma considerar se o empregador já paga esse salário ao trabalhador, além de números como o lucro líquido e o ativo circulante líquido da empresa. <span class="tag chk">CONFERIR NO PM</span> Empresa pequena, recém-aberta ou com prejuízo declarado é sinal amarelo.</p>
+<p>Segundo ponto: os requisitos da vaga comparados com a qualificação do beneficiário. O USCIS compara o que está escrito na certificação de trabalho com o que o trabalhador comprova. Se a vaga exige dois anos de experiência como cozinheiro, o trabalhador precisa provar esses dois anos, e precisa ter cumprido esse requisito até a data de prioridade, não depois. <span class="tag chk">CONFERIR NO PM</span> A experiência se prova com cartas de empregadores anteriores, com nome, endereço e cargo de quem assina, e com a descrição do trabalho feito. Carta genérica, sem datas ou sem descrição de funções, é um convite para um RFE, o pedido de evidências adicionais.</p>
+<p>Terceiro ponto: a data de prioridade. Nos casos com certificação de trabalho, a data de prioridade é, em regra, a data em que o DOL recebeu o pedido de certificação para processamento. <span class="tag chk">CONFERIR NO PM</span> Essa data é o lugar do cliente na fila. Guarde essa ideia, porque já vamos ver por que ela importa tanto.</p>
+<p>E um alerta para o prep work: a certificação de trabalho aprovada tem um prazo curto de validade para ser usada no I-140. <span class="tag src">FONTE DIFERENTE DO PM: DOL</span> <span class="tag chk">CONFERIR o prazo atual</span> Se esse prazo passar, o empregador pode ter que recomeçar do zero. Esse prazo entra no controle do caso desde o primeiro dia."</p>
+<p class="tela"><strong>Na tela:</strong> "I-140: o que o USCIS analisa"<br />
+1. Capacidade de pagar (desde a data de prioridade até o green card).<br />
+2. Requisitos da vaga x qualificação do beneficiário (cumpridos até a data de prioridade).<br />
+3. Data de prioridade = lugar na fila.<br />
+Alerta em vermelho: "Certificação de trabalho tem prazo de validade para o I-140."</p>
+<h3>[07:45–09:15] Data de prioridade e Visa Bulletin</h3>
+<p class="fala"><strong>Fala:</strong> "Por que a data de prioridade importa tanto? Porque existe um limite anual de green cards por categoria e por país. Quando a procura passa do limite, forma-se uma fila. Quem mostra essa fila é o Visa Bulletin, o boletim de vistos publicado todo mês pelo Departamento de Estado. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado – Visa Bulletin</span></p>
+<p>O conceito é simples. O boletim traz uma data de corte para cada categoria e para cada país. Se a data de prioridade do cliente é anterior à data de corte, dizemos que ela está 'corrente', e o cliente pode avançar para a etapa do green card. Se não está, ele espera. O boletim tem duas tabelas, uma com datas para a decisão final e outra com datas para dar entrada no pedido, e o USCIS informa a cada mês qual tabela vai aceitar para os pedidos feitos dentro dos Estados Unidos. <span class="tag chk">CONFERIR NO PM</span> O país que conta para a fila é, em regra, o país de nascimento, e não o de cidadania. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>O mais importante para o comercial: a fila anda, para e, às vezes, até retrocede. Nunca diga 'em tal mês sai o seu green card'. Nós não sabemos, e ninguém sabe."</p>
+<p class="tela"><strong>Na tela:</strong> diagrama simples: "Data de prioridade do cliente" x "Data de corte do mês". Se a do cliente for anterior → "corrente: pode avançar". Se não → "aguardar". Rodapé: "A fila pode andar, parar ou retroceder. Não prometa datas."</p>
+<h3>[09:15–10:45] Etapa 3: ajuste de status x processo consular</h3>
+<p class="fala"><strong>Fala:</strong> "A terceira etapa é o green card em si, e existem dois caminhos.</p>
+<p>O primeiro é o ajuste de status, com o formulário I-485, para quem está dentro dos Estados Unidos. Se a data de prioridade já estiver corrente, o I-485 pode ser apresentado junto com o I-140. <span class="tag chk">CONFERIR NO PM</span> A vantagem é não precisar sair do país e poder pedir autorização de trabalho e documento de viagem enquanto o caso corre. O risco está no histórico migratório: quem ficou além do prazo, trabalhou sem autorização ou entrou sem inspeção pode ter problemas sérios. Existe uma regra que perdoa algumas violações curtas de status em casos de emprego, mas só o advogado avalia se ela se aplica. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></p>
+<p>O segundo caminho é o processo consular, para quem está fora dos Estados Unidos ou não pode ajustar. Depois do I-140 aprovado, o caso segue para o Departamento de Estado e termina com uma entrevista no consulado. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> A vantagem é não depender da manutenção de status nos Estados Unidos. O risco é que quem já teve permanência irregular pode ficar impedido de voltar depois que sair do país. De novo: isso é com o advogado, nunca com o comercial."</p>
+<p class="tela"><strong>Na tela:</strong> tabela de duas colunas:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ajuste de status (I-485)</th>
+<th>Processo consular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dentro dos EUA</td>
+<td>Fora dos EUA</td>
+</tr>
+<tr>
+<td>+ Não precisa sair; pode pedir EAD e documento de viagem</td>
+<td>+ Não depende de status nos EUA</td>
+</tr>
+<tr>
+<td>− Histórico migratório pesa</td>
+<td>− Saída pode gerar barreira de retorno</td>
+</tr>
+<tr>
+<td>Selo: "Escolha do caminho = advogado."</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>[10:45–12:30] Riscos que derrubam o EB-3</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, os riscos que mais aparecem. Lembre-se: primeiro identificamos o problema, depois pensamos na solução.</p>
+<p>Risco um: o empregador desiste. O EB-3 depende do empregador do começo ao fim. Se ele desiste antes da aprovação, o caso normalmente cai. Se desiste depois que o I-140 está aprovado há algum tempo, a aprovação pode continuar valendo para alguns efeitos, como preservar a data de prioridade, mas o cliente ainda vai precisar de um novo caminho. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Risco dois: a empresa sem capacidade financeira. Empresa que declara prejuízo, que acabou de abrir ou que patrocina vários trabalhadores ao mesmo tempo precisa provar que consegue pagar todos eles. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Risco três: a experiência mal documentada. Carta sem papel timbrado, sem datas, sem descrição de funções, ou de empresa que já fechou. Isso precisa ser resolvido antes de protocolar, e não depois do RFE.</p>
+<p>Risco quatro: a troca de emprego. Existe uma regra de portabilidade, criada pela lei conhecida como AC21, a Lei de Competitividade Americana no Século 21. Ela permite que o trabalhador mude para um emprego na mesma ocupação ou em ocupação parecida quando o I-485 está pendente há pelo menos 180 dias, usando um suplemento próprio do I-485. <span class="tag chk">CONFERIR NO PM</span> Fora dessa situação, trocar de emprego pode significar recomeçar o processo. Cliente que fala em mudar de emprego no meio do caso: <span class="tag adv">LEVAR AO ADVOGADO</span> antes de qualquer passo."</p>
+<p class="tela"><strong>Na tela:</strong> quatro ícones de alerta:<br />
+1. Empregador desiste.<br />
+2. Empresa sem capacidade financeira.<br />
+3. Experiência mal documentada.<br />
+4. Troca de emprego → portabilidade AC21 só em situações específicas → advogado.</p>
+<h3>[12:30–14:00] Prazos, taxas e encerramento</h3>
+<p class="fala"><strong>Fala:</strong> "Sobre prazos e taxas. Os tempos de processamento do I-140 e do I-485 são consultados na página oficial do USCIS no dia do atendimento. <span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times</span> O processamento premium, pago à parte, acelera só a decisão do I-140. Ele não acelera o I-485 e não faz a fila do Visa Bulletin andar. E sempre avise o cliente que pode haver RFE, e que o RFE alonga o prazo.</p>
+<p>Para o I-140, o empregador paga a taxa do formulário mais a Asylum Program Fee, a taxa do programa de asilo, que varia conforme o tamanho do empregador. Os valores estão no material de apoio e precisam ser confirmados no site oficial antes de qualquer pagamento.</p>
+<p>Resumindo: o EB-3 tem três subcategorias; depende de oferta de emprego e, em regra, da certificação de trabalho do DOL; no I-140, o USCIS olha a capacidade de pagar, a qualificação e a data de prioridade; a fila é mostrada pelo Visa Bulletin; e o cliente nunca ouve promessa de prazo ou de aprovação. No próximo vídeo, vamos ao visto O-1. Até lá!"</p>
+<p class="tela"><strong>Na tela:</strong> resumo:<br />
+- 3 subcategorias; sempre com empregador.<br />
+- DOL (PERM) → USCIS (I-140) → green card.<br />
+- I-140: capacidade de pagar · qualificação · data de prioridade.<br />
+- Visa Bulletin: fila, sem datas prometidas.<br />
+- Premium acelera só o I-140.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong>Oferta de emprego permanente e em tempo integral</strong> de empregador nos EUA, que é o peticionário do I-140. <span class="tag pm">REGRA OFICIAL – PM</span> (base citada pelo PM: INA 203(b)(3) e 8 CFR 204.5(l)) <span class="tag chk">CONFERIR</span></li>
+<li><strong>Skilled worker:</strong> a vaga exige pelo menos 2 anos de treinamento ou experiência, e o beneficiário cumpre os requisitos da certificação de trabalho. <span class="tag pm">REGRA OFICIAL – PM</span> Treinamento pós-secundário relevante pode contar como treinamento. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Professional:</strong> bacharelado dos EUA ou diploma estrangeiro equivalente, que seja a exigência normal da ocupação. Experiência não substitui o bacharelado nessa subcategoria. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Other workers:</strong> vaga que exige menos de 2 anos de treinamento ou experiência, sem natureza temporária ou sazonal. Limite anual de vistos menor (pelo conhecimento do instrutor, 10.000 por ano). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Certificação de trabalho aprovada</strong> (salvo Schedule A e outras exceções). A certificação em si é do DOL <span class="tag src">FONTE DIFERENTE DO PM: DOL</span>; a exigência de apresentá-la com o I-140 é tratada pelo PM. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Capacidade de pagar</strong> o salário oferecido desde a data de prioridade até a obtenção da residência permanente, com relatórios anuais, declarações de imposto de renda federais ou demonstrações financeiras auditadas. (base citada pelo PM: 8 CFR 204.5(g)(2)) <span class="tag chk">CONFERIR</span></li>
+<li><strong>Qualificação do beneficiário até a data de prioridade</strong>, conforme os requisitos da certificação de trabalho. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Data de prioridade:</strong> nos casos com certificação de trabalho, em regra, a data em que o DOL aceitou o pedido para processamento. (base citada pelo PM: 8 CFR 204.5(d)) <span class="tag chk">CONFERIR</span></li>
+<li><strong>Para o green card:</strong> visto disponível conforme o Visa Bulletin <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span>; admissibilidade; no ajuste de status, regras de manutenção de status e a proteção para certas violações curtas em casos de emprego (base citada pelo PM: INA 245(k)) <span class="tag chk">CONFERIR NO PM, Vol. 7, Parte E</span> <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ I-140 assinado pelo empregador (conferir edição atual do formulário e exigência de assinatura).<br />
+- ☐ Certificação de trabalho aprovada do DOL, na forma exigida atualmente para o I-140. <span class="tag src">FONTE DIFERENTE DO PM: DOL</span> <span class="tag chk">CONFERIR forma de apresentação atual</span><br />
+- ☐ G-28 do advogado responsável (representação perante o USCIS).<br />
+- ☐ I-907, se houver processamento premium.<br />
+- ☐ Se ajuste de status: I-485 + I-693 (exame médico) + I-765 e I-131, se o cliente quiser autorização de trabalho e documento de viagem.<br />
+- ☐ I-485 Suplemento J, quando exigido (confirmação da oferta de emprego e portabilidade). <span class="tag chk">CONFERIR NO PM</span><br />
+- ☐ I-864: em regra, não é exigido no EB-3, salvo quando um parente é o peticionário ou tem participação relevante na empresa peticionária. <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte válido (todas as páginas com carimbos e vistos).<br />
+- ☐ I-94 atual e anteriores; vistos anteriores; histórico de entradas e saídas.<br />
+- ☐ Certidão de nascimento (tradução certificada) e, para dependentes, certidões de casamento e de nascimento dos filhos.</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Cartas de experiência de empregadores anteriores: papel timbrado, nome, endereço e cargo de quem assina, datas de início e fim, carga horária e descrição das funções compatível com os requisitos da certificação. Conferir se a empresa ainda existe e como confirmar a carta.<br />
+- ☐ Diploma e histórico escolar; avaliação de equivalência do diploma estrangeiro no caso de professional. <span class="tag mk">PRÁTICA DE MERCADO</span><br />
+- ☐ Capacidade de pagar: declarações de imposto de renda federais, relatórios anuais ou demonstrações financeiras auditadas a partir do ano da data de prioridade; holerites e W-2 do beneficiário, se ele já trabalha para o empregador. <span class="tag chk">CONFERIR NO PM</span><br />
+- ☐ Lista de outras petições de imigrante abertas pelo mesmo empregador (impacto na capacidade de pagar). <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa para o inglês de todo documento em outro idioma, com certificação do tradutor atestando competência e fidelidade. <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Taxas</strong><br />
+- ☐ Valores conferidos no G-1055 na semana do envio; forma de pagamento aceita conferida; taxas separadas por formulário (ver seção Taxas).</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pedido</th>
+<th>Tempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-140 (EB-3)</td>
+<td><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></td>
+</tr>
+<tr>
+<td>I-485 (ajuste por emprego)</td>
+<td><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></td>
+</tr>
+<tr>
+<td>Certificação de trabalho (PERM)</td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: DOL</span> <span class="tag fill">PREENCHER: consultar o tempo divulgado pelo Departamento do Trabalho e registrar a data da consulta.</span></td>
+</tr>
+<tr>
+<td>Fila do green card</td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado – Visa Bulletin</span> Consultar o boletim do mês. Não estimar quando a data ficará corrente.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Processamento premium:</strong> I-140 para EB-3: 15 dias úteis. <span class="tag chk">CONFERIR</span> O premium <strong>acelera só a decisão do I-140</strong>: não acelera o I-485 nem a disponibilidade de visto (Visa Bulletin).</li>
+<li><strong>Prática de mercado obrigatória no discurso:</strong> prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-140</td>
+<td>Petição de imigrante por trabalho (EB-3)</td>
+<td>US$ 715</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>Asylum Program Fee</td>
+<td>Cobrada com o I-140</td>
+<td>US$ 600 (até 25 funcionários: US$ 300; sem fins lucrativos: US$ 0)</td>
+<td>Paga junto com o I-140 do empregador <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Processamento premium do I-140</td>
+<td>US$ 2.805</td>
+<td>Valores de 26/02/2024. Pode ter havido reajuste por inflação em 2026 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte</td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho com I-485 pendente</td>
+<td>US$ 260</td>
+<td>Em 2025, houve mudança que encerrou a extensão automática de EAD em renovações; conferir o efeito para quem tem I-485 pendente <span class="tag chk">CONFERIR: regra, não PM</span></td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-693 / I-864</td>
+<td>Exame médico / declaração de sustento</td>
+<td>Sem taxa do USCIS</td>
+<td>Médico civil credenciado cobra à parte</td>
+</tr>
+<tr>
+<td>USCIS Immigrant Fee</td>
+<td>Emissão do green card após visto de imigrante consular</td>
+<td>US$ 235 <span class="tag chk">CONFERIR</span></td>
+<td>Pago ao USCIS depois da emissão do visto</td>
+</tr>
+<tr>
+<td>Certificação de trabalho (PERM)</td>
+<td>Etapa no DOL</td>
+<td><span class="tag fill">PREENCHER: conferir no DOL</span></td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: DOL</span>. As regras sobre quem arca com cada custo do PERM são do DOL <span class="tag chk">CONFERIR</span> <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Taxas consulares</td>
+<td>Visto de imigrante no consulado</td>
+<td><span class="tag fill">PREENCHER: valor atual no site do Departamento de Estado</span></td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> capacidade de pagar não demonstrada (prejuízo, empresa nova, várias petições abertas); cartas de experiência incompletas ou sem descrição de funções; diploma estrangeiro sem prova de equivalência; divergência entre os requisitos da certificação e a qualificação provada; dados do I-140 que não batem com a certificação.</li>
+<li><strong>Motivos frequentes de NOID (aviso de intenção de negar) ou negativa:</strong> beneficiário não cumpria os requisitos na data de prioridade; capacidade de pagar não comprovada mesmo após o RFE; cartas de experiência falsas ou não confirmadas; empresa sem operação real; certificação de trabalho vencida ou inválida.</li>
+<li><strong>Consequências de uma negativa:</strong> perda das taxas; se o I-485 foi apresentado junto, ele cai junto, e com ele o EAD e o documento de viagem pendentes; a pessoa pode ficar sem status, acumular presença ilegal e receber um NTA (aviso para comparecer ao tribunal de imigração), situação que o memorando do USCIS de 2025 sobre NTA ampliou <span class="tag chk">CONFERIR: a fonte é um memorando, não o PM</span>; um achado de fraude ou declaração falsa pode gerar inadmissibilidade futura. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> histórico de overstay, trabalho sem autorização ou entrada sem inspeção; escolha entre ajuste de status e processo consular; empregador que quer desistir ou empresa vendida ou incorporada; troca de emprego com I-485 pendente; experiência adquirida no próprio empregador peticionário; parente do beneficiário como dono da empresa; dúvidas sobre quem paga custos do PERM; negativa anterior; viagem para fora dos EUA com I-485 pendente; Schedule A (ex.: enfermagem).</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O EB-3 depende de um empregador nos EUA disposto a patrocinar e a passar pela certificação de trabalho do DOL."</td>
+<td>"A gente arruma um empregador para você." / "Qualquer empresa serve."</td>
+</tr>
+<tr>
+<td>"O prazo depende do DOL, do USCIS e da fila do Visa Bulletin. É uma estimativa, e pode haver RFE."</td>
+<td>"Em dois anos você está com o green card."</td>
+</tr>
+<tr>
+<td>"O premium acelera só a decisão do I-140. A fila e o I-485 seguem o tempo deles."</td>
+<td>"Pagando o premium, o green card sai em 15 dias."</td>
+</tr>
+<tr>
+<td>"O USCIS analisa a capacidade financeira da empresa. Vamos levantar os documentos com o empregador."</td>
+<td>"Isso é só formalidade."</td>
+</tr>
+<tr>
+<td>"Trocar de emprego no meio do processo é uma decisão estratégica. Vou levar ao advogado e retorno com a orientação."</td>
+<td>"Pode trocar de emprego, a portabilidade resolve."</td>
+</tr>
+<tr>
+<td>"Se houve algum período fora de status, o advogado precisa avaliar antes de qualquer pedido."</td>
+<td>"Isso não tem problema, o EB-3 perdoa tudo."</td>
+</tr>
+<tr>
+<td>"O caso é analisado pelo USCIS e não existe garantia de aprovação."</td>
+<td>"Seu caso é fácil." / "Aprovação garantida."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Abrir o controle de prazos com: data de aceitação da certificação pelo DOL (data de prioridade) e prazo de validade da certificação para protocolar o I-140 (pelo conhecimento do instrutor, 180 dias). <span class="tag src">FONTE DIFERENTE DO PM: DOL</span> <span class="tag chk">CONFERIR</span></li>
+<li>Conferir se o I-140 reproduz exatamente os dados da certificação: cargo, local de trabalho, salário oferecido e requisitos.</li>
+<li>Cartas de experiência: datas que somem o tempo exigido <strong>antes</strong> da data de prioridade; funções compatíveis com a vaga; contato de quem assina; tradução certificada.</li>
+<li>Capacidade de pagar: reunir os documentos de todos os anos desde a data de prioridade; se o beneficiário já trabalha para o empregador, juntar holerites e W-2; perguntar se o empregador tem outras petições abertas. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Antes de preparar o I-485, conferir o Visa Bulletin do mês e o aviso do USCIS sobre qual tabela vale para pedidos feitos nos EUA. Registrar a data da consulta.</li>
+<li>Levantar o histórico migratório completo (I-94, vistos, períodos fora de status) e entregar ao advogado antes de qualquer decisão sobre ajuste ou consulado.</li>
+<li>Com I-485 pendente, registrar a data em que completa 180 dias (portabilidade) e qualquer mudança de emprego informada pelo cliente. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Nada é protocolado sem revisão e assinatura do advogado (G-28).</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais são as três subcategorias do EB-3 e o que diferencia cada uma? <strong>Resposta:</strong> skilled worker (vaga exige pelo menos 2 anos de treinamento ou experiência); professional (vaga exige bacharelado dos EUA ou equivalente estrangeiro, sem substituição por experiência); other workers (menos de 2 anos, sem natureza temporária ou sazonal).</li>
+<li>Quem apresenta o I-140 no EB-3 e qual órgão emite a certificação de trabalho? <strong>Resposta:</strong> o empregador nos EUA apresenta o I-140 ao USCIS; a certificação de trabalho (PERM) é emitida pelo Departamento do Trabalho (DOL), fora do PM.</li>
+<li>Cite os três pontos principais que o USCIS analisa no I-140 de EB-3. <strong>Resposta:</strong> capacidade do empregador de pagar o salário desde a data de prioridade; qualificação do beneficiário em relação aos requisitos da certificação, cumprida até a data de prioridade; data de prioridade e enquadramento na categoria.</li>
+<li>O cliente pagou o premium do I-140. Isso faz o green card sair mais rápido? <strong>Resposta:</strong> não necessariamente. O premium acelera só a decisão do I-140; não acelera o I-485 nem a disponibilidade de visto no Visa Bulletin.</li>
+<li>Um cliente com I-485 pendente há 8 meses recebeu proposta de outra empresa. O que o comercial faz? <strong>Resposta:</strong> não orienta a troca. Explica que existe uma regra de portabilidade (AC21) para certas situações <span class="tag chk">CONFERIR NO PM</span>, mas que a decisão é estratégica: <span class="tag adv">LEVAR AO ADVOGADO</span> antes de qualquer passo.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Localização do EB-3 no Vol. 6 (Parte F indicada pela coordenação): capítulo, se está publicado ou "reservado", e se regras gerais (como capacidade de pagar) ficam na Parte E.</li>
+<li>☐ Definições das três subcategorias; educação pós-secundária como treinamento; experiência não substitui o bacharelado no professional.</li>
+<li>☐ Limite anual da subcategoria other workers.</li>
+<li>☐ Capacidade de pagar: provas aceitas, uso do lucro líquido e do ativo circulante líquido, salário já pago, empregador com várias petições.</li>
+<li>☐ Exigência de qualificação até a data de prioridade.</li>
+<li>☐ Data de prioridade em casos com certificação de trabalho.</li>
+<li>☐ Schedule A: ocupações e documentação.</li>
+<li>☐ Protocolo simultâneo de I-140 e I-485; uso das tabelas do Visa Bulletin pelo USCIS; país de nascimento como base da fila.</li>
+<li>☐ Proteção para certas violações de status em casos de emprego (INA 245(k)) no Vol. 7, Parte E.</li>
+<li>☐ Efeito da retirada do I-140 pelo empregador depois de aprovado (manutenção da data de prioridade).</li>
+<li>☐ Portabilidade da AC21 (INA 204(j)): 180 dias de I-485 pendente, ocupação igual ou semelhante, Suplemento J (Vol. 7, Parte E).</li>
+<li>☐ Exigência de I-864 em casos de emprego.</li>
+<li>☐ <span class="tag src">FONTE DIFERENTE DO PM: DOL</span> Validade da certificação de trabalho para o I-140 e regras de custos do PERM.</li>
+<li>☐ <span class="tag chk">CONFERIR: regra, não PM</span> Fim da extensão automática de EAD (2025) e efeito para quem tem I-485 pendente.</li>
+<li>☐ Valores das taxas no G-1055 e prazo do premium para EB-3.</li>
+</ul></article>
+<nav class="pager"><a href="video-5.3-do-i140-ao-green-card.html"><small>← Anterior · 5.3</small>Do I-140 ao green card</a><a class="next" href="video-6.2-o1-habilidade-extraordinaria.html"><small>Próximo · 6.2 →</small>O-1 (O-1A e O-1B): habilidade ou realização extraordinária</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

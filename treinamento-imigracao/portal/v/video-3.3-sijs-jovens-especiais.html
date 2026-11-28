@@ -1,0 +1,325 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>3.3 SIJS: jovens imigrantes especiais (Special Immigrant Juvenile)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-3.html">Trilha 3 · VAWA e SIJS</a></div>
+<h1 class="disp">3.3 · SIJS: jovens imigrantes especiais (Special Immigrant Juvenile)</h1>
+<div class="chips"><span class="chip">13 min</span><span class="chip">~1743 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 3.3 — SIJS: jovens imigrantes especiais (Special Immigrant Juvenile)</h1>
+<p><strong>Trilha:</strong> 3 — VAWA e SIJS · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 3<br />
+<strong>Duração estimada:</strong> 13 min (~1.700 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 6, Parte J (Special Immigrant Juveniles) [capítulos a confirmar]; PM, Vol. 7, Parte F (ajuste de status de imigrantes especiais, EB-4) [capítulo a confirmar] <span class="tag chk">CONFERIR NO PM</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar o que é o SIJS, as suas duas fases (tribunal estadual, fora do PM; e USCIS, com I-360 e I-485) e o escopo da Total Help: o SIJS é <strong>serviço de encaminhamento (Lawyer Referral)</strong> e a fase estadual é sempre <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+<li>Identificar os requisitos federais: idade, estado civil, ordem do tribunal estadual com as conclusões exigidas e consentimento do USCIS.</li>
+<li>Explicar a fila da EB-4, o Visa Bulletin, o I-485 e a situação incerta da ação diferida e do EAD para SIJ.</li>
+<li>Comunicar com clareza a restrição permanente para os pais naturais.</li>
+<li>Acolher famílias e menores sem revitimizar, proteger a confidencialidade e encaminhar ao advogado com urgência.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:00] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá, este é o último vídeo da Trilha 3. Agora vamos falar do SIJS, sigla de Special Immigrant Juvenile Status, a classificação de jovem imigrante especial. É um caminho para o green card criado para crianças e jovens que sofreram abuso, negligência ou abandono por parte de um ou de ambos os pais. Antes de tudo, a regra de ouro deste vídeo: na Total Help, o SIJS é um serviço de encaminhamento. Quem conduz o caso é o advogado parceiro, do começo ao fim, inclusive a etapa no tribunal estadual. O nosso papel é acolher a família, fazer a triagem básica com cuidado e encaminhar com urgência. A base é o Policy Manual, Volume 6, Parte J, e o Volume 7, sobre ajuste de status."</p>
+<p class="tela"><strong>Na tela:</strong> Título "Vídeo 3.3 — SIJS: jovens imigrantes especiais". Faixa em destaque: "Na Total Help, SIJS = encaminhamento ao advogado (Lawyer Referral)". Rodapé: "PM, Vol. 6, Parte J · PM, Vol. 7".</p>
+<h3>[01:00–02:00] O que é o SIJS: duas fases</h3>
+<p class="fala"><strong>Fala:</strong> "O SIJS tem uma característica única: ele começa fora do sistema de imigração. São duas fases. A primeira acontece num tribunal estadual com competência sobre menores, que pode ter nomes diferentes conforme o estado, como tribunal de família, de menores ou de sucessões. Esse tribunal precisa decidir sobre a custódia ou os cuidados do jovem, pela lei estadual, e fazer certas conclusões. Essa fase não está no Policy Manual: ela segue a lei de cada estado e é sempre do advogado. A segunda fase é federal: com a ordem do tribunal estadual em mãos, o jovem pede a classificação SIJ ao USCIS, pelo formulário I-360. Depois, quando houver visto disponível, pede o green card, pelo I-485. Guarde: sem a ordem do tribunal estadual com as conclusões certas, não existe I-360 de SIJS."</p>
+<p class="tela"><strong>Na tela:</strong> Diagrama em duas faixas: "Fase 1 — Tribunal estadual (lei estadual · fora do PM · <span class="tag adv">LEVAR AO ADVOGADO</span>)" → "Fase 2 — USCIS: I-360 (SIJ) → fila EB-4 → I-485 → green card".</p>
+<h3>[02:00–03:15] Idade, estado civil e presença</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos aos requisitos federais. Primeiro, idade. O jovem precisa ter menos de 21 anos na data do protocolo do I-360. Se protocolou antes dos 21, a idade fica protegida, e ele não perde a elegibilidade por completar 21 depois <span class="tag chk">CONFERIR NO PM</span>. Mas atenção: a fase no tribunal estadual tem regras de idade próprias de cada estado, e em muitos lugares a competência do tribunal de menores termina antes dos 21. Por isso, a idade é o maior fator de urgência do SIJS. Um jovem de 17 ou 18 anos pode estar perto de perder a chance na fase estadual. Segundo, estado civil. O jovem precisa ser solteiro no protocolo e na decisão, e um casamento antes do green card pode tirar a elegibilidade <span class="tag chk">CONFERIR NO PM</span>. Terceiro, presença física nos Estados Unidos na data do pedido <span class="tag chk">CONFERIR NO PM</span>. Na triagem, então, as perguntas-chave são: data de nascimento, estado civil e o estado onde o jovem mora. Com essas respostas, o advogado avalia a urgência."</p>
+<p class="tela"><strong>Na tela:</strong> Três cartões: "Idade: &lt; 21 no protocolo do I-360 (idade protegida depois <span class="tag chk">CONFERIR</span>)" · "Estado civil: solteiro(a) no protocolo e na decisão <span class="tag chk">CONFERIR</span>" · "Presença física nos EUA <span class="tag chk">CONFERIR</span>". Alerta: "Limite de idade no tribunal estadual varia por estado → URGÊNCIA → advogado".</p>
+<h3>[03:15–05:20] A ordem do tribunal estadual e as conclusões exigidas</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o coração do SIJS: a ordem do tribunal estadual. O Policy Manual exige que a ordem contenha conclusões específicas. São três.</p>
+<p>Primeira: dependência ou custódia. O tribunal declarou o jovem dependente do tribunal, ou o colocou sob a custódia de um órgão estadual, ou de uma pessoa ou entidade nomeada pelo tribunal. Pode ser, por exemplo, uma guarda dada a um parente ou a um dos pais.</p>
+<p>Segunda: reunificação inviável. A reunificação com um ou com ambos os pais não é viável por causa de abuso, negligência, abandono, ou de uma base semelhante na lei estadual. Repare: basta um dos pais. Um jovem que vive com a mãe pode, em tese, se qualificar se o pai o abandonou, conforme a lei do estado e a análise do advogado.</p>
+<p>Terceira: melhor interesse. Não é do melhor interesse do jovem voltar ao país de nacionalidade ou de última residência habitual, dele ou dos pais.</p>
+<p>Além das conclusões, o USCIS espera que a ordem, ou os documentos que a acompanham, mostrem a base factual dessas conclusões, ou seja, os fatos que o juiz considerou <span class="tag chk">CONFERIR NO PM</span>. E a ordem, em regra, precisa estar em vigor no protocolo e na decisão, com exceções, por exemplo quando o tribunal perde a competência por causa da idade, ou depois de uma adoção ou tutela permanente <span class="tag chk">CONFERIR NO PM</span>.</p>
+<p>Quem escolhe o tipo de processo estadual, redige o pedido e acompanha a audiência é o advogado. Nós não indicamos tribunal, não preparamos petição estadual e não dizemos à família se o caso 'tem chance'. Isso é sempre do advogado."</p>
+<p class="tela"><strong>Na tela:</strong> Três blocos numerados: "1 Dependência ou custódia (tribunal, órgão estadual ou pessoa/entidade nomeada)" · "2 Reunificação inviável com UM ou AMBOS os pais (abuso, negligência, abandono ou base semelhante na lei estadual)" · "3 Não é do melhor interesse voltar ao país". Abaixo: "+ base factual na ordem <span class="tag chk">CONFERIR</span> · ordem em vigor, com exceções <span class="tag chk">CONFERIR</span>". Rótulos: <span class="tag pm">REGRA OFICIAL – PM</span> nas conclusões · <span class="tag adv">LEVAR AO ADVOGADO</span> na fase estadual.</p>
+<h3>[05:20–06:30] O consentimento do USCIS</h3>
+<p class="fala"><strong>Fala:</strong> "O próximo requisito é o consentimento do USCIS. A ordem estadual, sozinha, não basta: o USCIS precisa consentir com a classificação. Consentir significa verificar se o pedido é de boa-fé, ou seja, se a ordem foi buscada principalmente para proteger o jovem do abuso, da negligência ou do abandono, e não principalmente para obter um benefício imigratório; e se há base factual para as conclusões <span class="tag chk">CONFERIR NO PM</span>. O USCIS não reexamina a aplicação da lei estadual feita pelo juiz, mas pode pedir mais provas quando a ordem não traz os fatos <span class="tag chk">CONFERIR NO PM</span>.</p>
+<p>Existe ainda um caso especial: se o jovem está sob a custódia do HHS, o Departamento de Saúde e Serviços Humanos, por exemplo num abrigo para menores desacompanhados, e o processo estadual pretende mudar essa custódia ou o local onde ele está, pode ser necessário um consentimento específico do HHS antes <span class="tag chk">CONFERIR NO PM</span>. Mais um motivo para o advogado conduzir tudo."</p>
+<p class="tela"><strong>Na tela:</strong> "Consentimento do USCIS = pedido de boa-fé (proteção do jovem, não só benefício imigratório) + base factual <span class="tag chk">CONFERIR NO PM</span>". Caixa: "Jovem sob custódia do HHS → possível consentimento específico do HHS antes do processo estadual <span class="tag chk">CONFERIR NO PM</span>".</p>
+<h3>[06:30–08:05] O I-360, a ação diferida e o EAD</h3>
+<p class="fala"><strong>Fala:</strong> "Com a ordem em mãos, vem o I-360. O pacote inclui, entre outros, o formulário, a ordem do tribunal com as conclusões, a prova da idade, como certidão de nascimento ou passaporte, e as provas da base factual. Não há derivados no SIJS: irmãos e pais não entram no pedido <span class="tag chk">CONFERIR NO PM</span>. Pela tabela de referência de 2024, o I-360 de SIJS não tinha taxa, mas a lei H.R. 1, de 2025, pode ter criado uma taxa para o SIJS <span class="tag chk">CONFERIR no G-1055</span>. Pelo meu conhecimento, a lei prevê que o USCIS decida o I-360 de SIJS em até 180 dias <span class="tag chk">CONFERIR NO PM</span>, mas isso não vale para o green card nem para a fila do visto. E o USCIS pode emitir RFE, NOID ou negar.</p>
+<p>E a autorização de trabalho? Em 2022, o Policy Manual passou a prever que o USCIS considerasse conceder ação diferida, com possibilidade de EAD, a quem tem SIJ aprovado e espera o visto. Pelo meu conhecimento, essa política foi revogada ou alterada em 2025, e a situação pode ter mudado de novo por decisão judicial <span class="tag chk">CONFERIR NO PM e com o advogado</span>. Então, a regra prática é simples: o comercial não promete ação diferida nem EAD no SIJS."</p>
+<p class="tela"><strong>Na tela:</strong> "I-360 (SIJ): ordem estadual + prova de idade + base factual · sem derivados <span class="tag chk">CONFERIR</span>". "Taxa: US$ 0 na tabela de 2024 · H.R. 1 (2025) pode ter criado taxa <span class="tag chk">CONFERIR no G-1055</span>". "Decisão em até 180 dias? <span class="tag chk">CONFERIR NO PM</span>". Alerta: "Ação diferida/EAD para SIJ: política de 2022 possivelmente revogada ou alterada em 2025 <span class="tag chk">CONFERIR</span> → NÃO PROMETER".</p>
+<h3>[08:05–10:00] Fila da EB-4, Visa Bulletin e I-485</h3>
+<p class="fala"><strong>Fala:</strong> "Depois da aprovação, vem a fila. O SIJS faz parte da quarta preferência de imigração por emprego, a EB-4, de imigrantes especiais. Essa categoria tem um número limitado de vistos por ano, com limites por país. A vez do jovem é medida pela data de prioridade, que é a data do protocolo do I-360 <span class="tag chk">CONFERIR NO PM</span>. Para saber se a vez chegou, consulta-se o Visa Bulletin do Departamento de Estado, na tabela que o USCIS indicar para o mês. Em anos recentes, a EB-4 teve espera para vários países, e essa espera pode ser longa. Não estime em anos sem consultar o boletim do mês.</p>
+<p>Quando houver visto disponível, o jovem pode pedir o I-485. Se o visto já estiver disponível no protocolo do I-360, os dois podem ir juntos <span class="tag chk">CONFERIR NO PM</span>. No ajuste, a lei dá um tratamento especial ao SIJ. Pelo meu conhecimento, ele é considerado como admitido em parole para fins do ajuste, e alguns motivos de inadmissibilidade não se aplicam, como encargo público, entrada sem inspeção e certas falsas declarações; outros podem ser perdoados, mas não alguns crimes e questões de segurança <span class="tag chk">CONFERIR NO PM, Volume 7</span>. Por isso, em geral não se pede o I-864. Pela tabela de referência, o I-485 custa 1.440 dólares, mas pode haver isenção para o SIJ <span class="tag chk">CONFERIR no G-1055</span>. E nada de viajar para fora sem falar com o advogado: viajar, principalmente para o país de origem, pode criar sérios problemas."</p>
+<p class="tela"><strong>Na tela:</strong> Fluxo "I-360 aprovado → data de prioridade → Visa Bulletin (EB-4) → I-485". Rótulo: <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado – Visa Bulletin</span>. Caixa: "No ajuste: tratado como admitido em parole · alguns motivos de inadmissibilidade não se aplicam · outros podem ser perdoados (não todos) <span class="tag chk">CONFERIR NO PM, Vol. 7</span>". Rodapé: "I-485: US$ 1.440 na tabela · possível isenção <span class="tag chk">CONFERIR no G-1055</span> · Viagem → advogado".</p>
+<h3>[10:00–11:00] A restrição para os pais naturais</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, uma restrição que a família precisa ouvir com clareza, já na primeira conversa. Pela lei, os pais naturais, e também os pais adotivos anteriores, nunca recebem benefício imigratório por causa dessa relação com o jovem que obteve SIJS <span class="tag chk">CONFERIR NO PM</span>. Pelo meu conhecimento, isso vale para os dois pais, inclusive o pai ou a mãe que não praticou o abuso e que mora com o jovem <span class="tag chk">CONFERIR NO PM</span>. E vale para sempre, mesmo depois que o jovem virar cidadão. Imagine a mãe que nos procura pelo filho: ela precisa saber que o filho não poderá pedir green card para ela no futuro com base nessa relação. O advogado vai explicar esse ponto em detalhe; o comercial nunca minimiza essa informação."</p>
+<p class="tela"><strong>Na tela:</strong> Alerta em vermelho: "Pais naturais (e adotivos anteriores) NÃO recebem benefício imigratório por meio do jovem com SIJS — inclusive o pai/mãe não abusivo <span class="tag chk">CONFERIR NO PM</span> — mesmo depois da cidadania do jovem". Rótulo: <span class="tag pm">REGRA OFICIAL – PM</span>.</p>
+<h3>[11:00–12:35] Como acolher menores e famílias</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, como acolher. Estamos falando de crianças e adolescentes, muitas vezes com traumas graves. Primeira regra: a conversa comercial é com o adulto responsável, ou com o advogado. Não entrevistamos o menor sobre o abuso, nem pedimos que ele conte a história. Se o jovem estiver presente, falamos com ele de forma simples e respeitosa, sem perguntas sobre o que aconteceu. Segunda: perguntamos só o necessário para o encaminhamento: data de nascimento, estado civil, estado onde mora, com quem vive, se há processo em tribunal estadual ou de imigração, e se a criança está segura agora. Terceira: segurança. Se houver perigo imediato, a orientação é o 911, e temos a lista interna de recursos de apoio, incluindo serviços de proteção à criança. Quarta: confidencialidade. Os dados do menor ficam no sistema com acesso restrito; nada de fotos de documentos em aplicativos pessoais ou grupos. Quinta: não prometer. Nem green card, nem prazo, nem resultado no tribunal estadual.</p>
+<p>E por que sempre o advogado? Porque o SIJS envolve duas justiças, a estadual e a federal, prazos de idade que variam por estado, possíveis processos de deportação, consentimento do HHS e restrições permanentes para os pais. Um erro pode fechar a única porta que aquele jovem tinha."</p>
+<p class="tela"><strong>Na tela:</strong> Cinco regras: "1 Falar com o adulto responsável · 2 Perguntar só o necessário · 3 Segurança: 911 + lista de apoio · 4 Confidencialidade: acesso restrito · 5 Não prometer". Rodapé: "Duas justiças + idade + deportação + HHS + pais → <span class="tag adv">LEVAR AO ADVOGADO</span>".</p>
+<h3>[12:35–13:30] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos resumir. Um: o SIJS tem duas fases, e a estadual está fora do Policy Manual e é sempre do advogado. Dois: o jovem precisa ter menos de 21 anos no protocolo do I-360 e ser solteiro, e a idade é o maior fator de urgência. Três: a ordem estadual precisa das três conclusões, dependência ou custódia, reunificação inviável com um ou ambos os pais e melhor interesse em não voltar ao país, e o USCIS precisa consentir. Quatro: depois do I-360, há a fila da EB-4 no Visa Bulletin, e só então o I-485. Cinco: os pais naturais não recebem benefício. Na Total Help, SIJS é encaminhamento: acolher, proteger e levar ao advogado com urgência. Obrigado por concluir a Trilha 3!"</p>
+<p class="tela"><strong>Na tela:</strong> Resumo:<br />
+- Duas fases: estadual (advogado) e federal (USCIS).<br />
+- &lt; 21 no I-360 e solteiro(a); idade = urgência.<br />
+- Três conclusões + consentimento do USCIS.<br />
+- Fila EB-4 (Visa Bulletin) → I-485.<br />
+- Pais naturais sem benefício · SIJS = encaminhamento.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Menor de 21 anos na data do protocolo do I-360; idade protegida depois do protocolo. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Solteiro(a) no protocolo e na decisão; casamento antes do green card pode levar à revogação. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Presença física nos EUA na data do protocolo. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Ordem de tribunal estadual com competência, pela lei estadual, para decidir sobre custódia e cuidados de menores, contendo:</li>
+<li>dependência declarada pelo tribunal, ou custódia atribuída a órgão estadual ou a pessoa/entidade nomeada pelo tribunal;</li>
+<li>reunificação inviável com um ou ambos os pais por abuso, negligência, abandono ou base semelhante na lei estadual;</li>
+<li>não ser do melhor interesse do jovem voltar ao país de nacionalidade ou de última residência habitual (dele ou dos pais). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag chk">CONFERIR NO PM</span> Base factual das conclusões na ordem ou em documentos que a acompanham.</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Ordem em vigor no protocolo e na decisão, com exceções (fim da competência do tribunal por idade, adoção, tutela permanente).</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Consentimento do USCIS: pedido de boa-fé (a ordem buscou principalmente proteger o jovem, não principalmente o benefício imigratório) e base factual. O USCIS não reexamina a aplicação da lei estadual. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag chk">CONFERIR NO PM</span> Consentimento específico do HHS quando o jovem está sob custódia do HHS e o processo estadual pretende alterar custódia ou local de acolhimento.</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Sem derivados no I-360 de SIJS.</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Prazo legal de decisão do I-360 de SIJS em até 180 dias (não se aplica ao I-485 nem à fila).</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Ação diferida para SIJ aprovado aguardando visto: política de 2022, possivelmente revogada ou alterada em 2025, com possível efeito de decisão judicial. Situação atual: confirmar com o advogado.</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Classificação na EB-4; data de prioridade = protocolo do I-360. <span class="tag chk">CONFERIR NO PM</span> · Disponibilidade: <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado – Visa Bulletin</span></li>
+<li><span class="tag chk">CONFERIR NO PM, Vol. 7, Parte F</span> No ajuste: tratado como admitido em parole; motivos de inadmissibilidade que não se aplicam (por exemplo, encargo público, entrada sem inspeção, certas falsas declarações, certos requisitos de documentação); perdão especial para outros, com exceções (certos crimes, tráfico de drogas, segurança).</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Pais naturais e adotivos anteriores não recebem nenhum benefício imigratório por essa relação, nem depois da naturalização do jovem. <span class="tag chk">CONFERIR NO PM se vale também para o pai/mãe não abusivo</span></li>
+<li><span class="tag adv">LEVAR AO ADVOGADO</span> Toda a fase estadual: escolha do tribunal e do tipo de processo, limites de idade do estado, redação das conclusões, audiência.</li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Triagem para encaminhamento (comercial) — só coletar o mínimo</strong><br />
+- ☐ Data de nascimento do jovem (documento: certidão de nascimento ou passaporte, só para conferência).<br />
+- ☐ Estado civil do jovem.<br />
+- ☐ Estado (unidade da federação americana) onde o jovem mora e com quem vive.<br />
+- ☐ Existência de processo em tribunal estadual (guarda, tutela, dependência) ou em tribunal de imigração; se houver, número e próxima data.<br />
+- ☐ Se o jovem está ou esteve sob custódia do HHS (abrigo para menores desacompanhados).<br />
+- ☐ Contato seguro do adulto responsável.<br />
+- ☐ Pergunta de segurança: "a criança está segura agora?".<br />
+- Não coletar: relato detalhado do abuso, fotos de lesões, documentos médicos ou psicológicos. Isso é com o advogado.</p>
+<p><strong>Pacote I-360 / I-485 (referência — quem decide e monta é o advogado)</strong><br />
+- Formulários: [ ] I-360 · [ ] I-485 (quando houver visto) · [ ] I-765 (se aplicável, conforme o advogado) · [ ] I-693 (exame médico) · [ ] I-601 (perdão, se indicado) · [ ] I-912 (se elegível) · [ ] G-28. I-864: em geral não exigido <span class="tag chk">CONFERIR NO PM</span>.<br />
+- Documentos pessoais: [ ] certidão de nascimento · [ ] passaporte ou documento de identidade · [ ] registro de entrada, se houver · [ ] fotos no padrão do USCIS <span class="tag chk">CONFERIR quantidade</span>.<br />
+- Provas de elegibilidade: [ ] ordem do tribunal estadual com as três conclusões · [ ] documentos que mostram a base factual (petição estadual, relatórios, depoimentos, conforme o advogado) · [ ] consentimento do HHS, se aplicável · [ ] prova de estado civil, se pedida.<br />
+- Traduções: [ ] tradução completa para o inglês com certificação do tradutor sobre competência e fidelidade <span class="tag chk">CONFERIR NO PM</span>.<br />
+- Taxas: [ ] conferir no G-1055 a taxa do I-360 de SIJS (efeito da H.R. 1) e as isenções de I-485, I-765 e I-601.</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li>I-360 (SIJ):<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>I-485 (base SIJ):<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+</ul>
+<p>Observações:<br />
+- O prazo legal de 180 dias para a decisão do I-360 de SIJS é regra a confirmar no PM <span class="tag chk">CONFERIR NO PM</span>, não um dado de tempo de processamento.<br />
+- A espera pelo visto da EB-4 depende do Visa Bulletin <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span>. Não estimar sem consultar o boletim do mês.<br />
+- A fase estadual tem tempos próprios de cada tribunal, fora do PM: <span class="tag adv">LEVAR AO ADVOGADO</span>.</p>
+<p><span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-360</td>
+<td>SIJS</td>
+<td>SIJS: US$ 0 na tabela de 2024</td>
+<td>A lei H.R. 1 (2025) pode ter criado taxa para o SIJS <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica para SIJ</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole, reentry permit)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-864 / I-693</td>
+<td>Declaração de sustento / exame médico</td>
+<td>Sem taxa do USCIS</td>
+<td>Médico civil credenciado cobra à parte. I-864 em geral não exigido para SIJ <span class="tag chk">CONFERIR NO PM</span></td>
+</tr>
+<tr>
+<td>I-601</td>
+<td>Perdão de inadmissibilidade</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td><span class="tag chk">CONFERIR isenção para SIJ</span></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Custos da fase estadual (custas judiciais, honorários do advogado): fora do G-1055 e do PM; <span class="tag adv">LEVAR AO ADVOGADO</span>.</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> ordem sem uma das três conclusões ou com linguagem genérica; ausência de base factual; prova de idade insuficiente; falta de consentimento do HHS quando exigido <span class="tag chk">CONFERIR NO PM</span>; tradução incompleta.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> USCIS entende que a ordem foi buscada principalmente para obter benefício imigratório (falta de boa-fé); ordem que não está em vigor; jovem casado; protocolo depois dos 21 anos; motivos de inadmissibilidade não perdoáveis no I-485.</li>
+<li><strong>Consequências de uma negativa:</strong> o jovem continua sem status; possível NTA e processo de deportação <span class="tag chk">CONFERIR orientação de 2025 sobre emissão de NTA: memorando, não o PM</span>; perda de tempo que pode ser irreversível se a competência do tribunal estadual acabar pela idade.</li>
+<li><strong>Atrasos:</strong> fila da EB-4 que pode ser longa; incerteza sobre a ação diferida e o EAD durante a espera <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> sempre, desde o primeiro contato. Prioridade máxima quando: o jovem tem 17 anos ou mais; há audiência marcada no tribunal de imigração; o jovem está sob custódia do HHS; há risco atual à criança; a família quer viajar; há antecedentes ou envolvimento com a justiça juvenil; o jovem pretende se casar.</li>
+<li><strong>Sinais de alerta <span class="tag mk">PRÁTICA DE MERCADO</span>:</strong> adulto que quer "comprar" uma guarda só para o green card (risco de falta de boa-fé e de fraude); familiar que pressiona o jovem a contar o abuso na frente de todos; pai ou mãe abusivo presente no atendimento; promessas de terceiros ("notários") de green card rápido.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Na Total Help, o SIJS é encaminhado a um advogado parceiro, que conduz o caso do começo ao fim."</td>
+<td>"Nós cuidamos do processo no tribunal."</td>
+</tr>
+<tr>
+<td>"O primeiro passo depende de um tribunal estadual, e cada estado tem regras e limites de idade próprios; por isso, vamos encaminhar com urgência."</td>
+<td>"Tem tempo, até os 21 dá para fazer tudo."</td>
+</tr>
+<tr>
+<td>"Não precisamos que ele conte o que aconteceu; o advogado vai conduzir essa parte com cuidado."</td>
+<td>"Me conta o que o pai fez com ele."</td>
+</tr>
+<tr>
+<td>"Depois do I-360 pode haver uma fila para o green card, que depende do boletim de vistos."</td>
+<td>"Aprovou o I-360, o green card sai logo."</td>
+</tr>
+<tr>
+<td>"Não podemos garantir autorização de trabalho enquanto ele espera; o advogado vai explicar a situação atual."</td>
+<td>"Com o SIJS ele já recebe permissão de trabalho."</td>
+</tr>
+<tr>
+<td>"Uma regra importante: os pais naturais não podem receber benefício imigratório por meio do jovem; o advogado vai explicar isso em detalhe."</td>
+<td>"Depois ele pede o green card para você."</td>
+</tr>
+<tr>
+<td>"O USCIS pode pedir mais provas ou negar; o advogado explica os riscos antes de qualquer decisão."</td>
+<td>"Esse caso é garantido, é para menor."</td>
+</tr>
+<tr>
+<td>"Se a criança estiver em perigo agora, ligue para o 911."</td>
+<td>"Isso é assunto de família, não é com a gente."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>No SIJS, o prep work <strong>só atua se o advogado parceiro solicitar</strong>, dentro do escopo combinado com ele. <span class="tag chk">CONFERIR com a coordenação o escopo do referral</span></li>
+<li>Cadastre o caso como confidencial, com acesso restrito; dados de menor nunca em grupos, aplicativos pessoais ou e-mails compartilhados.</li>
+<li>Registre na ficha, em destaque, a data de nascimento do jovem e o estado onde mora, para o advogado avaliar a urgência pela regra de idade do tribunal estadual.</li>
+<li>Se o advogado pedir apoio: confira se a ordem estadual traz as três conclusões e se há documentos de base factual; aponte lacunas, sem interpretar a lei estadual.</li>
+<li>Confira se nome, data de nascimento e nomes dos pais são idênticos na certidão, no passaporte, na ordem estadual e nos formulários.</li>
+<li>Traduções completas e certificadas; nada de resumo.</li>
+<li>Para a fila: registre a data de prioridade e confira o Visa Bulletin (EB-4, país de nascimento) todo mês, informando o advogado.</li>
+<li>Nunca entre em contato com o pai ou a mãe acusado de abuso, negligência ou abandono.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Por que a etapa no tribunal estadual é sempre <span class="tag adv">LEVAR AO ADVOGADO</span>? <strong>Resposta:</strong> Porque está fora do Policy Manual, segue a lei de cada estado (tipo de processo, limites de idade, linguagem das conclusões) e define se o jovem pode ou não pedir o I-360. Na Total Help, o SIJS é serviço de encaminhamento.</li>
+<li>Quais são as três conclusões que a ordem do tribunal estadual precisa conter? <strong>Resposta:</strong> (1) dependência ou custódia; (2) reunificação inviável com um ou ambos os pais por abuso, negligência, abandono ou base semelhante na lei estadual; (3) não ser do melhor interesse do jovem voltar ao país de nacionalidade ou de última residência habitual. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Uma mãe chega com o filho de 17 anos, que foi abandonado pelo pai. O que o comercial faz primeiro? <strong>Resposta:</strong> Acolhe sem pedir o relato do abuso, coleta só os dados mínimos (data de nascimento, estado civil, estado onde mora, processos em andamento, segurança) e encaminha com urgência ao advogado, porque a idade pode estar perto do limite do tribunal estadual. Também deve saber que, se o filho obtiver o SIJS, a mãe não poderá receber benefício imigratório por meio dele <span class="tag chk">CONFERIR NO PM</span>; o advogado explicará isso.</li>
+<li>O I-360 de SIJS foi aprovado. O jovem já pode pedir o green card? <strong>Resposta:</strong> Só quando houver visto disponível na EB-4 para a data de prioridade dele, conforme o Visa Bulletin e a tabela indicada pelo USCIS. Antes disso, não se envia o I-485 (salvo se o visto já estava disponível no protocolo <span class="tag chk">CONFERIR NO PM</span>).</li>
+<li>A família pergunta se o jovem vai receber autorização de trabalho enquanto espera na fila. O que dizer? <strong>Resposta:</strong> Que não podemos prometer: a política de ação diferida e EAD para SIJ foi criada em 2022 e possivelmente revogada ou alterada em 2025 <span class="tag chk">CONFERIR NO PM</span>; o advogado vai explicar a situação atual.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Capítulos do PM, Vol. 6, Parte J (requisitos, provas, consentimento, decisão).</li>
+<li>☐ Idade: &lt; 21 no protocolo e proteção da idade depois do protocolo.</li>
+<li>☐ Estado civil: solteiro no protocolo e na decisão; efeito do casamento antes do I-485 (revogação).</li>
+<li>☐ Presença física nos EUA no protocolo.</li>
+<li>☐ Redação das três conclusões exigidas e exigência de base factual.</li>
+<li>☐ Ordem em vigor no protocolo e na decisão, e exceções (idade, adoção, tutela permanente).</li>
+<li>☐ Critério de consentimento do USCIS (boa-fé) e limites da revisão da lei estadual.</li>
+<li>☐ Consentimento específico do HHS: quando é exigido.</li>
+<li>☐ Ausência de derivados no SIJS.</li>
+<li>☐ Prazo legal de 180 dias para decidir o I-360 de SIJS.</li>
+<li>☐ Ação diferida e EAD para SIJ: política de 2022, revogação ou alteração em 2025 e eventual decisão judicial posterior.</li>
+<li>☐ EB-4: data de prioridade e protocolo concomitante do I-485 quando há visto disponível.</li>
+<li>☐ Vol. 7, Parte F: parole presumido, motivos de inadmissibilidade que não se aplicam, perdão especial e suas exceções; I-864 não exigido.</li>
+<li>☐ Restrição aos pais naturais e adotivos anteriores, inclusive o pai/mãe não abusivo.</li>
+<li>☐ Taxa do I-360 de SIJS após a lei H.R. 1 (2025) e isenções de I-485/I-765/I-601 para SIJ no G-1055.</li>
+<li>☐ Orientação de 2025 sobre emissão de NTA (memorando, não o PM) em casos de SIJ negados.</li>
+</ul></article>
+<nav class="pager"><a href="video-3.2-vawa-do-i360-ao-green-card.html"><small>← Anterior · 3.2</small>VAWA: do I-360 ao green card</a><a class="next" href="video-4.1-green-card-familiar-visao-geral.html"><small>Próximo · 4.1 →</small>Green card familiar: visão geral</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

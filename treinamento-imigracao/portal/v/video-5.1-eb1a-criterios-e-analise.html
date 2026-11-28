@@ -1,0 +1,368 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>5.1 EB-1A: critérios e análise em duas etapas</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-5.html">Trilha 5 · EB-1A e EB-2 NIW</a></div>
+<h1 class="disp">5.1 · EB-1A: critérios e análise em duas etapas</h1>
+<div class="chips"><span class="chip k">Processo-chave</span><span class="chip">13 min</span><span class="chip">~1672 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 5.1 — EB-1A: critérios e análise em duas etapas</h1>
+<p><strong>Trilha:</strong> 5 — EB-1A (Habilidade Extraordinária) e EB-2 NIW (National Interest Waiver) · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 5<br />
+<strong>Duração estimada:</strong> 13 min (~1.600 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 6 (Immigrants), Parte F (Employment-Based Classifications) [capítulo: Cap. 2 – Extraordinary Ability, a confirmar]; PM, Vol. 6, Parte E (regras gerais das petições de imigrante por emprego) [capítulo a confirmar] <span class="tag chk">CONFERIR NO PM nome e letra das Partes</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar o que é o EB-1A, o que a lei exige e como funciona a autopetição sem oferta de emprego.</li>
+<li>Diferenciar o caminho da realização única (prêmio internacional de grande porte) do caminho de "3 dos 10 critérios", incluindo as provas comparáveis.</li>
+<li>Entender a análise em duas etapas e por que atender 3 critérios não garante aprovação.</li>
+<li>Reconhecer, para cada critério, provas fortes e armadilhas comuns.</li>
+<li>Saber o que o comercial pode dizer e quando levar o caso ao advogado.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:05] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá! Seja bem-vindo e bem-vinda à Trilha 5 do nosso treinamento. Nos próximos três vídeos, vamos estudar duas categorias de green card por trabalho que aparecem muito no nosso atendimento: o EB-1A, para pessoas com habilidade extraordinária, e o EB-2 NIW, a dispensa por interesse nacional. Neste primeiro vídeo, o assunto é o EB-1A: o que a lei exige, quais são os dez critérios, como o USCIS analisa o caso em duas etapas e onde os pedidos costumam tropeçar. Antes de começar, um lembrete que vale para a trilha inteira. A Total Help não é escritório de advocacia. Nós organizamos, preparamos e acompanhamos o caso. Quem avalia se o perfil do cliente é elegível, e qual estratégia seguir, é o advogado parceiro. Guarde isso, porque é nesta categoria que o cliente mais pergunta: 'eu tenho chance?'. E essa resposta não sai da nossa boca."<br />
+<strong>Na tela:</strong> Título "EB-1A — critérios e análise em duas etapas" · Trilha 5 · Vídeo 5.1 · "Fonte: USCIS Policy Manual, Vol. 6, Parte F" · selo "A Total Help não é escritório de advocacia. Elegibilidade = advogado parceiro".</p>
+<h3>[01:05–02:50] O que é o EB-1A</h3>
+<p class="fala"><strong>Fala:</strong> "O EB-1A é a primeira preferência do green card por emprego, na subcategoria de habilidade extraordinária. O Policy Manual, aplicando a lei de imigração, exige que a pessoa demonstre habilidade extraordinária nas ciências, nas artes, na educação, nos negócios ou no atletismo, com aclamação nacional ou internacional sustentada e realizações reconhecidas na área por meio de documentação extensa. <span class="tag chk">CONFERIR NO PM</span> O regulamento define habilidade extraordinária como um nível de especialização que coloca a pessoa entre o pequeno percentual que chegou ao topo da sua área. Preste atenção em duas palavras. 'Sustentada': não basta um destaque isolado de muitos anos atrás. E 'topo': não basta ser um bom profissional, nem mesmo um profissional muito acima da média. Há mais duas exigências. A pessoa precisa vir para os Estados Unidos para continuar trabalhando na sua área de especialização, e a vinda dela deve trazer benefício substancial para o país no futuro. A grande vantagem prática é a autopetição: o próprio cliente pode ser o peticionário do formulário I-140, a petição de imigrante por trabalho. Não é preciso oferta de emprego nem certificação de trabalho, aquele processo no Departamento do Trabalho conhecido como PERM. Mas atenção: dispensar a oferta de emprego não dispensa a prova de que a pessoa vai continuar atuando na área. Essa prova pode ser um plano detalhado, contratos ou cartas de possíveis empregadores e clientes."<br />
+<strong>Na tela:</strong> Quatro caixas: (1) habilidade extraordinária com aclamação sustentada · (2) entre o pequeno percentual no topo da área · (3) vem para continuar trabalhando na área · (4) benefício substancial futuro aos EUA. Rodapé: "Autopetição no I-140 · sem oferta de emprego · sem PERM" · base citada pelo PM: INA 203(b)(1)(A) e 8 CFR 204.5(h) <span class="tag chk">CONFERIR</span>.</p>
+<h3>[02:50–03:55] Dois caminhos de prova</h3>
+<p class="fala"><strong>Fala:</strong> "Para provar a habilidade extraordinária, existem dois caminhos. O primeiro é a realização única: um prêmio de grande porte, reconhecido internacionalmente. O exemplo clássico é o Prêmio Nobel. São prêmios conhecidos para além da própria área, que sozinhos mostram que a pessoa está no topo. Esse caminho é raríssimo no nosso dia a dia. O segundo caminho, o da grande maioria dos casos, é apresentar provas de pelo menos três dos dez critérios do regulamento. E existe uma válvula importante: as provas comparáveis. Se um critério não se aplica facilmente à profissão do cliente, é possível apresentar outro tipo de prova, de peso equivalente, explicando por que aquele critério não se encaixa na ocupação. <span class="tag chk">CONFERIR NO PM</span> Prova comparável não é atalho para quem simplesmente não tem a prova. Ela serve quando o critério, do jeito que está escrito, não conversa com aquela profissão."<br />
+<strong>Na tela:</strong> Fluxo com duas setas: "Caminho A: realização única (prêmio internacional de grande porte)" OU "Caminho B: pelo menos 3 dos 10 critérios" → "+ provas comparáveis, quando o critério não se aplica à ocupação <span class="tag chk">CONFERIR NO PM</span>".</p>
+<h3>[03:55–07:00] Os dez critérios</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, os dez critérios. Vou passar por cada um rapidamente; o mapa completo, com exemplos de prova e armadilhas, está no material de apoio.<br />
+Critério um: prêmios ou distinções de menor porte, reconhecidos nacional ou internacionalmente, por excelência na área. Prêmio interno de empresa, prêmio local ou prêmio de estudante costuma ter pouco peso. Precisamos mostrar quem concede, quais são os critérios de seleção e quantos concorrem.<br />
+Critério dois: ser membro de associações que exigem realizações notáveis dos seus membros, avaliadas por especialistas reconhecidos. Associação em que basta pagar a anuidade, ou ter um diploma, não conta.<br />
+Critério três: material publicado sobre o cliente, em publicações profissionais, especializadas ou na grande mídia, ligado ao trabalho dele. A matéria precisa ser sobre ele, e não apenas citá-lo de passagem, e deve trazer título, data e autor. Matéria paga, ou publicada pela própria empresa do cliente, é armadilha clássica.<br />
+Critério quatro: atuar como julgador do trabalho de outras pessoas, sozinho ou em banca. Por exemplo, revisor de artigos científicos, membro de banca de mestrado ou jurado de competição. Precisamos da prova de que ele de fato julgou, e não apenas do convite.<br />
+Critério cinco: contribuições originais de grande importância para a área. É um dos critérios que mais geram RFE, o pedido de evidências adicionais. Não basta ser original; é preciso mostrar o impacto na área, como a adoção por outros profissionais, licenciamento, uso comercial ou citações.<br />
+Critério seis: autoria de artigos acadêmicos em publicações profissionais ou na grande mídia. Conta a qualidade do veículo, e não apenas a quantidade de artigos.<br />
+Critério sete: exibição do trabalho em exposições ou mostras artísticas. É um critério pensado para artistas.<br />
+Critério oito: papel de liderança ou papel crítico em organizações com reputação de destaque. São duas provas: a importância do papel do cliente e a reputação da organização. Um cargo com nome bonito, sem resultados demonstrados, não resolve.<br />
+Critério nove: salário alto ou remuneração significativamente alta em comparação com outros profissionais da mesma área. Precisamos de dados comparativos confiáveis, da mesma ocupação e da mesma região.<br />
+Critério dez: sucesso comercial nas artes cênicas, como bilheteria ou vendas.<br />
+Em 2024, o Policy Manual recebeu esclarecimentos sobre esses critérios. Pelo conhecimento do instrutor, a atualização tratou, por exemplo, de prêmios recebidos em equipe, de associações passadas e de exemplos de provas comparáveis. <span class="tag chk">CONFERIR NO PM o teor exato e a data dessa atualização</span>"<br />
+<strong>Na tela:</strong> Lista numerada em palavras-chave: 1 Prêmios menores · 2 Associações seletivas · 3 Material publicado sobre o cliente · 4 Julgador · 5 Contribuições originais de grande importância · 6 Artigos acadêmicos · 7 Exposições artísticas · 8 Papel de liderança ou crítico · 9 Salário alto · 10 Sucesso comercial nas artes cênicas. Selo: "Atualização do PM de 2024 <span class="tag chk">CONFERIR NO PM</span>".</p>
+<h3>[07:00–08:35] A análise em duas etapas</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o ponto mais importante deste vídeo. O Policy Manual adota uma análise em duas etapas, que vem de uma decisão judicial conhecida como Kazarian. <span class="tag chk">CONFERIR NO PM</span> Na primeira etapa, o oficial verifica, de forma objetiva, se as provas atendem a pelo menos três critérios. Na segunda etapa, a análise de mérito final, ele olha o conjunto inteiro e pergunta: tudo isso, somado, demonstra aclamação nacional ou internacional sustentada e mostra que esta pessoa está entre o pequeno percentual no topo da área? É aqui que muitos casos caem. O cliente pode atender três, quatro ou cinco critérios e, mesmo assim, receber uma negativa, porque o conjunto mostra um bom profissional, mas não alguém no topo. Por isso, a frase 'você cumpre três critérios, então vai ser aprovado' é proibida aqui na Total Help. Cumprir três critérios é a porta de entrada da análise, não o resultado. Duas observações finais. Primeira: uma aprovação anterior de O-1, o visto temporário de habilidade extraordinária, não garante a aprovação do EB-1A. <span class="tag chk">CONFERIR NO PM</span> Segunda: a elegibilidade precisa existir na data do protocolo. Um prêmio ou uma matéria que surgem depois do envio, em regra, não salvam o caso. <span class="tag chk">CONFERIR NO PM</span>"<br />
+<strong>Na tela:</strong> Diagrama em dois degraus: "Etapa 1: ≥ 3 critérios atendidos (análise objetiva)" → "Etapa 2: análise de mérito final do conjunto: aclamação sustentada + topo da área". Alertas: "3 critérios ≠ aprovação" · "O-1 aprovado ≠ EB-1A aprovado <span class="tag chk">CONFERIR NO PM</span>" · "Elegibilidade na data do protocolo <span class="tag chk">CONFERIR NO PM</span>".</p>
+<h3>[08:35–10:00] Prazos e taxas</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos aos números, sempre como referência. Segundo dado consultado pela coordenação no site de tempos de processamento do USCIS, o EB-1A está levando cerca de 29 meses. Ainda precisamos confirmar a qual formulário e a qual centro de serviço esse número se refere. E é estimativa, não promessa: um RFE alonga a contagem. Existe o processamento premium, pelo formulário I-907: para o I-140 do EB-1A, o USCIS se compromete a decidir em 15 dias úteis. <span class="tag chk">CONFERIR</span> Mas o premium acelera só a decisão do I-140. Ele não acelera o green card em si nem a fila de vistos; isso fica para o vídeo 5.3. Quanto às taxas, a referência da tabela do USCIS é de 715 dólares para o I-140, mais a taxa do programa de asilo, de 600 dólares, que o autopeticionário paga no valor cheio <span class="tag chk">CONFERIR</span>, e mais 2.805 dólares se o cliente optar pelo premium. Os valores das taxas podem ser alterados sem aviso prévio. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no formulário G-1055, no site oficial do USCIS."<br />
+<strong>Na tela:</strong> "Prazo informado: EB-1A ~29 meses <span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times</span> (confirmar formulário e centro de serviço)" · "Premium (I-907): 15 dias úteis, só para o I-140 <span class="tag chk">CONFERIR</span>" · "I-140: US$ 715 · Asylum Program Fee: US$ 600 <span class="tag chk">CONFERIR</span> · I-907: US$ 2.805 <span class="tag src">FONTE DIFERENTE DO PM: USCIS G-1055</span>" · "Taxas podem mudar sem aviso: confirme no G-1055".</p>
+<h3>[10:00–11:10] Cenários negativos e riscos</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, os cenários negativos, que o cliente precisa ouvir desde o primeiro contato. O USCIS pode emitir um RFE; pode emitir um NOID, o aviso de intenção de negar; ou pode negar o pedido. A negativa do I-140 significa perda das taxas e do tempo investido, e, se o pedido de green card tiver sido enviado junto, ele cai também. Para quem está nos Estados Unidos, isso pode significar ficar sem status, acumular presença ilegal e até receber uma NTA, a notificação para comparecer perante o juiz de imigração. E há um risco que nunca podemos esquecer: documento falso, carta assinada por alguém que não concordou com o conteúdo ou número inventado podem ser tratados como fraude ou deturpação, e isso pode gerar inadmissibilidade permanente. <span class="tag chk">CONFERIR NO PM</span> Casos com negativa anterior, status perto de vencer, histórico criminal, overstay, que é a permanência além do prazo autorizado, ou entrada irregular vão sempre para o advogado."<br />
+<strong>Na tela:</strong> "RFE → NOID → negativa" · Consequências: perda de taxas e tempo · I-485 enviado junto também cai · perda de status, presença ilegal, NTA · fraude ou deturpação → inadmissibilidade permanente <span class="tag chk">CONFERIR NO PM</span> · "<span class="tag adv">LEVAR AO ADVOGADO</span>: negativa anterior, status perto de vencer, antecedentes, overstay, entrada irregular".</p>
+<h3>[11:10–12:15] O que dizer ao cliente e como montar o caso</h3>
+<p class="fala"><strong>Fala:</strong> "Então, como conversar com o cliente? Para o comercial: explique os requisitos com honestidade. Diga que atender três critérios é o ponto de partida e que o USCIS ainda avalia o conjunto. Diga que a avaliação de elegibilidade é feita pelo advogado parceiro. Use a frase: 'Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação.' Nunca diga que o perfil tem chance alta, nunca compare com o caso de outra pessoa e nunca prometa prazo. Para o prep work: organize as provas por critério, com um índice claro; confira se o currículo, as cartas e os documentos contam a mesma história, com as mesmas datas e os mesmos números; providencie tradução completa e certificada de tudo o que estiver em outro idioma; e sinalize ao advogado qualquer prova fraca, duvidosa ou posterior ao protocolo."<br />
+<strong>Na tela:</strong> Duas colunas: "Comercial: 3 critérios = ponto de partida · elegibilidade = advogado · sem promessa de resultado ou prazo" | "Prep work: índice por critério · coerência CV × cartas × documentos · tradução completa e certificada · sinalizar provas fracas".</p>
+<h3>[12:15–13:00] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Resumindo: o EB-1A é para quem está no topo da área, com aclamação sustentada. Há dois caminhos de prova: o prêmio internacional de grande porte ou pelo menos três dos dez critérios. Depois disso, vem a análise de mérito final, que olha o conjunto. A autopetição dispensa a oferta de emprego, mas não dispensa a prova de que o cliente vai continuar na área. E quem avalia a elegibilidade é sempre o advogado. No próximo vídeo, vamos ao EB-2 NIW e ao teste de Dhanasar. Até lá!"<br />
+<strong>Na tela:</strong> Resumo: 1) Topo da área + aclamação sustentada · 2) Prêmio único OU 3 de 10 critérios · 3) Análise de mérito final do conjunto · 4) Sem oferta de emprego, mas com prova de continuidade na área · 5) Elegibilidade = advogado.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Habilidade extraordinária nas ciências, artes, educação, negócios ou atletismo, demonstrada por aclamação nacional ou internacional sustentada e por realizações reconhecidas na área por meio de documentação extensa (base citada pelo PM: INA 203(b)(1)(A)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Habilidade extraordinária significa um nível de especialização que indica que a pessoa está entre o pequeno percentual que chegou ao topo da área ("small percentage who have risen to the very top of the field") (base citada pelo PM: 8 CFR 204.5(h)(2)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Prova inicial: realização única (prêmio internacional de grande porte) <strong>ou</strong> provas de pelo menos 3 dos 10 critérios (base citada pelo PM: 8 CFR 204.5(h)(3)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Provas comparáveis, quando os critérios não se aplicam prontamente à ocupação, com explicação do motivo (base citada pelo PM: 8 CFR 204.5(h)(4)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Vir aos EUA para continuar trabalhando na área de especialização, com prova clara: cartas de possíveis empregadores, compromissos já acertados (contratos) ou declaração detalhada dos planos (base citada pelo PM: 8 CFR 204.5(h)(5)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> A vinda deve beneficiar substancialmente os EUA no futuro <span class="tag chk">CONFERIR NO PM como o manual trata esse requisito</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Análise em duas etapas: (1) verificação objetiva dos critérios; (2) análise de mérito final do conjunto. O PM adota o teste de <em>Kazarian</em> <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Autopetição permitida; não exige oferta de emprego nem certificação de trabalho (PERM) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> A elegibilidade deve existir na data do protocolo e continuar durante a análise (base citada pelo PM: 8 CFR 103.2(b)(1)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong><span class="tag chk">CONFERIR NO PM</span></strong> Atualização de 2024 sobre EB-1 (pelo conhecimento do instrutor): prêmios de equipe considerados no critério 1; associações passadas consideradas no critério 2; material publicado não precisa demonstrar, por si, o valor da contribuição; exemplos de provas comparáveis. Confirmar teor, data e redação.</li>
+</ul>
+<h4>Mapa dos 10 critérios: exemplos de prova e armadilhas</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Critério (resumo)</th>
+<th>Exemplos de prova</th>
+<th>Armadilhas comuns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Prêmios ou distinções de menor porte, reconhecidos nacional ou internacionalmente, por excelência na área</td>
+<td>Certificado; regulamento do prêmio; critérios de seleção; quem julga; número de concorrentes; cobertura de mídia sobre o prêmio</td>
+<td>Prêmio interno de empresa, local ou de estudante; prêmio "pago" ou por autoindicação; falta de prova do reconhecimento do prêmio; prêmio de equipe sem mostrar o papel do cliente <span class="tag chk">CONFERIR NO PM</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Associação que exige realizações notáveis, avaliadas por especialistas reconhecidos</td>
+<td>Estatuto com requisitos de admissão; prova de quem avalia as candidaturas; carta da entidade</td>
+<td>Associação aberta mediante anuidade; requisito de "diploma" ou "anos de experiência" (não são realizações notáveis); estatuto ausente</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Material publicado sobre o cliente, em publicação profissional, especializada ou grande mídia</td>
+<td>Matéria completa com veículo, título, data e autor; dados de circulação ou audiência de fonte verificável; tradução certificada</td>
+<td>Menção de passagem; matéria sobre a empresa e não sobre a pessoa; release pago ou publicado pela própria empresa; veículo sem dados <span class="tag chk">CONFERIR NO PM</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Julgador do trabalho de outros (individualmente ou em banca)</td>
+<td>Convite <strong>e</strong> confirmação de revisão concluída (e-mail do editor, certificado do periódico); ata de banca; regulamento de competição com o nome do jurado</td>
+<td>Só o convite, sem prova de que julgou; julgamento fora da área; avaliação rotineira que faz parte do emprego <span class="tag chk">CONFERIR NO PM</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Contribuições originais de grande importância na área</td>
+<td>Cartas de especialistas independentes com fatos concretos; citações; patentes licenciadas ou adotadas; adoção por terceiros; dados de uso</td>
+<td>Cartas genéricas que só elogiam; originalidade sem prova de impacto; patente sem uso; impacto restrito a um único empregador</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Autoria de artigos acadêmicos em publicação profissional ou grande mídia</td>
+<td>Artigos completos; dados da revista (revisão por pares, indexação); métricas de citação</td>
+<td>Veículos sem relevância; artigos fora da área; achar que a quantidade basta na análise final</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Exibição do trabalho em exposições ou mostras artísticas</td>
+<td>Catálogos; convites; programação; fotos; prova da relevância da mostra</td>
+<td>Uso em profissões não artísticas (avaliar prova comparável com o advogado) <span class="tag chk">CONFERIR NO PM</span>; mostras abertas a todos mediante pagamento</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Papel de liderança ou crítico em organização com reputação de destaque</td>
+<td>Organograma; carta da organização detalhando funções e resultados; prova da reputação (rankings, mídia, prêmios da organização)</td>
+<td>Título de cargo sem impacto demonstrado; organização sem prova de reputação; carta vaga <span class="tag chk">CONFERIR NO PM</span></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Salário alto ou remuneração significativamente alta em relação a outros da área</td>
+<td>Contracheques; contratos; declarações de imposto; dados salariais oficiais ou de pesquisas reconhecidas, da mesma ocupação e localidade</td>
+<td>Comparar com a média geral de todas as profissões; comparar com outro país ou outra região; conversão de moeda sem fonte e data <span class="tag chk">CONFERIR NO PM base de comparação</span></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sucesso comercial nas artes cênicas</td>
+<td>Bilheteria; vendas; rankings; dados de streaming <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Números sem fonte; sucesso do projeto sem mostrar o papel do cliente</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ Formulário I-140, na edição vigente (conferir a edição no site do USCIS no dia do envio), categoria EB-1A marcada, assinado pelo peticionário (o próprio cliente, na autopetição).<br />
+- ☐ Formulário I-907, somente se o cliente optar pelo premium (com decisão registrada).<br />
+- ☐ Formulário G-28, se houver advogado constituído (assinado pelo advogado parceiro; a Total Help não assina como representante).<br />
+- ☐ Formulário G-1145 (aviso eletrônico de recebimento), opcional <span class="tag chk">CONFERIR</span>.</p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte (página de dados, validade); se estiver nos EUA: I-94, vistos e aprovações anteriores (I-797).<br />
+- ☐ Currículo detalhado, com datas e números idênticos aos das provas.<br />
+- ☐ Diplomas e históricos (com tradução).</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Carta de apresentação do pedido (petition letter), preparada sob orientação do advogado.<br />
+- ☐ Índice de provas (exhibit list) organizado por critério.<br />
+- ☐ Provas de cada critério alegado (ver mapa acima), todas anteriores à data do protocolo.<br />
+- ☐ Cartas de especialistas (independentes e colaboradores), com o currículo resumido de cada autor.<br />
+- ☐ Prova de que vai continuar trabalhando na área: plano detalhado, contratos, cartas de possíveis empregadores ou clientes.<br />
+- ☐ Se houver prova comparável: explicação de por que o critério não se aplica à ocupação (decisão do advogado).</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa (não resumo) para o inglês de todo documento em outro idioma, com certificação do tradutor atestando competência e fidelidade (base citada pelo PM: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span>.</p>
+<p><strong>Taxas</strong><br />
+- ☐ I-140 + Asylum Program Fee; I-907 se houver premium. Conferir os valores no G-1055 no dia do pagamento.</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pedido</th>
+<th>Tempo informado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EB-1A</td>
+<td>~29 meses (dado informado pela Dri, consulta oficial na semana de 23 a 28/11/2026)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Confirmar a qual formulário (I-140 ou I-485) e a qual centro de serviço o dado se refere.</p>
+<ul>
+<li><strong>Processamento premium:</strong> I-140 para EB-1A: 15 dias úteis <span class="tag chk">CONFERIR</span>. O premium <strong>acelera só a decisão do I-140</strong>: não acelera o I-485 nem a disponibilidade de visto (Visa Bulletin).</li>
+<li><strong><span class="tag mk">PRÁTICA DE MERCADO</span></strong> Prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-140</td>
+<td>Petição de imigrante por trabalho (EB-1A)</td>
+<td>US$ 715</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>Asylum Program Fee</td>
+<td>Cobrada com o I-140</td>
+<td>US$ 600</td>
+<td>Autopeticionário de I-140 (EB-1A, NIW) paga o valor cheio <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Processamento premium do I-140</td>
+<td>US$ 2.805</td>
+<td>Valores de 26/02/2024. Pode ter havido reajuste por inflação em 2026 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-290B</td>
+<td>Recurso ou moção após negativa</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td>Decisão de recorrer é do advogado</td>
+</tr>
+</tbody>
+</table></div>
+<p>As taxas da fase do green card (I-485, I-765, I-131) estão no Vídeo 5.3.</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> critério 5 sem prova de impacto na área; cartas genéricas ou parecidas entre si; material publicado sem dados do veículo ou que não é sobre o cliente; critério de julgador só com convites; salário sem base comparativa adequada; prova fraca de que o cliente vai continuar na área; análise de mérito final (provas concentradas num período antigo, sem aclamação <strong>sustentada</strong>).</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> o conjunto não demonstra o topo da área, mesmo com 3 critérios; provas posteriores à data do protocolo; inconsistências entre currículo, cartas, formulário e documentos; dúvidas sobre a autenticidade de documentos ou cartas.</li>
+<li><strong>Consequências de uma negativa:</strong> perda das taxas e do tempo; se o I-485 foi enviado junto, ele também é negado; para quem está nos EUA, possível perda de status, acúmulo de presença ilegal e NTA (o memorando de NTA de 2025 ampliou as hipóteses de emissão: fonte é memorando, não o PM <span class="tag chk">CONFERIR</span>); em caso de fraude ou deturpação, inadmissibilidade permanente (base citada pelo PM: INA 212(a)(6)(C)(i)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> avaliar se o perfil atende aos critérios e à análise final; uso de provas comparáveis; cliente nos EUA como turista ou com status perto de vencer (ver Vídeo 5.3); negativa anterior de qualquer pedido imigratório; histórico criminal, overstay ou entrada irregular; escolha entre EB-1A, NIW ou O-1, ou pedidos simultâneos; filhos perto dos 21 anos; uso de O-1 anterior como base do EB-1A.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O EB-1A exige provar que você está entre os poucos profissionais no topo da sua área, com reconhecimento sustentado."</td>
+<td>"Com o seu currículo, você tem chance alta."</td>
+</tr>
+<tr>
+<td>"Atender três critérios é o ponto de partida; o USCIS ainda avalia o conjunto das provas."</td>
+<td>"Você tem três critérios, então está aprovado."</td>
+</tr>
+<tr>
+<td>"Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</td>
+<td>"Seu caso é fácil." / "Já vi casos piores serem aprovados."</td>
+</tr>
+<tr>
+<td>"O prazo informado hoje pelo USCIS é de cerca de 29 meses; é estimativa e pode aumentar se houver RFE."</td>
+<td>"Com o premium, em 15 dias você tem o green card."</td>
+</tr>
+<tr>
+<td>"Você não precisa de oferta de emprego, mas precisa mostrar que vai continuar trabalhando na sua área."</td>
+<td>"No EB-1A você não precisa provar nada sobre trabalho nos EUA."</td>
+</tr>
+<tr>
+<td>"Seu O-1 ajuda a organizar as provas, mas o EB-1A é analisado de novo."</td>
+<td>"Quem tem O-1 aprovado tem EB-1A garantido."</td>
+</tr>
+<tr>
+<td>"Prova comparável serve quando o critério não se aplica à sua profissão; quem decide se cabe é o advogado."</td>
+<td>"Se faltar prova, a gente usa prova comparável."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Monte o índice de provas por critério, com numeração única e referência cruzada na carta de apresentação.</li>
+<li>Para cada prova, registre: o que é, data, fonte, qual critério sustenta e se é anterior ao protocolo.</li>
+<li>Material publicado: cópia completa com veículo, data, autor e título, mais dados de circulação ou audiência de fonte verificável.</li>
+<li>Julgador: guarde o convite <strong>e</strong> a confirmação de que a revisão foi concluída.</li>
+<li>Cartas: confira o currículo do autor e a relação dele com o cliente (independente ou colaborador); exija fatos concretos. Nunca altere o texto sem aprovação do signatário e nunca use assinatura sem autorização expressa.</li>
+<li>Coerência: datas, cargos e números idênticos no currículo, nas cartas, no formulário e no plano.</li>
+<li>Salário: base comparativa da mesma ocupação e localidade; conversão de moeda com fonte e data.</li>
+<li>Sinalize ao advogado provas fracas, duvidosas, posteriores ao protocolo ou que dependam de prova comparável.</li>
+<li>Tradução completa e certificada; nunca traduza apenas trechos.</li>
+<li>Guarde cópia integral do pacote enviado e dos recibos (I-797C) e controle o prazo de qualquer RFE.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais são os dois caminhos para a primeira etapa de prova do EB-1A? <strong>Resposta:</strong> a realização única (prêmio internacional de grande porte) ou provas de pelo menos 3 dos 10 critérios, com a possibilidade de provas comparáveis quando o critério não se aplica à ocupação.</li>
+<li>Um cliente atende 4 critérios. Ele está aprovado? <strong>Resposta:</strong> não. Atender 3 ou mais critérios é a primeira etapa. Na análise de mérito final, o USCIS avalia se o conjunto demonstra aclamação sustentada e o topo da área. Quem avalia a elegibilidade é o advogado.</li>
+<li>O EB-1A exige oferta de emprego? <strong>Resposta:</strong> não. Permite autopetição, sem oferta de emprego e sem PERM, mas exige prova de que o cliente vai continuar trabalhando na área (plano, contratos, cartas).</li>
+<li>Um cliente foi convidado a revisar artigos científicos, mas não há prova de que revisou. Isso basta para o critério de julgador? <strong>Resposta:</strong> em regra, não. É preciso provar a participação efetiva como julgador <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>O premium de 15 dias úteis faz o green card sair em 15 dias? <strong>Resposta:</strong> não. Ele acelera só a decisão do I-140; não acelera o I-485, o processo consular nem a disponibilidade de visto.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Capítulo exato do EB-1A no PM (Vol. 6, Parte F, Cap. 2?) e quais regras gerais estão na Parte E.</li>
+<li>☐ Redação do PM sobre "sustained national or international acclaim" e "small percentage who have risen to the very top of the field".</li>
+<li>☐ Como o PM descreve a análise em duas etapas (<em>Kazarian</em>) e a análise de mérito final.</li>
+<li>☐ Teor e data da atualização de 2024 sobre EB-1 (prêmios de equipe, associações passadas, material publicado, provas comparáveis).</li>
+<li>☐ Regras de provas comparáveis: quando cabem e se valem para todos os critérios.</li>
+<li>☐ Prova de "continuar trabalhando na área" e requisito de benefício substancial futuro.</li>
+<li>☐ Se o PM afirma que a aprovação anterior de O-1 não vincula a análise do EB-1A.</li>
+<li>☐ Critério de julgador: exigência de participação efetiva.</li>
+<li>☐ Critério de salário: base de comparação aceita (ocupação, localidade, país).</li>
+<li>☐ Regra de elegibilidade na data do protocolo (8 CFR 103.2(b)(1)).</li>
+<li>☐ Taxas no G-1055: I-140, Asylum Program Fee para autopeticionário, I-907 (possível reajuste de 2026), I-290B.</li>
+<li>☐ Prazo premium de 15 dias úteis para o I-140 do EB-1A.</li>
+<li>☐ Dado de ~29 meses: a qual formulário e centro de serviço se refere.</li>
+</ul></article>
+<nav class="pager"><a href="video-4.4-visto-k1-noivos.html"><small>← Anterior · 4.4</small>Visto K-1 (noivo ou noiva de cidadão americano)</a><a class="next" href="video-5.2-eb2-niw-dhanasar.html"><small>Próximo · 5.2 →</small>EB-2 NIW: requisitos e o teste Dhanasar</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

@@ -1,0 +1,269 @@
+{
+ "videos": 29,
+ "minutos": 369,
+ "conferir": 1369,
+ "preencher": 103,
+ "lista": [
+  {
+   "trilha": 1,
+   "num": "1.1",
+   "titulo": "Fundamentos: USCIS, Policy Manual, visto, status, I-94 e a vida de um pedido",
+   "dur": 14,
+   "words": 1888,
+   "key": false,
+   "slug": "video-1.1-fundamentos-status-nao-imigrante"
+  },
+  {
+   "trilha": 1,
+   "num": "1.2",
+   "titulo": "Extensão de permanência de turista (B-1/B-2) pelo Formulário I-539",
+   "dur": 12,
+   "words": 1680,
+   "key": true,
+   "slug": "video-1.2-extensao-turista-b1-b2-i539"
+  },
+  {
+   "trilha": 1,
+   "num": "1.3",
+   "titulo": "Mudança de status de turista para estudante (B-1/B-2 → F-1): I-539, I-20 e SEVIS",
+   "dur": 13,
+   "words": 1757,
+   "key": true,
+   "slug": "video-1.3-mudanca-status-turista-para-estudante-f1"
+  },
+  {
+   "trilha": 1,
+   "num": "1.4",
+   "titulo": "Estudante F-1: como manter o status depois da aprovação",
+   "dur": 11,
+   "words": 1445,
+   "key": false,
+   "slug": "video-1.4-estudante-f1-manutencao-de-status"
+  },
+  {
+   "trilha": 2,
+   "num": "2.1",
+   "titulo": "Visto T: elegibilidade e provas",
+   "dur": 12,
+   "words": 1639,
+   "key": true,
+   "slug": "video-2.1-visto-t-elegibilidade"
+  },
+  {
+   "trilha": 2,
+   "num": "2.2",
+   "titulo": "Visto T: processo, família e green card",
+   "dur": 12,
+   "words": 1581,
+   "key": true,
+   "slug": "video-2.2-visto-t-processo-familia-green-card"
+  },
+  {
+   "trilha": 2,
+   "num": "2.3",
+   "titulo": "Visto U: elegibilidade e certificação",
+   "dur": 12,
+   "words": 1610,
+   "key": true,
+   "slug": "video-2.3-visto-u-elegibilidade-certificacao"
+  },
+  {
+   "trilha": 2,
+   "num": "2.4",
+   "titulo": "Visto U: processo, bona fide determination, lista de espera, família e green card",
+   "dur": 12,
+   "words": 1595,
+   "key": true,
+   "slug": "video-2.4-visto-u-processo-bfd-lista-espera-green-card"
+  },
+  {
+   "trilha": 3,
+   "num": "3.1",
+   "titulo": "VAWA: quem pode autopeticionar e o que provar (I-360)",
+   "dur": 13,
+   "words": 1739,
+   "key": false,
+   "slug": "video-3.1-vawa-quem-pode-autopeticionar"
+  },
+  {
+   "trilha": 3,
+   "num": "3.2",
+   "titulo": "VAWA: do I-360 ao green card",
+   "dur": 13,
+   "words": 1632,
+   "key": false,
+   "slug": "video-3.2-vawa-do-i360-ao-green-card"
+  },
+  {
+   "trilha": 3,
+   "num": "3.3",
+   "titulo": "SIJS: jovens imigrantes especiais (Special Immigrant Juvenile)",
+   "dur": 13,
+   "words": 1743,
+   "key": false,
+   "slug": "video-3.3-sijs-jovens-especiais"
+  },
+  {
+   "trilha": 4,
+   "num": "4.1",
+   "titulo": "Green card familiar: visão geral",
+   "dur": 14,
+   "words": 1791,
+   "key": false,
+   "slug": "video-4.1-green-card-familiar-visao-geral"
+  },
+  {
+   "trilha": 4,
+   "num": "4.2",
+   "titulo": "Green card por casamento com cidadão americano",
+   "dur": 12,
+   "words": 1611,
+   "key": false,
+   "slug": "video-4.2-green-card-casamento-cidadao"
+  },
+  {
+   "trilha": 4,
+   "num": "4.3",
+   "titulo": "Residência condicional e o I-751",
+   "dur": 12,
+   "words": 1595,
+   "key": false,
+   "slug": "video-4.3-residencia-condicional-i-751"
+  },
+  {
+   "trilha": 4,
+   "num": "4.4",
+   "titulo": "Visto K-1 (noivo ou noiva de cidadão americano)",
+   "dur": 12,
+   "words": 1596,
+   "key": false,
+   "slug": "video-4.4-visto-k1-noivos"
+  },
+  {
+   "trilha": 5,
+   "num": "5.1",
+   "titulo": "EB-1A: critérios e análise em duas etapas",
+   "dur": 13,
+   "words": 1672,
+   "key": true,
+   "slug": "video-5.1-eb1a-criterios-e-analise"
+  },
+  {
+   "trilha": 5,
+   "num": "5.2",
+   "titulo": "EB-2 NIW: requisitos e o teste Dhanasar",
+   "dur": 13,
+   "words": 1711,
+   "key": true,
+   "slug": "video-5.2-eb2-niw-dhanasar"
+  },
+  {
+   "trilha": 5,
+   "num": "5.3",
+   "titulo": "Do I-140 ao green card",
+   "dur": 13,
+   "words": 1736,
+   "key": false,
+   "slug": "video-5.3-do-i140-ao-green-card"
+  },
+  {
+   "trilha": 6,
+   "num": "6.1",
+   "titulo": "EB-3: trabalhador qualificado, profissional e outros trabalhadores",
+   "dur": 14,
+   "words": 1896,
+   "key": true,
+   "slug": "video-6.1-eb3-skilled-worker"
+  },
+  {
+   "trilha": 6,
+   "num": "6.2",
+   "titulo": "O-1 (O-1A e O-1B): habilidade ou realização extraordinária",
+   "dur": 13,
+   "words": 1840,
+   "key": false,
+   "slug": "video-6.2-o1-habilidade-extraordinaria"
+  },
+  {
+   "trilha": 6,
+   "num": "6.3",
+   "titulo": "L-1 (L-1A e L-1B): transferência intracompanhia",
+   "dur": 12,
+   "words": 1729,
+   "key": false,
+   "slug": "video-6.3-l1-transferencia-intracompanhia"
+  },
+  {
+   "trilha": 6,
+   "num": "6.4",
+   "titulo": "E-2: investidor por tratado",
+   "dur": 14,
+   "words": 1702,
+   "key": false,
+   "slug": "video-6.4-e2-investidor-por-tratado"
+  },
+  {
+   "trilha": 7,
+   "num": "7.1",
+   "titulo": "Naturalização: elegibilidade (N-400)",
+   "dur": 14,
+   "words": 1884,
+   "key": false,
+   "slug": "video-7.1-naturalizacao-elegibilidade"
+  },
+  {
+   "trilha": 7,
+   "num": "7.2",
+   "titulo": "Naturalização: processo, entrevista e riscos",
+   "dur": 12,
+   "words": 1593,
+   "key": false,
+   "slug": "video-7.2-naturalizacao-processo-riscos"
+  },
+  {
+   "trilha": 7,
+   "num": "7.3",
+   "titulo": "Divórcio e imigração: o que o PM diz",
+   "dur": 12,
+   "words": 1585,
+   "key": true,
+   "slug": "video-7.3-divorcio-e-imigracao"
+  },
+  {
+   "trilha": 7,
+   "num": "7.4",
+   "titulo": "Traduções certificadas para o USCIS",
+   "dur": 12,
+   "words": 1563,
+   "key": false,
+   "slug": "video-7.4-traducoes-certificadas"
+  },
+  {
+   "trilha": 8,
+   "num": "8.1",
+   "titulo": "Serviços de suporte fora do Policy Manual",
+   "dur": 14,
+   "words": 1877,
+   "key": false,
+   "slug": "video-8.1-servicos-fora-do-pm"
+  },
+  {
+   "trilha": 8,
+   "num": "8.2",
+   "titulo": "Lawyer Referral: casos imigratórios (deportação, asilo e SIJS)",
+   "dur": 13,
+   "words": 1712,
+   "key": false,
+   "slug": "video-8.2-lawyer-referral-casos-imigratorios"
+  },
+  {
+   "trilha": 8,
+   "num": "8.3",
+   "titulo": "Lawyer Referral: casos não imigratórios e o Código do Comercial",
+   "dur": 13,
+   "words": 1646,
+   "key": false,
+   "slug": "video-8.3-lawyer-referral-nao-imigratorios-codigo-do-comercial"
+  }
+ ]
+}

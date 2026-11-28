@@ -1,0 +1,301 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>5.2 EB-2 NIW: requisitos e o teste Dhanasar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-5.html">Trilha 5 · EB-1A e EB-2 NIW</a></div>
+<h1 class="disp">5.2 · EB-2 NIW: requisitos e o teste Dhanasar</h1>
+<div class="chips"><span class="chip k">Processo-chave</span><span class="chip">13 min</span><span class="chip">~1711 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 5.2 — EB-2 NIW: requisitos e o teste Dhanasar</h1>
+<p><strong>Trilha:</strong> 5 — EB-1A (Habilidade Extraordinária) e EB-2 NIW (National Interest Waiver) · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 5<br />
+<strong>Duração estimada:</strong> 13 min (~1.650 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 6 (Immigrants), Parte F (Employment-Based Classifications) [capítulo: Cap. 5 – Advanced Degree or Exceptional Ability, incluindo a seção sobre National Interest Waiver, a confirmar]; PM, Vol. 6, Parte E (regras gerais das petições de imigrante por emprego) [capítulo a confirmar] <span class="tag chk">CONFERIR NO PM nome e letra das Partes</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Entender a estrutura do NIW em duas camadas: primeiro qualificar no EB-2, depois provar a dispensa por interesse nacional.</li>
+<li>Diferenciar grau avançado (mestrado, ou bacharelado + 5 anos de experiência progressiva) de habilidade excepcional (3 de 6 critérios).</li>
+<li>Explicar os três requisitos de <em>Matter of Dhanasar</em> e o que cada um exige.</li>
+<li>Conhecer, em linhas gerais, as atualizações do PM sobre STEM e empreendedores (2022 e janeiro de 2025).</li>
+<li>Saber o que o plano de negócios e as cartas de recomendação precisam demonstrar, e quais erros geram RFE.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–00:55] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá! Este é o vídeo 5.2 da Trilha 5. No vídeo anterior, falamos do EB-1A. Agora vamos ao EB-2 NIW. NIW é a sigla em inglês de National Interest Waiver, ou dispensa por interesse nacional. É a categoria que mais aparece nas perguntas dos nossos clientes, principalmente de profissionais com mestrado, engenheiros, profissionais de saúde, pesquisadores e empreendedores. E, justamente por isso, é a categoria em que mais circula informação errada. Hoje vamos entender a estrutura em duas camadas: primeiro, qualificar no EB-2; depois, provar os três requisitos do teste Dhanasar. No fim, vamos ver o plano de negócios, as cartas de recomendação e os erros que mais geram RFE, o pedido de evidências adicionais."<br />
+<strong>Na tela:</strong> Título "EB-2 NIW — requisitos e o teste Dhanasar" · Trilha 5 · Vídeo 5.2 · "Fonte: USCIS Policy Manual, Vol. 6, Parte F" · selo "Elegibilidade = advogado parceiro".</p>
+<h3>[00:55–01:50] Uma casa de dois andares</h3>
+<p class="fala"><strong>Fala:</strong> "Pense no NIW como uma casa de dois andares. O primeiro andar é o EB-2, a segunda preferência do green card por emprego. Normalmente, o EB-2 exige uma oferta de emprego e uma certificação de trabalho, aquele processo no Departamento do Trabalho conhecido como PERM. O segundo andar é a dispensa: o cliente pede que o governo dispense a oferta de emprego e a certificação, porque o trabalho dele é de interesse nacional. Só que não existe segundo andar sem o primeiro. Se o cliente não se qualificar no EB-2, a dispensa nem chega a ser analisada no mérito. E, como no EB-1A, o próprio cliente pode ser o peticionário do formulário I-140, a petição de imigrante por trabalho. <span class="tag chk">CONFERIR NO PM</span>"<br />
+<strong>Na tela:</strong> Desenho de uma casa: térreo "1º andar: qualificar no EB-2 (grau avançado OU habilidade excepcional)" · andar de cima "2º andar: dispensa por interesse nacional (Dhanasar)". Rodapé: "Sem o 1º andar, não há 2º andar" · "Autopetição no I-140".</p>
+<h3>[01:50–03:45] Primeiro andar: grau avançado ou habilidade excepcional</h3>
+<p class="fala"><strong>Fala:</strong> "Existem duas formas de se qualificar no EB-2. A primeira é ser profissional com grau avançado. Isso significa ter um título acima do bacharelado, como mestrado ou doutorado, ou o equivalente estrangeiro; ou ter bacharelado mais cinco anos de experiência progressiva na especialidade, depois de formado. <span class="tag chk">CONFERIR NO PM</span> 'Progressiva' quer dizer que as responsabilidades cresceram com o tempo. E a experiência conta a partir da formatura; a experiência anterior ao diploma, em regra, não entra nessa conta. <span class="tag chk">CONFERIR NO PM</span> Para diplomas brasileiros, normalmente se usa uma avaliação de equivalência feita por empresa especializada, o que é prática de mercado. Um exemplo: um bacharelado brasileiro que a avaliação considere equivalente ao bacharelado americano, mais cinco anos de trabalho na área, com responsabilidades crescentes, todos depois da formatura e comprovados por cartas dos empregadores. A segunda forma é a habilidade excepcional nas ciências, nas artes ou nos negócios, que é um nível de especialização significativamente acima do que normalmente se encontra na área. Aqui, o cliente precisa atender a pelo menos três de seis critérios: histórico acadêmico ligado à área; cartas de empregadores mostrando pelo menos dez anos de experiência em tempo integral; licença ou certificação profissional; salário que demonstre a habilidade excepcional; associação a entidades profissionais; e reconhecimento por conquistas e contribuições relevantes, vindo de colegas, órgãos de governo ou organizações. Assim como no EB-1A, o Policy Manual faz aqui uma análise do conjunto, e três critérios não garantem nada. <span class="tag chk">CONFERIR NO PM</span>"<br />
+<strong>Na tela:</strong> Duas colunas. "Grau avançado: título acima do bacharelado (ou equivalente estrangeiro) OU bacharelado + 5 anos de experiência progressiva pós-formatura <span class="tag chk">CONFERIR NO PM</span>" | "Habilidade excepcional (ciências, artes, negócios): 3 de 6 critérios + análise do conjunto <span class="tag chk">CONFERIR NO PM</span>". Base citada pelo PM: INA 203(b)(2) e 8 CFR 204.5(k) <span class="tag chk">CONFERIR</span>.</p>
+<h3>[03:45–06:50] Segundo andar: os três requisitos de Dhanasar</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o segundo andar: o teste de Matter of Dhanasar, uma decisão precedente de 2016 que o Policy Manual adota. <span class="tag chk">CONFERIR NO PM</span> São três requisitos, e todos precisam ser cumpridos.<br />
+Primeiro requisito: o empreendimento proposto tem mérito substancial e importância nacional. Repare na palavra 'empreendimento'. Não é o cargo; é o que o cliente pretende fazer nos Estados Unidos, de forma específica. 'Trabalhar como engenheiro' não é empreendimento. 'Desenvolver um sistema para reduzir perdas de energia em redes elétricas rurais', com objetivos e etapas, começa a ser. O mérito substancial pode estar em negócios, ciência, tecnologia, saúde, educação ou cultura. Já a importância nacional olha para o impacto potencial do empreendimento, para além do próprio cliente, do empregador e dos clientes diretos. Não basta dizer que a área é importante. A saúde é importante, mas o que se analisa é o que o projeto específico do cliente pode gerar. Um empreendimento com potencial significativo de gerar empregos ou outros efeitos econômicos relevantes, por exemplo, em uma região economicamente deprimida, pode ter importância nacional. <span class="tag chk">CONFERIR NO PM</span><br />
+Segundo requisito: o cliente está bem posicionado para levar o empreendimento adiante. O oficial considera a formação, as habilidades, o conhecimento e o histórico de sucesso em projetos parecidos; um modelo ou plano para o futuro; o progresso já feito; e o interesse de possíveis clientes, usuários, investidores ou outras entidades. Atenção: não é preciso provar que o projeto vai dar certo, mas é preciso mostrar que o cliente tem condições reais de fazê-lo avançar. Compare dois perfis. Um engenheiro com dez anos de projetos de eficiência energética, um plano com etapas e cartas de empresas interessadas na solução. E outra pessoa que apresenta apenas a ideia. O primeiro mostra posicionamento; a segunda, por enquanto, mostra só intenção.<br />
+Terceiro requisito: no equilíbrio, é benéfico para os Estados Unidos dispensar a oferta de emprego e a certificação de trabalho. Aqui, o oficial pode considerar se seria pouco prático exigir uma oferta de emprego, por exemplo, de um empreendedor ou de um autônomo; se o país se beneficiaria da contribuição do cliente mesmo que existam trabalhadores americanos qualificados; e se o interesse nacional na contribuição é urgente o bastante para dispensar a certificação. <span class="tag chk">CONFERIR NO PM</span> Esse terceiro requisito não é automático. Ele precisa ser argumentado e provado, e é comum o pedido gastar todas as páginas nos dois primeiros requisitos e esquecer do terceiro."<br />
+<strong>Na tela:</strong> Três degraus numerados: "1) Mérito substancial + importância nacional do EMPREENDIMENTO (não do cargo, não só da área)" · "2) Bem posicionado: formação, histórico, plano, progresso, interesse de terceiros" · "3) No equilíbrio, é benéfico dispensar a oferta de emprego e a PERM". Rodapé: "Matter of Dhanasar (2016), adotado pelo PM <span class="tag chk">CONFERIR NO PM</span>".</p>
+<h3>[06:50–07:55] Atualizações do PM: STEM e empreendedores</h3>
+<p class="fala"><strong>Fala:</strong> "O Policy Manual recebeu atualizações importantes sobre o NIW. Em janeiro de 2022, ele passou a trazer orientações sobre profissionais de STEM, sigla para ciência, tecnologia, engenharia e matemática, e sobre empreendedores. <span class="tag chk">CONFERIR NO PM</span> Em janeiro de 2025, houve nova atualização, com esclarecimentos sobre como avaliar essas provas. <span class="tag chk">CONFERIR NO PM</span> Pelo conhecimento do instrutor, os pontos centrais são estes. Um diploma avançado em STEM, especialmente ligado a tecnologias críticas e emergentes, conta a favor, mas não basta sozinho. O empreendimento precisa ser específico, e o seu impacto precisa ir além do próprio negócio e dos seus clientes. E, para empreendedores, pesam provas como a participação societária, os investimentos recebidos, os clientes, os contratos e o papel do cliente dentro da empresa. Antes de gravar, cada um desses pontos precisa ser validado no texto atual do Policy Manual."<br />
+<strong>Na tela:</strong> Linha do tempo: "Jan/2022: orientações para STEM e empreendedores <span class="tag chk">CONFERIR NO PM</span>" → "Jan/2025: esclarecimentos sobre a avaliação das provas <span class="tag chk">CONFERIR NO PM</span>". Tópicos: "STEM conta a favor, mas não basta sozinho" · "Empreendimento específico, com impacto além do próprio negócio" · "Empreendedor: participação societária, investimentos, clientes, contratos, papel na empresa".</p>
+<h3>[07:55–09:30] Plano de negócios e cartas de recomendação</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos falar de dois documentos que passam pela mão do nosso prep work: o plano de negócios, ou proposta de empreendimento, e as cartas de recomendação. O plano precisa responder, com clareza: o que o cliente vai fazer, onde, para quem, com quais recursos e em que prazo. Ele precisa ligar o empreendimento ao histórico do cliente, mostrar o progresso já feito e explicar por que o impacto vai além da própria empresa. Projeções de empregos e de faturamento precisam ter base e fonte. Número inflado, sem fonte, não ajuda; atrapalha, porque abala a credibilidade do pedido inteiro. As cartas de recomendação precisam ser específicas: quem escreve, qual é a sua autoridade na área, como conhece o trabalho do cliente e quais fatos concretos comprovam o que afirma. Cartas de especialistas independentes, que conhecem o trabalho do cliente sem ter trabalhado com ele, costumam ter um peso importante. <span class="tag mk">PRÁTICA DE MERCADO</span> Cartas de interesse de possíveis clientes, parceiros ou investidores ajudam a mostrar que o projeto já desperta interesse real. E uma regra ética inegociável: quem assina precisa ler, corrigir e concordar com cada frase. Cartas idênticas, com o mesmo texto e até os mesmos erros, são um sinal de alerta para o oficial."<br />
+<strong>Na tela:</strong> Duas caixas. "Plano: o quê · onde · para quem · com quais recursos · em que prazo · ligação com o histórico · progresso já feito · impacto além da empresa · números com fonte" | "Cartas: autoridade do autor · como conhece o trabalho · fatos concretos · independentes + colaboradores · o signatário lê, corrige e concorda". Selo: "Nada de números inventados".</p>
+<h3>[09:30–11:20] Erros que geram RFE, prazos, taxas e riscos</h3>
+<p class="fala"><strong>Fala:</strong> "Os erros que mais vemos gerar RFE são: empreendimento vago, descrito como se fosse um cargo; importância nacional apoiada só na importância da área; benefícios restritos ao próprio cliente ou à sua empresa; plano sem relação com a experiência do cliente; cartas genéricas; e falha no primeiro andar, como diploma sem avaliação de equivalência ou cartas de experiência sem datas e funções. <span class="tag mk">PRÁTICA DE MERCADO</span> Quanto ao prazo, o dado consultado pela coordenação no site do USCIS indica cerca de 30 meses para o EB-2 NIW, ainda pendente de confirmação sobre qual formulário e centro de serviço. É estimativa, e um RFE alonga a contagem. O processamento premium, para o I-140 do NIW, tem prazo de 45 dias úteis <span class="tag chk">CONFERIR</span>, e acelera só a decisão do I-140. As taxas de referência são as mesmas do EB-1A: 715 dólares do I-140, 600 dólares da taxa do programa de asilo e 2.805 dólares do premium, se houver. Os valores podem ser alterados sem aviso prévio; confirme sempre no formulário G-1055, no site oficial do USCIS, antes de informar o cliente. E lembre o cliente dos cenários negativos: RFE, NOID, que é o aviso de intenção de negar, ou negativa. A negativa pode significar perda de taxas e de tempo e, para quem está nos Estados Unidos, risco de ficar sem status, acumular presença ilegal e receber uma NTA, a notificação para comparecer perante o juiz de imigração. Casos assim vão para o advogado."<br />
+<strong>Na tela:</strong> "Erros que geram RFE: empreendimento = cargo · só 'a área é importante' · benefício só para a empresa · plano × histórico · cartas genéricas · 1º andar mal provado" · "Prazo: EB-2 NIW ~30 meses <span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times</span> (confirmar formulário e centro de serviço)" · "Premium: 45 dias úteis, só o I-140 <span class="tag chk">CONFERIR</span>" · "I-140 US$ 715 + Asylum Program Fee US$ 600 <span class="tag chk">CONFERIR</span> · I-907 US$ 2.805 <span class="tag src">FONTE DIFERENTE DO PM: USCIS G-1055</span>".</p>
+<h3>[11:20–12:35] Como conversar com o cliente</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, como conversar com o cliente sobre o NIW. Para o comercial: explique os dois andares e deixe claro que o mestrado, sozinho, não garante nada; ele só abre a porta do primeiro andar. Explique que o que se analisa é o empreendimento específico, e não a profissão. Se o cliente disser 'mas a minha área é muito importante para os Estados Unidos', responda que a importância da área ajuda, mas que o USCIS quer ver o impacto do projeto dele. Nunca diga que o perfil tem chance alta e nunca compare com o caso aprovado de um conhecido: cada caso é analisado com as suas próprias provas. Use a frase: 'Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação.' Para o prep work: antes de montar qualquer documento, confirme com o advogado a frase que define o empreendimento e use essa mesma descrição em todo o pacote. Coerência é metade do trabalho."<br />
+<strong>Na tela:</strong> Duas colunas: "Comercial: mestrado só abre o 1º andar · empreendimento ≠ profissão · área importante ≠ projeto importante · sem promessa de resultado · elegibilidade = advogado" | "Prep work: frase do empreendimento aprovada pelo advogado · mesma descrição em todo o pacote".</p>
+<h3>[12:35–13:15] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Resumindo: o NIW tem dois andares. Primeiro, qualificar no EB-2, por grau avançado ou por habilidade excepcional. Depois, os três requisitos de Dhanasar: mérito substancial e importância nacional do empreendimento; estar bem posicionado para levá-lo adiante; e, no equilíbrio, ser benéfico dispensar a oferta de emprego e a certificação de trabalho. O plano e as cartas precisam ser específicos, verdadeiros e coerentes entre si. E a avaliação de elegibilidade é sempre do advogado. No próximo vídeo, vamos percorrer o caminho do I-140 até o green card. Até lá!"<br />
+<strong>Na tela:</strong> Resumo: 1) 1º andar: grau avançado OU habilidade excepcional · 2) Dhanasar: mérito + importância nacional · bem posicionado · equilíbrio favorável · 3) Plano e cartas: específicos, verdadeiros, coerentes · 4) STEM e empreendedor: fatores, não garantias · 5) Elegibilidade = advogado.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<p><strong>Primeiro andar: qualificar no EB-2</strong><br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Profissional com grau avançado: título acadêmico ou profissional dos EUA acima do bacharelado, ou equivalente estrangeiro; <strong>ou</strong> bacharelado (ou equivalente estrangeiro) seguido de pelo menos 5 anos de experiência progressiva na especialidade (base citada pelo PM: INA 203(b)(2) e 8 CFR 204.5(k)(2)) <span class="tag chk">CONFERIR</span>.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> A experiência progressiva deve ser posterior ao bacharelado e documentada por cartas de empregadores atuais ou anteriores.<br />
+- <strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Ou</strong> habilidade excepcional nas ciências, artes ou negócios: grau de especialização significativamente acima do normalmente encontrado. Exige pelo menos 3 dos 6 critérios abaixo (base citada pelo PM: 8 CFR 204.5(k)(3)(ii)) <span class="tag chk">CONFERIR</span> e análise do conjunto <span class="tag chk">CONFERIR NO PM</span>:<br />
+  1. Registro acadêmico oficial (diploma, certificado ou similar) relacionado à área.<br />
+  2. Cartas de empregadores atuais ou anteriores com pelo menos 10 anos de experiência em tempo integral na ocupação.<br />
+  3. Licença para exercer a profissão ou certificação profissional.<br />
+  4. Salário ou remuneração que demonstre a habilidade excepcional.<br />
+  5. Associação a entidades profissionais.<br />
+  6. Reconhecimento por conquistas e contribuições significativas para a área, por colegas, órgãos de governo ou organizações profissionais ou empresariais.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Possibilidade de provas comparáveis para habilidade excepcional.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Habilidade excepcional limitada a ciências, artes e negócios (o EB-1A inclui também educação e atletismo).</p>
+<p><strong>Segundo andar: dispensa por interesse nacional (<em>Matter of Dhanasar</em>, adotado pelo PM) <span class="tag chk">CONFERIR NO PM</span></strong><br />
+- <strong>Requisito 1 <span class="tag pm">REGRA OFICIAL – PM</span>:</strong> o empreendimento proposto tem mérito substancial e importância nacional. O foco é o impacto potencial do empreendimento específico, e não só a importância da área. Exemplos de importância nacional citados (pelo conhecimento do instrutor): implicações amplas na área; potencial significativo de gerar empregos ou outros efeitos econômicos relevantes, especialmente em região economicamente deprimida <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong>Requisito 2 <span class="tag pm">REGRA OFICIAL – PM</span>:</strong> o cliente está bem posicionado para avançar o empreendimento. Fatores: formação, habilidades, conhecimento e histórico de sucesso em esforços parecidos; modelo ou plano para atividades futuras; progresso já alcançado; interesse de possíveis clientes, usuários, investidores ou outras entidades. Não é preciso provar que o empreendimento vai, mais provavelmente do que não, ter sucesso <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong>Requisito 3 <span class="tag pm">REGRA OFICIAL – PM</span>:</strong> no equilíbrio, é benéfico aos EUA dispensar a oferta de emprego e a certificação de trabalho. Fatores: se seria impraticável obter oferta de emprego ou certificação (ex.: empreendedor, autônomo); se os EUA se beneficiariam da contribuição mesmo havendo trabalhadores americanos qualificados; se o interesse nacional é urgente o bastante para dispensar a PERM <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <strong><span class="tag chk">CONFERIR NO PM</span></strong> Atualização de janeiro de 2022 (orientações sobre STEM e empreendedores) e atualização de janeiro de 2025 (pelo conhecimento do instrutor: diploma avançado em STEM, especialmente ligado a tecnologias críticas e emergentes, é fator positivo mas não suficiente sozinho; empreendimento específico; importância nacional não se prova apenas pela importância da área nem por benefício limitado ao empregador ou aos seus clientes; provas próprias para empreendedores, como participação societária, investimentos, clientes, contratos e papel na empresa; peso de cartas de entidades governamentais ou de interesse). Confirmar cada item, a data e a redação.</p>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ Formulário I-140, na edição vigente (conferir no site do USCIS no dia do envio), categoria EB-2 com pedido de NIW marcado, assinado pelo peticionário.<br />
+- ☐ Formulário I-907, somente se o cliente optar pelo premium.<br />
+- ☐ Formulário G-28, se houver advogado constituído (assinado pelo advogado parceiro).<br />
+- ☐ Documento exigido do Departamento do Trabalho para o NIW (formulário de certificação de trabalho preenchido para fins de dispensa) <span class="tag chk">CONFERIR NO PM se e como é exigido na versão atual</span>.</p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte (página de dados, validade); se estiver nos EUA: I-94, vistos e aprovações anteriores (I-797).<br />
+- ☐ Currículo detalhado e coerente com as cartas e o plano.</p>
+<p><strong>Provas de elegibilidade: primeiro andar</strong><br />
+- ☐ Diplomas e históricos (originais em cópia legível + tradução).<br />
+- ☐ Avaliação de equivalência do diploma estrangeiro <span class="tag mk">PRÁTICA DE MERCADO</span> <span class="tag chk">CONFERIR NO PM o que o manual exige</span>.<br />
+- ☐ Cartas de experiência em papel timbrado: nome, cargo e contato do signatário; datas de início e fim; carga horária (tempo integral); funções detalhadas; evolução das responsabilidades (experiência progressiva).<br />
+- ☐ Se for habilidade excepcional: provas de pelo menos 3 dos 6 critérios.</p>
+<p><strong>Provas de elegibilidade: segundo andar (Dhanasar)</strong><br />
+- ☐ Carta de apresentação do pedido (petition letter), preparada sob orientação do advogado, com a descrição específica do empreendimento.<br />
+- ☐ Declaração pessoal do cliente sobre o empreendimento (se o advogado indicar).<br />
+- ☐ Plano de negócios ou proposta de empreendimento (ver abaixo).<br />
+- ☐ Provas de progresso: registro da empresa, contratos, cartas de intenção, investimentos, protótipos, publicações, clientes.<br />
+- ☐ Cartas de recomendação (independentes, colaboradores, possíveis clientes, investidores, entidades), com o currículo resumido de cada autor.<br />
+- ☐ Provas de importância nacional: dados oficiais, estudos e políticas públicas relacionados ao empreendimento, com fonte e data.</p>
+<p><strong>Plano de negócios ou proposta de empreendimento: o que precisa demonstrar <span class="tag mk">PRÁTICA DE MERCADO</span></strong><br />
+- ☐ O quê, onde, para quem, com quais recursos e em que prazo.<br />
+- ☐ Ligação direta com a formação e o histórico do cliente (Requisito 2).<br />
+- ☐ Progresso já alcançado e próximos passos.<br />
+- ☐ Impacto além da própria empresa e dos clientes diretos (Requisito 1).<br />
+- ☐ Projeções de empregos e faturamento com premissas explicadas e fontes citadas; números iguais em todas as seções e documentos.<br />
+- ☐ Fontes de financiamento e riscos do projeto.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa para o inglês de todo documento em outro idioma, com certificação do tradutor atestando competência e fidelidade (base citada pelo PM: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span>.</p>
+<p><strong>Taxas</strong><br />
+- ☐ I-140 + Asylum Program Fee; I-907 se houver premium. Conferir os valores no G-1055 no dia do pagamento.</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pedido</th>
+<th>Tempo informado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EB-2 NIW</td>
+<td>~30 meses (dado informado pela Dri, consulta oficial na semana de 23 a 28/11/2026)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Confirmar a qual formulário (I-140 ou I-485) e a qual centro de serviço o dado se refere.</p>
+<ul>
+<li><strong>Processamento premium:</strong> I-140 para EB-2 NIW: 45 dias úteis <span class="tag chk">CONFERIR</span>. O premium <strong>acelera só a decisão do I-140</strong>: não acelera o I-485 nem a disponibilidade de visto (Visa Bulletin).</li>
+<li><strong><span class="tag mk">PRÁTICA DE MERCADO</span></strong> Prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-140</td>
+<td>Petição de imigrante por trabalho (EB-2 NIW)</td>
+<td>US$ 715</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>Asylum Program Fee</td>
+<td>Cobrada com o I-140</td>
+<td>US$ 600</td>
+<td>Autopeticionário de I-140 (EB-1A, NIW) paga o valor cheio <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Processamento premium do I-140</td>
+<td>US$ 2.805</td>
+<td>Valores de 26/02/2024. Pode ter havido reajuste por inflação em 2026 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-290B</td>
+<td>Recurso ou moção após negativa</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td>Decisão de recorrer é do advogado</td>
+</tr>
+</tbody>
+</table></div>
+<p>As taxas da fase do green card (I-485, I-765, I-131) estão no Vídeo 5.3.</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> empreendimento vago ou descrito como cargo; importância nacional baseada só na importância da área; benefício restrito ao cliente, ao empregador ou aos clientes diretos; plano sem relação com a experiência; projeções sem base; cartas genéricas ou com textos repetidos; falha no primeiro andar (equivalência de diploma ausente, cartas de experiência sem datas, carga horária e funções, experiência anterior à formatura contada como progressiva); Requisito 3 não argumentado.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> não qualificação no EB-2; ausência de importância nacional; cliente não demonstra estar bem posicionado (sem histórico, sem progresso, sem interesse de terceiros); inconsistências entre plano, cartas, currículo e formulário; provas posteriores à data do protocolo <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Consequências de uma negativa:</strong> perda das taxas e do tempo; se o I-485 foi enviado junto, ele também é negado; para quem está nos EUA, possível perda de status, acúmulo de presença ilegal e NTA (memorando de NTA de 2025: fonte é memorando, não o PM <span class="tag chk">CONFERIR</span>); cartas ou números falsos podem configurar fraude ou deturpação, com inadmissibilidade permanente (base citada pelo PM: INA 212(a)(6)(C)(i)) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> avaliar se o cliente se qualifica no EB-2 (especialmente bacharelado + experiência, ou habilidade excepcional); definir e redigir o empreendimento proposto; escolher entre NIW, EB-1A ou O-1; cliente nos EUA como turista ou com status perto de vencer (ver Vídeo 5.3); negativa anterior; histórico criminal, overstay ou entrada irregular; recomendador que pede para "escrever qualquer coisa" para ele assinar; perguntas sobre o programa anunciado em 2025 conhecido como "Gold Card", ligado a EB-1/EB-2 mediante contribuição financeira (fonte é ordem executiva, não o PM; existência, regras e situação atual <span class="tag chk">CONFERIR</span>).</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O NIW tem duas etapas: primeiro você precisa se qualificar no EB-2; depois, provar os três requisitos do teste Dhanasar."</td>
+<td>"Quem tem mestrado consegue o NIW."</td>
+</tr>
+<tr>
+<td>"Um diploma em STEM conta a favor, mas não basta sozinho."</td>
+<td>"Engenheiro sempre é aprovado no NIW."</td>
+</tr>
+<tr>
+<td>"O que se analisa é o seu empreendimento específico e o impacto dele, não só a importância da sua área."</td>
+<td>"Saúde (ou tecnologia) é importante para os EUA, então seu caso é forte."</td>
+</tr>
+<tr>
+<td>"O plano precisa ter números com fonte e coerentes com o seu histórico."</td>
+<td>"Vamos colocar no plano que você vai gerar 50 empregos; ninguém confere."</td>
+</tr>
+<tr>
+<td>"As cartas precisam refletir a opinião real de quem assina."</td>
+<td>"A gente escreve a carta e só pega a assinatura."</td>
+</tr>
+<tr>
+<td>"Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</td>
+<td>"Seu perfil tem chance alta."</td>
+</tr>
+<tr>
+<td>"O prazo informado hoje é de cerca de 30 meses para o NIW; é estimativa e pode aumentar se houver RFE."</td>
+<td>"NIW é mais fácil e mais rápido que o EB-1A."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li><strong>Primeiro andar:</strong> confira diploma, histórico, avaliação de equivalência e cartas de experiência (datas, carga horária, funções, evolução). Experiência anterior à formatura não entra na conta dos 5 anos <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Empreendimento:</strong> registre uma frase-síntese específica, aprovada pelo advogado, e use a mesma descrição na carta de apresentação, no plano, nas cartas e no formulário.</li>
+<li><strong>Plano:</strong> cada número precisa de fonte e premissa; confira se as projeções são iguais em todas as seções; nunca invente dados de mercado.</li>
+<li><strong>Cartas:</strong> diversifique autores (independentes, colaboradores, possíveis clientes ou investidores, entidades); anexe o currículo do autor; evite textos repetidos; registre no dossiê que o signatário leu e aprovou o texto final; nunca use assinatura sem autorização expressa.</li>
+<li><strong>Provas de progresso:</strong> registro da empresa, contratos, cartas de intenção, investimentos, protótipos, publicações; todas com data anterior ao protocolo.</li>
+<li><strong>Coerência geral:</strong> currículo, cartas, plano e formulário contam a mesma história.</li>
+<li><strong>Tradução</strong> completa e certificada de tudo o que estiver em outro idioma.</li>
+<li>Guarde cópia integral do pacote e dos recibos (I-797C) e controle o prazo de qualquer RFE.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais são as duas formas de se qualificar no EB-2? <strong>Resposta:</strong> grau avançado (título acima do bacharelado, ou bacharelado + 5 anos de experiência progressiva pós-formatura) ou habilidade excepcional (pelo menos 3 de 6 critérios, com análise do conjunto).</li>
+<li>Quais são os três requisitos de <em>Matter of Dhanasar</em>? <strong>Resposta:</strong> (1) mérito substancial e importância nacional do empreendimento proposto; (2) estar bem posicionado para avançá-lo; (3) no equilíbrio, ser benéfico aos EUA dispensar a oferta de emprego e a certificação de trabalho.</li>
+<li>"Trabalhar como gerente de projetos em uma empresa americana" é um empreendimento proposto adequado? <strong>Resposta:</strong> não. Descreve um cargo. O empreendimento precisa ser específico e mostrar impacto potencial além do empregador e dos clientes diretos.</li>
+<li>Um mestrado em STEM garante o NIW? <strong>Resposta:</strong> não. É fator positivo <span class="tag chk">CONFERIR NO PM</span>, mas os três requisitos precisam ser provados, e a avaliação de elegibilidade é do advogado.</li>
+<li>Um recomendador pede que a Total Help "escreva qualquer coisa" para ele assinar. O que fazer? <strong>Resposta:</strong> não aceitar. A carta deve conter fatos verdadeiros e refletir a opinião real do signatário, que precisa ler, corrigir e aprovar o texto. Levar a situação ao advogado.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Capítulo do EB-2 e do NIW no PM (Vol. 6, Parte F, Cap. 5?) e seção específica do NIW.</li>
+<li>☐ Definição de grau avançado, equivalência estrangeira e experiência progressiva pós-bacharelado.</li>
+<li>☐ Os 6 critérios de habilidade excepcional, a análise do conjunto e as provas comparáveis.</li>
+<li>☐ Habilidade excepcional limitada a ciências, artes e negócios.</li>
+<li>☐ Como o PM incorpora <em>Dhanasar</em>: redação de cada requisito e fatores.</li>
+<li>☐ Exemplos de importância nacional (criação de empregos, região economicamente deprimida).</li>
+<li>☐ Afirmação de que não é preciso provar que o empreendimento terá sucesso.</li>
+<li>☐ Teor e data das atualizações de janeiro de 2022 e de janeiro de 2025 (STEM, tecnologias críticas e emergentes, empreendedores, cartas, especificidade do empreendimento).</li>
+<li>☐ Documento do Departamento do Trabalho exigido no NIW (formulário e forma de envio).</li>
+<li>☐ Prazo premium de 45 dias úteis para o I-140 do NIW.</li>
+<li>☐ Taxas no G-1055: I-140, Asylum Program Fee para autopeticionário, I-907 (possível reajuste de 2026), I-290B.</li>
+<li>☐ Dado de ~30 meses: a qual formulário e centro de serviço se refere.</li>
+<li>☐ "Gold Card" (2025): fonte, regras e situação atual (não é PM).</li>
+</ul></article>
+<nav class="pager"><a href="video-5.1-eb1a-criterios-e-analise.html"><small>← Anterior · 5.1</small>EB-1A: critérios e análise em duas etapas</a><a class="next" href="video-5.3-do-i140-ao-green-card.html"><small>Próximo · 5.3 →</small>Do I-140 ao green card</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

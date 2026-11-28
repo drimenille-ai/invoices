@@ -1,0 +1,257 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>1.2 Extensão de permanência de turista (B-1/B-2) pelo Formulário I-539</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-1.html">Trilha 1 · Status de não-imigrante dentro dos EUA</a></div>
+<h1 class="disp">1.2 · Extensão de permanência de turista (B-1/B-2) pelo Formulário I-539</h1>
+<div class="chips"><span class="chip k">Processo-chave</span><span class="chip">12 min</span><span class="chip">~1680 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 1.2 — Extensão de permanência de turista (B-1/B-2) pelo Formulário I-539</h1>
+<p><strong>Trilha:</strong> 1 — Status de Não-Imigrante dentro dos EUA · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 1<br />
+<strong>Duração estimada:</strong> 12 min (~1.590 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 2 (Não-Imigrantes), Parte A (extensão de permanência e mudança de status) [capítulo a confirmar]; PM, Vol. 2, Parte B (visitantes B-1/B-2) <span class="tag chk">CONFERIR se a parte tem conteúdo publicado</span>; PM, Vol. 1, Partes B, C e E [capítulos a confirmar]; PM, Vol. 8, Parte O (presença ilegal) [a confirmar] · Fora do PM: G-1055, USCIS Processing Times, memorando do USCIS de 2025 sobre NTA <span class="tag chk">CONFERIR</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Identificar quem pode pedir extensão de permanência como visitante B-1/B-2 e quem não pode (especialmente quem entrou pelo Visa Waiver).</li>
+<li>Conhecer os seis requisitos: admissão regular, status mantido, pedido antes do vencimento do I-94, intenção temporária, sustento financeiro e proibição de trabalhar.</li>
+<li>Montar o pacote do I-539 com as provas certas e saber o prazo estimado e a taxa de referência.</li>
+<li>Explicar ao cliente os cinco riscos principais: I-94 vencendo com o pedido pendente, saída do país, negativa, pedidos sucessivos e intenção imigrante.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:00] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá! Neste vídeo vamos tratar do pedido mais comum entre os nossos clientes não-imigrantes: a extensão de permanência de turista, feita no formulário I-539. Imagine a situação, que é um exemplo fictício: uma senhora entrou nos Estados Unidos como turista para visitar a filha, que está grávida. O I-94 dela vence daqui a dois meses, e a família quer que ela fique até o bebê completar alguns meses. Ela pode pedir mais tempo? Talvez. Depende de como ela entrou, de como está o status dela, de quando o pedido será enviado e de quais provas ela tem. E, mesmo que tudo esteja certo, existe risco. Ao final deste vídeo, você vai saber quem pode pedir, quem não pode, o que vai no pacote, quanto custa, quanto demora e quais riscos o cliente precisa entender antes de assinar o contrato."<br />
+<strong>Na tela:</strong> Título "Extensão de turista (B-1/B-2) — Formulário I-539" · exemplo fictício: "I-94 vence em 2 meses · quer ficar mais 4 meses" · "Pode? Depende."</p>
+<h3>[01:00–02:00] O que é a extensão de permanência</h3>
+<p class="fala"><strong>Fala:</strong> "A extensão de permanência, em inglês extension of stay, é o pedido para continuar no país na mesma classe por mais tempo do que o I-94 permite. A pessoa continua turista: não muda o motivo da viagem, só pede mais prazo. Para visitantes B-1, de negócios, e B-2, de turismo, o pedido é feito no formulário I-539. Se o cônjuge ou os filhos estão na mesma situação, eles podem entrar no mesmo pedido como co-requerentes, cada um com o formulário suplementar I-539A. <span class="tag chk">CONFERIR NO PM</span> Um ponto importante desde já: a extensão é um benefício discricionário. Isso significa que, mesmo com os requisitos cumpridos, o USCIS pode negar se não ficar convencido. Não existe direito automático a ficar mais tempo. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span>"<br />
+<strong>Na tela:</strong> "Extensão = mesma classe, mais tempo" · "I-539 (principal) + I-539A (cônjuge e filhos)" · "Benefício discricionário: não existe direito automático".</p>
+<h3>[02:00–04:00] Quem é elegível: os seis requisitos</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos aos requisitos. São seis, e você deve checar todos. Primeiro: admissão regular. A pessoa precisa ter sido inspecionada e admitida legalmente como visitante B-1 ou B-2. Quem entrou sem inspeção não pede extensão. Segundo: status mantido. Até o momento do pedido, a pessoa precisa ter cumprido as regras do status de turista. Terceiro: pedido dentro do prazo. O I-539 precisa ser recebido pelo USCIS antes do vencimento do I-94. O USCIS só aceita atraso em situação excepcional: circunstâncias extraordinárias, fora do controle da pessoa, com atraso proporcional e sem outra violação de status. Isso é exceção, decidida caso a caso, e nunca deve ser prometido. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span> Quarto: intenção temporária. O turista precisa mostrar que vai embora no fim do período pedido e explicar por que precisa de mais tempo, por exemplo: tratamento médico, acompanhar um parente doente, o nascimento de um neto. A lei presume que todo visitante tem intenção de imigrar até que ele prove o contrário. <span class="tag chk">CONFERIR NO PM</span> Quinto: sustento financeiro. A pessoa precisa provar que tem como se manter durante o período extra, com recursos próprios ou com o apoio de alguém, sem trabalhar. Sexto: proibição de trabalhar. O turista não pode trabalhar nos Estados Unidos, nem antes, nem durante o pedido. Isso inclui trabalho informal, por aplicativo, pago em dinheiro ou 'só ajudando' no negócio da família. Trabalho não autorizado é uma das violações mais graves de status e, em regra, impede a extensão. Turista também não pode fazer curso regular; só cursos recreativos e curtos. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span>"<br />
+<strong>Na tela:</strong> Checklist com 6 itens: 1. Admissão regular como B-1/B-2 · 2. Status mantido · 3. Pedido recebido antes do vencimento do I-94 · 4. Intenção temporária + motivo · 5. Sustento financeiro · 6. Sem trabalho (e sem curso regular). Selo: "Atraso = exceção rara → <span class="tag adv">LEVAR AO ADVOGADO</span>".</p>
+<h3>[04:00–05:15] Quem NÃO pode estender</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, quem não pode estender. O caso mais comum: quem entrou pelo programa de isenção de visto, o Visa Waiver, com a autorização eletrônica chamada ESTA, sem visto. Essa pessoa, em regra, não pode pedir extensão nem mudança de status. Ela aceitou essas condições ao entrar. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span> Atenção especial a clientes com dupla cidadania, por exemplo portuguesa ou italiana: muitas vezes eles entram com o passaporte europeu, pelo ESTA, e nem sabem que isso muda tudo. Confira a classe de admissão no I-94: os códigos WT ou WB indicam entrada pelo Visa Waiver. <span class="tag chk">CONFERIR</span> Em emergências, existe um mecanismo próprio e limitado, chamado partida satisfatória, que não é extensão e não é decidido por nós. Esse caso vai para o advogado. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span> Também não podem estender, em regra, pessoas em trânsito, tripulantes de navio ou avião, e quem entrou sem inspeção. E quem já está com o I-94 vencido não tem um pedido de extensão comum: tem um problema de presença ilegal, que é assunto do advogado."<br />
+<strong>Na tela:</strong> "Em regra, NÃO pode estender": Visa Waiver / ESTA (I-94 com WT ou WB) · trânsito (C) · tripulante (D) · entrada sem inspeção · I-94 já vencido. Destaque: "Dupla cidadania? Confira com qual passaporte entrou." · <span class="tag adv">LEVAR AO ADVOGADO</span>.</p>
+<h3>[05:15–06:00] Limites de tempo</h3>
+<p class="fala"><strong>Fala:</strong> "Quanto tempo se pode pedir? Para visitantes, o regulamento prevê admissão de até um ano e extensões de até seis meses por pedido. Na prática, a CBP costuma admitir turistas por até seis meses. <span class="tag chk">CONFERIR NO PM</span> O pedido deve ser do tempo realmente necessário, compatível com o motivo, e não 'o máximo possível'. Pedir seis meses para um evento de duas semanas enfraquece o argumento de intenção temporária. Pedidos repetidos também enfraquecem: cada novo pedido faz o oficial perguntar se essa pessoa ainda é turista ou se já está morando aqui. O limite total, somando várias extensões, depende da análise do caso. <span class="tag chk">CONFERIR NO PM</span>"<br />
+<strong>Na tela:</strong> "Admissão de visitante: até 1 ano (na prática, em geral até 6 meses)" · "Extensão: até 6 meses por pedido" · <span class="tag chk">CONFERIR NO PM</span> · "Pedir só o necessário, compatível com o motivo".</p>
+<h3>[06:00–07:15] O pedido passo a passo e os documentos</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, como montar o pedido. Passo um: confirmar no I-94 atualizado a classe de admissão e a data de vencimento. Passo dois: confirmar que não houve trabalho, curso regular ou outra violação. Passo três: definir o período pedido e o motivo, com provas. Passo quatro: preencher o I-539 na edição atual e, se houver dependentes, o I-539A de cada um. Passo cinco: reunir as provas. Em geral: cópia do passaporte e do visto; o I-94; uma declaração assinada explicando o motivo da extensão, como a permanência vai continuar temporária e quais vínculos a pessoa mantém no Brasil, como residência, emprego, família ou bens; provas financeiras, como extratos bancários, ou carta de apoio de quem vai sustentar, com os documentos dessa pessoa; e provas do motivo, como laudo médico ou certidão. Documento em português precisa ir com tradução completa para o inglês e certificação do tradutor. <span class="tag chk">CONFERIR NO PM</span> Passo seis: pagar a taxa correta e enviar com folga antes do vencimento do I-94, como recomendam as instruções do formulário. <span class="tag chk">CONFERIR</span> Passo sete: guardar o recibo, o I-797C, e acompanhar biometria, RFE e decisão."<br />
+<strong>Na tela:</strong> 7 passos: 1. I-94 atualizado · 2. Sem violações · 3. Período + motivo · 4. I-539 (+ I-539A) · 5. Provas: passaporte, I-94, declaração, finanças, motivo, vínculos, traduções · 6. Taxa + envio com folga · 7. Recibo e acompanhamento.</p>
+<h3>[07:15–08:15] Prazo e taxa</h3>
+<p class="fala"><strong>Fala:</strong> "Quanto tempo demora? Segundo a consulta oficial ao site de tempos de processamento do USCIS, feita pela Dri nesta semana, a extensão de turista está levando cerca de nove meses em 80% dos casos. <span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times</span> Isso é estimativa, não promessa, e um RFE pode alongar. Pense no que isso significa: em muitos casos, a decisão vai sair perto ou depois do fim do próprio período pedido. Por isso, a decisão de pedir tem de ser tomada com o cliente entendendo os riscos que vamos ver agora. E quanto custa? Pela tabela de referência do treinamento, o I-539 custa 470 dólares em papel ou 420 dólares online, com a biometria incluída. <span class="tag src">FONTE DIFERENTE DO PM: USCIS G-1055</span> <span class="tag chk">CONFERIR</span> Mas atenção: as taxas podem ser alteradas sem aviso prévio. Antes de informar o cliente ou de pagar, confira o valor atual no G-1055."<br />
+<strong>Na tela:</strong> "Prazo estimado: ~9 meses (80% dos casos) — consulta oficial de nov/2026" · "Taxa I-539: US$ 470 (papel) / US$ 420 (online), biometria incluída <span class="tag chk">CONFERIR</span>" · "Taxas podem mudar sem aviso: confirmar no G-1055".</p>
+<h3>[08:15–10:30] Os cinco riscos que o cliente precisa ouvir</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o bloco mais importante: cinco riscos que todo cliente precisa ouvir. Risco um: o I-94 vence com o pedido pendente. Se o pedido foi enviado no prazo, não é frívolo e a pessoa não trabalhou, em regra ela pode aguardar a decisão nos Estados Unidos sem acumular presença ilegal. Mas aguardar não é estar aprovado, e o cenário muda se vier a negativa. <span class="tag chk">CONFERIR NO PM</span> Risco dois: sair dos Estados Unidos com o pedido pendente. Em regra, a saída faz o USCIS considerar o pedido abandonado. Se o cliente precisa viajar, ele deve saber disso antes de pagar a taxa. <span class="tag chk">CONFERIR NO PM</span> Risco três: a negativa. Se o pedido for negado depois do vencimento do I-94, a pessoa passa, em regra, a acumular presença ilegal a partir do dia seguinte à negativa e deve sair do país o quanto antes. Cada dia conta para as barreiras de três e de dez anos, e o visto, em regra, é cancelado. Além disso, pelo memorando do USCIS de 2025, uma negativa pode levar a um NTA, ou seja, a um processo de remoção. <span class="tag chk">CONFERIR NO PM</span> <span class="tag chk">CONFERIR: memorando de 2025, fonte diferente do PM</span> Risco quatro: pedidos sucessivos. Fazer um segundo pedido enquanto o primeiro está pendente, para cobrir mais tempo, parece uma solução, mas é arriscado. Se o primeiro for negado, o segundo tende a cair junto, porque se apoiava num status que não foi mantido. E a sequência de pedidos enfraquece a intenção temporária. <span class="tag chk">CONFERIR NO PM</span> Risco cinco: intenção imigrante com outro pedido pendente. Se existe um pedido de green card, uma petição familiar, uma petição de trabalho ou um pedido de asilo em nome do cliente, a extensão de turista pode ser negada, porque fica difícil sustentar que a pessoa vai embora. E pode haver impacto no outro processo. Esse cliente vai direto para o advogado. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span>"<br />
+<strong>Na tela:</strong> 5 riscos: 1. I-94 vence com o pedido pendente (aguardar ≠ aprovado) · 2. Sair dos EUA = pedido abandonado · 3. Negativa = presença ilegal + visto cancelado + risco de NTA · 4. Pedidos sucessivos caem em cadeia · 5. Green card, petição ou asilo pendente = intenção imigrante → <span class="tag adv">LEVAR AO ADVOGADO</span>.</p>
+<h3>[10:30–11:30] O que dizer ao cliente</h3>
+<p class="fala"><strong>Fala:</strong> "Então, o que dizer ao cliente? Diga que o pedido existe, que é analisado caso a caso, que a estimativa oficial hoje é de cerca de nove meses e que pode haver RFE e negativa. Diga que, durante o pedido, ele não pode trabalhar nem fazer curso regular, e que sair do país pode encerrar o pedido. Nunca diga que é só uma formalidade, nunca prometa prazo e nunca diga que, se negar, é só pedir de novo. E, se aparecer qualquer sinal de alerta, como entrada pelo ESTA, I-94 vencido ou vencendo em poucos dias, trabalho, pedido de green card em andamento ou negativa anterior, diga: 'Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação'."<br />
+<strong>Na tela:</strong> "Diga": caso a caso · ~9 meses (estimativa) · pode haver RFE e negativa · sem trabalho e sem curso · sair pode encerrar o pedido. "Não diga": 'é formalidade' · prazo garantido · 'se negar, pede de novo'. Sinais de alerta → frase-padrão.</p>
+<h3>[11:30–12:15] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Resumindo. A extensão de turista é feita no I-539, antes do vencimento do I-94, por quem foi admitido regularmente, manteve o status, tem motivo temporário, tem sustento e não trabalhou. Quem entrou pelo Visa Waiver, em regra, não pode estender. O prazo estimado hoje é de cerca de nove meses, e a taxa de referência é de 470 dólares em papel ou 420 online, sempre conferida no G-1055. E os riscos são reais: pedido pendente não é aprovação, sair é abandonar, e negativa pode significar presença ilegal e NTA. No próximo vídeo: a mudança de turista para estudante."<br />
+<strong>Na tela:</strong> Resumo: 1. I-539 antes do vencimento do I-94 · 2. 6 requisitos · 3. Visa Waiver, em regra, não estende · 4. ~9 meses e US$ 470/420 <span class="tag chk">CONFERIR</span> · 5. Pendente ≠ aprovado; sair = abandonar; negativa = presença ilegal + risco de NTA.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Admissão legal como visitante B-1 ou B-2 (com visto). (base citada pelo PM: 8 CFR 214.1 e 8 CFR 214.2(b)) <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Status mantido até o pedido: sem trabalho, sem curso regular, sem outra violação. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> I-539 recebido pelo USCIS antes do vencimento do I-94. Atraso só excepcionalmente, a critério do USCIS: circunstâncias extraordinárias fora do controle do requerente, atraso proporcional, sem outra violação de status e sem processo de remoção em curso. (base citada pelo PM: 8 CFR 214.1(c)(4)) <span class="tag chk">CONFERIR</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Intenção temporária e residência no exterior que a pessoa não pretende abandonar; presunção legal de intenção imigrante que o visitante precisa afastar. (base citada pelo PM: INA 214(b)) <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Motivo legítimo e compatível com a classe B (turismo, visita familiar, tratamento médico, negócios no caso do B-1). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Sustento financeiro durante todo o período pedido, sem trabalhar. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Proibição de trabalho e de curso regular para visitantes; cursos recreativos e curtos são permitidos. (base citada pelo PM: 8 CFR 214.2(b)) <span class="tag chk">CONFERIR</span></li>
+<li><span class="tag chk">CONFERIR NO PM</span> Passaporte válido durante o período pedido.</li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Limites de tempo: admissão de visitante por até 1 ano; extensão por até 6 meses por pedido. (base citada pelo PM: 8 CFR 214.2(b)) <span class="tag chk">CONFERIR</span></li>
+<li><strong>Não podem estender, em regra:</strong> entrada pelo Visa Waiver/ESTA (base citada pelo PM: INA 217) <span class="tag chk">CONFERIR</span>; trânsito (C); tripulante (D); entrada sem inspeção; quem já está com o I-94 vencido. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Visa Waiver em emergência:</strong> possibilidade de "partida satisfatória" (satisfactory departure), que não é extensão. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Dependentes:</strong> cônjuge e filhos na mesma classe podem ser co-requerentes no I-539A. <span class="tag chk">CONFERIR NO PM</span></li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ I-539 na edição atual, completo e assinado pelo requerente. Conferir quem assina por menor de idade. <span class="tag chk">CONFERIR nas instruções do formulário</span><br />
+- ☐ I-539A para cada co-requerente (cônjuge, filhos), assinado. <span class="tag chk">CONFERIR</span><br />
+- ☐ G-1145 (aviso eletrônico de aceite), opcional. <span class="tag chk">CONFERIR se continua em uso</span><br />
+- ☐ G-28 somente se o advogado parceiro representar o cliente. <span class="tag adv">LEVAR AO ADVOGADO</span><br />
+- ☐ Conferir se o pedido pode ser enviado online para esta categoria (a taxa online é diferente). <span class="tag chk">CONFERIR</span></p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte: cópia da página de dados, do visto e do carimbo de entrada; validade cobrindo o período pedido. <span class="tag chk">CONFERIR NO PM</span><br />
+- ☐ I-94 atual impresso do site oficial da CBP: classe B1 ou B2 (não WT/WB) e data de vencimento.<br />
+- ☐ Co-requerentes: passaporte, I-94 e certidão de casamento ou de nascimento que prove o vínculo (com tradução).</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Declaração assinada pelo requerente: motivo detalhado, data exata de saída pretendida, como a estadia vai continuar temporária, providências para a saída e efeito da ausência sobre residência e trabalho no Brasil. <span class="tag chk">CONFERIR nas instruções atuais do I-539</span><br />
+- ☐ Provas do motivo: laudo ou carta médica, certidão de nascimento do neto, comprovante do evento etc. (conferir datas e coerência com o período pedido).<br />
+- ☐ Provas financeiras recentes: extratos próprios ou carta de apoio de quem vai sustentar, com extratos e comprovante de status dessa pessoa nos EUA. <span class="tag mk">PRÁTICA DE MERCADO</span><br />
+- ☐ Provas de vínculos com o Brasil: residência, emprego, aposentadoria, empresa, imóveis, família. <span class="tag mk">PRÁTICA DE MERCADO</span><br />
+- ☐ Reserva ou passagem de volta compatível com a data pedida. <span class="tag mk">PRÁTICA DE MERCADO</span></p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa para o inglês de todo documento em outra língua, com certificação do tradutor (competência e exatidão). (base citada pelo PM: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span></p>
+<p><strong>Taxas</strong><br />
+- ☐ Taxa do I-539 conferida no G-1055 no dia do envio (papel ou online). Conferir se há cobrança adicional por co-requerente. <span class="tag chk">CONFERIR</span></p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span><br />
+- <strong>I-539 – Extensão de turista (B-1/B-2): ~9 meses em 80% dos casos</strong> (dado informado pela Dri, consulta oficial na semana de 23 a 28/11/2026).<br />
+- Não existe processamento premium para extensão de turista na tabela do guia (o premium do I-539 citado no guia é só para mudança para F/J/M). <span class="tag chk">CONFERIR</span><br />
+- <span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é estimativa, não promessa. Sempre informar que pode haver RFE e que o RFE reinicia ou alonga a contagem. Com ~9 meses, a decisão pode sair perto ou depois do fim do período pedido: alinhar isso com o cliente antes do envio.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-539</td>
+<td>Extensão de permanência B-1/B-2</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span>. Conferir cobrança por co-requerente (I-539A).</td>
+</tr>
+<tr>
+<td>I-290B</td>
+<td>Moção após negativa (decisão do advogado)</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> motivo genérico ou sem prova; falta de prova financeira atual; falta de prova de vínculos com o Brasil; declaração sem data de saída; carta de apoio sem os documentos de quem sustenta; I-94 ausente.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> pedido recebido depois do vencimento do I-94; entrada pelo Visa Waiver; trabalho ou curso regular; intenção imigrante (petição de green card, petição familiar ou de trabalho, asilo); motivo incompatível com turismo; sequência de extensões; falta à biometria; RFE sem resposta; saída dos EUA com o pedido pendente (abandono).</li>
+<li><strong>Consequências de uma negativa:</strong> em regra, presença ilegal a partir do dia seguinte à negativa, se o I-94 já venceu <span class="tag chk">CONFERIR NO PM</span>; obrigação de sair o quanto antes; visto cancelado por permanência além do prazo <span class="tag chk">CONFERIR NO PM</span>; risco de NTA pelo memorando do USCIS de 2025 <span class="tag chk">CONFERIR: fonte diferente do PM</span>; barreiras de 3 ou 10 anos ao sair, conforme o tempo acumulado; dificuldade em vistos futuros.</li>
+<li><strong>Pedido pendente e fim do período pedido:</strong> se o período pedido terminar antes da decisão, a orientação sobre ficar ou sair é do advogado. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> I-94 com WT/WB; I-94 vencido ou vencendo em poucos dias; trabalho de qualquer tipo; curso regular; extensão anterior já pedida; negativa anterior; petição de green card, familiar, de trabalho ou asilo pendente ou planejada; casamento recente com cidadão ou residente; prisão ou antecedentes; cliente que quer viajar com o pedido pendente.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O pedido de extensão é analisado caso a caso: pode ser aprovado, pode vir um pedido de evidências ou pode ser negado."</td>
+<td>"Extensão de turista é só formalidade."</td>
+</tr>
+<tr>
+<td>"Hoje a estimativa oficial é de cerca de 9 meses em 80% dos casos (consulta de novembro de 2026); pode mudar."</td>
+<td>"Em dois meses sai a aprovação."</td>
+</tr>
+<tr>
+<td>"Enquanto o pedido estiver pendente, você não pode trabalhar nem fazer curso regular."</td>
+<td>"Com o protocolo você já pode trabalhar."</td>
+</tr>
+<tr>
+<td>"Se sair do país com o pedido pendente, em regra o pedido é considerado abandonado."</td>
+<td>"Pode ir ao Brasil e voltar, o pedido continua."</td>
+</tr>
+<tr>
+<td>"Se o pedido for negado, a orientação do advogado é essencial, porque pode ser preciso sair logo."</td>
+<td>"Se negar, é só pedir de novo."</td>
+</tr>
+<tr>
+<td>"Quem entrou pelo ESTA, em regra, não pode pedir extensão; vou levar ao advogado."</td>
+<td>"Com ESTA também dá para estender."</td>
+</tr>
+<tr>
+<td>"A taxa de referência é esta, mas confirmamos o valor atual no site do USCIS antes do pagamento."</td>
+<td>"A taxa é fixa."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Confirmar no I-94 a classe (B1/B2, não WT/WB) e a data limite; anotar no dossiê a data da consulta.</li>
+<li>Calcular a data limite de recebimento pelo USCIS e enviar com folga (as instruções do I-539 recomendam antecedência; conferir o número de dias atual). <span class="tag chk">CONFERIR</span> Nunca enviar no último dia.</li>
+<li>Período pedido coerente com o motivo, com as provas e com a passagem; não pedir mais de 6 meses. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Declaração do requerente coerente com o formulário, com o histórico de viagens e com o que foi dito na fronteira; sem contradições.</li>
+<li>Provas financeiras recentes, cobrindo todo o período pedido; carta de apoio com documentos e status de quem sustenta.</li>
+<li>Co-requerentes: um I-539A por pessoa, cada um com I-94 próprio.</li>
+<li>Depois do envio: acompanhar a biometria; manter o endereço do cliente atualizado no USCIS; registrar no CRM a orientação de não viajar e de não trabalhar; agendar alerta para a data final do período pedido.</li>
+<li>Se o período pedido terminar sem decisão: escalar ao advogado antes da data. <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li>Guardar cópia integral do pacote e comprovante de entrega.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>A cliente tem cidadania brasileira e portuguesa e entrou nos EUA com o passaporte português, pelo ESTA. Ela pode pedir extensão de turista? <strong>Resposta:</strong> Em regra, não. Quem entra pelo Visa Waiver não pode pedir extensão nem mudança de status. Conferir o I-94 (WT/WB) e <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+<li>O I-94 vence no dia 10 e o pacote chegou ao USCIS no dia 12. O que acontece? <strong>Resposta:</strong> O pedido está fora do prazo. O atraso só é aceito excepcionalmente, a critério do USCIS (circunstâncias extraordinárias, atraso proporcional, sem outra violação). <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li>O cliente quer passar duas semanas no Brasil com o pedido pendente e voltar. O que dizer? <strong>Resposta:</strong> Em regra, sair dos EUA faz o pedido ser considerado abandonado. Antes de qualquer viagem, levar ao advogado.</li>
+<li>Qual o prazo estimado e a taxa de referência da extensão de turista? <strong>Resposta:</strong> Cerca de 9 meses em 80% dos casos (consulta oficial de nov/2026) e US$ 470 em papel ou US$ 420 online, sempre confirmados no G-1055 e na página de Processing Times.</li>
+<li>O filho cidadão americano já enviou um I-130 para a mãe, que está como turista. Ela quer estender. Qual o risco? <strong>Resposta:</strong> Intenção imigrante: a extensão pode ser negada por falta de intenção temporária, e pode haver impacto no outro processo. <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Onde o PM trata dos requisitos de extensão de permanência (Vol. 2, Parte A) e se a Vol. 2, Parte B (visitantes) tem conteúdo publicado.</li>
+<li>☐ Exceção para pedido fora do prazo e seus requisitos (base citada pelo PM: 8 CFR 214.1(c)(4)).</li>
+<li>☐ Limites de tempo: admissão de até 1 ano e extensão de até 6 meses por pedido (base citada pelo PM: 8 CFR 214.2(b)).</li>
+<li>☐ Proibição de curso regular para visitantes (base citada pelo PM: 8 CFR 214.2(b)).</li>
+<li>☐ Inelegibilidade de quem entrou pelo Visa Waiver (base citada pelo PM: INA 217) e a "partida satisfatória".</li>
+<li>☐ Saída dos EUA com o I-539 pendente = abandono.</li>
+<li>☐ Presença ilegal durante o pedido pendente e após a negativa; situação quando o período pedido termina antes da decisão (Vol. 8, Parte O).</li>
+<li>☐ Tratamento de pedidos sucessivos de extensão.</li>
+<li>☐ Efeito de petição de imigrante ou pedido de asilo pendente sobre a extensão B.</li>
+<li>☐ Instruções atuais do I-539: declaração exigida, antecedência recomendada, I-539A, assinaturas, envio online, cobrança por co-requerente.</li>
+<li>☐ Fora do PM: memorando do USCIS de 2025 sobre NTA (data e alcance).</li>
+</ul></article>
+<nav class="pager"><a href="video-1.1-fundamentos-status-nao-imigrante.html"><small>← Anterior · 1.1</small>Fundamentos: USCIS, Policy Manual, visto, status, I-94 e a vida de um pedido</a><a class="next" href="video-1.3-mudanca-status-turista-para-estudante-f1.html"><small>Próximo · 1.3 →</small>Mudança de status de turista para estudante (B-1/B-2 → F-1): I-539, I-20 e SEVIS</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

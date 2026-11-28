@@ -1,0 +1,320 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>1.1 Fundamentos: USCIS, Policy Manual, visto, status, I-94 e a vida de um pedido</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-1.html">Trilha 1 · Status de não-imigrante dentro dos EUA</a></div>
+<h1 class="disp">1.1 · Fundamentos: USCIS, Policy Manual, visto, status, I-94 e a vida de um pedido</h1>
+<div class="chips"><span class="chip">14 min</span><span class="chip">~1888 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 1.1 — Fundamentos: USCIS, Policy Manual, visto, status, I-94 e a vida de um pedido</h1>
+<p><strong>Trilha:</strong> 1 — Status de Não-Imigrante dentro dos EUA · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 1<br />
+<strong>Duração estimada:</strong> 14 min (~1.810 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 1 (Políticas e Procedimentos Gerais), Partes B (submissão de pedidos), C (biometria) e E (adjudicação: ônus da prova, RFE, NOID, decisão) [capítulos a confirmar]; PM, Vol. 2 (Não-Imigrantes), Parte A (políticas e procedimentos gerais de não-imigrantes) [capítulo a confirmar]; PM, Vol. 8 (Admissibilidade), Parte O (presença ilegal) [a confirmar] · Fora do PM: memorando do USCIS de 2025 sobre NTA <span class="tag chk">CONFERIR</span>, G-1055, USCIS Processing Times</p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar o papel do USCIS e do Policy Manual (PM), e o que fica fora dele (consulado, fronteira, taxas, prazos).</li>
+<li>Diferenciar visto, status e I-94, e saber qual documento define o prazo de permanência.</li>
+<li>Entender o que é manter o status, o que é overstay e por que a presença ilegal (unlawful presence) pode gerar barreiras de 3 e 10 anos.</li>
+<li>Reconhecer as etapas de um pedido: recibo I-797C, biometria, RFE, NOID, aprovação ou negativa, e o risco de NTA após uma negativa.</li>
+<li>Saber onde consultar taxas (G-1055) e prazos (Processing Times) e o que o comercial nunca promete.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:15] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá, seja bem-vindo e bem-vinda à Trilha 1 do treinamento interno da Total Help. Esta trilha trata do status de não-imigrante dentro dos Estados Unidos: a extensão de turista, a mudança de turista para estudante e a manutenção do status de estudante F-1. Antes de entrar nos casos, precisamos falar a mesma língua. Neste primeiro vídeo, você vai aprender a diferença entre visto, status e I-94; o que significa manter o status; o que são overstay e presença ilegal; o caminho de um pedido no USCIS, do recibo até a decisão; onde consultar taxas e prazos; e o que pode acontecer quando um pedido é negado. E um lembrete que vale para a trilha inteira: a Total Help presta suporte imigratório e encaminha clientes a advogados parceiros. Nós não somos escritório de advocacia e não damos aconselhamento jurídico. Quando a decisão é estratégica, o caminho é um só: levar ao advogado."<br />
+<strong>Na tela:</strong> Título "Fundamentos do status de não-imigrante" · Trilha 1 · Fonte: USCIS Policy Manual · selo "A Total Help não é escritório de advocacia".</p>
+<h3>[01:15–02:30] O que é o USCIS e o Policy Manual</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos começar pelo órgão. O USCIS, sigla em inglês para Serviço de Cidadania e Imigração dos Estados Unidos, é a agência do Departamento de Segurança Interna que analisa pedidos de benefícios imigratórios feitos dentro do país: extensão de permanência, mudança de status, autorização de trabalho, green card, cidadania. O USCIS não emite vistos. Visto é emitido pelo Departamento de Estado, nos consulados. E o USCIS também não controla a fronteira: quem inspeciona e admite o viajante no aeroporto é a CBP, a agência de Alfândega e Proteção de Fronteiras. O USCIS aplica a lei de imigração, chamada INA, e os regulamentos federais, reunidos no 8 CFR. Para orientar os próprios oficiais, ele publica o USCIS Policy Manual, que vamos chamar de PM. O PM é organizado em volumes e partes. Nesta trilha, usamos principalmente o Volume 1, de políticas e procedimentos gerais; o Volume 2, de não-imigrantes; e o Volume 8, de admissibilidade. <span class="tag chk">CONFERIR NO PM</span> Sempre que surgir uma dúvida de regra, a pergunta certa é: o que diz o Policy Manual? Não o que disse um conhecido, nem um vídeo na internet."<br />
+<strong>Na tela:</strong> Três caixas: "USCIS = pedidos dentro dos EUA" · "Departamento de Estado = vistos nos consulados" · "CBP = fronteira e I-94". Abaixo: "INA (lei) → 8 CFR (regulamento) → Policy Manual (orientação do USCIS)" · Vol. 1, Vol. 2, Vol. 8.</p>
+<h3>[02:30–04:45] Visto, status e I-94: três coisas diferentes</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, a confusão mais comum no atendimento: visto, status e I-94 não são a mesma coisa. O visto é o documento colado no passaporte, emitido pelo consulado. Ele serve para a pessoa viajar até a fronteira e pedir para entrar. A validade do visto não diz quanto tempo a pessoa pode ficar: um visto de turista pode valer dez anos, e a pessoa só pode ficar alguns meses. O status é a classificação que a pessoa recebe quando é admitida, por exemplo B-2, de turismo, ou F-1, de estudante. Cada status tem regras: o que a pessoa pode fazer, o que não pode e por quanto tempo pode ficar. E o I-94 é o registro eletrônico de entrada, emitido pela CBP na admissão. É no I-94 que aparecem a classe de admissão e a data limite de permanência, ou a sigla D/S, que significa 'duração do status' e é usada para estudantes. Dentro dos EUA, quem define o prazo é o I-94, não o visto. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span> Veja três exemplos. Primeiro: o visto venceu, mas o I-94 está válido. A pessoa continua no país legalmente; só não consegue voltar, depois de sair, sem um visto novo. Segundo: o visto está válido, mas o I-94 venceu. A pessoa está em overstay, mesmo com o visto no passaporte. Terceiro: a pessoa entrou pelo programa de isenção de visto, o Visa Waiver, sem visto nenhum. Ela tem um I-94, mas com regras muito mais restritas, como veremos no próximo vídeo. Por isso, a regra de ouro do atendimento: peça sempre o I-94 mais recente, consultado no site oficial da CBP. Não confie só no carimbo do passaporte e nunca na memória do cliente."<br />
+<strong>Na tela:</strong> Tabela "Visto x Status x I-94": quem emite (Consulado / CBP na admissão / CBP) · para que serve (viajar e pedir entrada / regras da estadia / prova da admissão e do prazo) · o que olhar (validade e classe / classe / data 'admit until' ou D/S). Rodapé: "Dentro dos EUA, o prazo é o do I-94."</p>
+<h3>[04:45–05:45] Manter o status</h3>
+<p class="fala"><strong>Fala:</strong> "Manter o status significa cumprir as condições da classe em que a pessoa foi admitida, o tempo todo. Na prática, quatro perguntas resolvem a maioria das triagens. A pessoa está fazendo só o que o status permite? Um turista, por exemplo, não pode trabalhar nem fazer curso regular. A pessoa está dentro do prazo do I-94? Ela trabalhou sem autorização, mesmo de forma informal, mesmo 'só ajudando'? E ela cumpriu as obrigações do status, como informar mudança de endereço? Isso importa porque, em regra, só pode pedir extensão ou mudança de status quem foi admitido legalmente e manteve o status até o pedido. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span> E lembre: extensão e mudança de status são benefícios discricionários. Mesmo cumprindo os requisitos, a pessoa precisa convencer o oficial, e quem tem o ônus de provar é sempre quem pede. <span class="tag chk">CONFERIR NO PM</span> Se a triagem mostrar qualquer violação, o caso vai para o advogado antes de qualquer proposta."<br />
+<strong>Na tela:</strong> "4 perguntas da triagem": 1. Só faz o que o status permite? 2. Está dentro do I-94? 3. Trabalhou sem autorização? 4. Cumpriu as obrigações (endereço etc.)? · "Algum problema? → <span class="tag adv">LEVAR AO ADVOGADO</span>".</p>
+<h3>[05:45–08:00] Overstay e presença ilegal</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, um tema sério. Overstay é ficar além da data do I-94. Presença ilegal, em inglês unlawful presence, é um termo técnico da lei: é o tempo que a pessoa passa nos Estados Unidos depois que o período de permanência autorizada terminou, ou sem ter sido admitida. Os dois conceitos andam juntos, mas não são idênticos, e a contagem tem exceções. <span class="tag chk">CONFERIR NO PM</span> Por que isso importa tanto? Porque a lei cria barreiras para voltar. Quem acumula mais de 180 dias e menos de um ano de presença ilegal e depois sai do país fica, em regra, impedido de voltar por três anos. Quem acumula um ano ou mais e sai fica impedido por dez anos. <span class="tag chk">CONFERIR NO PM</span> A barreira é acionada pela saída. Ou seja: o cliente pode estar aqui, sem saber, construindo um impedimento que só aparece quando ele embarca. Existem exceções e regras especiais, e todas precisam de conferência. Menores de 18 anos, em regra, não acumulam presença ilegal. Quem fez um pedido de extensão ou mudança de status dentro do prazo, que não seja frívolo, e não trabalhou sem autorização, em geral não acumula presença ilegal enquanto o pedido está pendente. E, para quem foi admitido com D/S, como o estudante F-1, a contagem segue regras próprias. <span class="tag chk">CONFERIR NO PM</span> Mais dois pontos. Ficar além do I-94, em regra, cancela automaticamente o visto, e a pessoa terá de pedir um visto novo, em geral no país de nacionalidade. <span class="tag chk">CONFERIR NO PM</span> E existe ainda uma barreira permanente para certas situações de reentrada. Calcular presença ilegal não é tarefa do comercial nem do prep work. Se o cliente tem qualquer dia além do I-94, a frase é: 'vou levar ao advogado'. <span class="tag adv">LEVAR AO ADVOGADO</span>"<br />
+<strong>Na tela:</strong> Linha do tempo: "I-94 vence" → "+180 dias" → "+1 ano". Quadro: "Mais de 180 dias e menos de 1 ano + saída = barreira de 3 anos" · "1 ano ou mais + saída = barreira de 10 anos" · "Visto cancelado por overstay" · selo <span class="tag chk">CONFERIR NO PM</span> · "Qualquer dia de overstay → <span class="tag adv">LEVAR AO ADVOGADO</span>".</p>
+<h3>[08:00–10:00] A vida de um pedido: recibo, biometria, RFE, NOID e decisão</h3>
+<p class="fala"><strong>Fala:</strong> "Agora vamos acompanhar um pedido, do envio até a decisão. Quando o pacote chega e é aceito, o USCIS emite um recibo: o formulário I-797C, Notice of Action. Ele traz o número do caso, o receipt number, que usamos para acompanhar o andamento. Atenção: recibo não é aprovação. Ele só prova que o pedido foi recebido. Se o pacote tiver erro, como taxa errada ou falta de assinatura, ele pode ser rejeitado e devolvido, sem recibo. <span class="tag chk">CONFERIR NO PM</span> Em seguida, pode chegar o agendamento de biometria, também num I-797C. A biometria é a coleta de digitais, foto e assinatura num centro de atendimento do USCIS, o ASC. Faltar sem remarcar pode levar o USCIS a considerar o pedido abandonado. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span> Depois, três caminhos são possíveis. O USCIS pode aprovar. Pode enviar um RFE, o pedido de evidências adicionais, quando faltam provas ou a documentação não convenceu. Ou pode enviar um NOID, o aviso de intenção de negar, quando a análise já aponta para a negativa e o USCIS dá ao solicitante uma chance de responder. RFE e NOID têm prazo escrito no próprio aviso, e esse prazo, em regra, não é prorrogado. Perder o prazo, na prática, é perder o caso. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span> E existe a negativa, em inglês denial. A carta de negativa explica os motivos e, quando for o caso, as opções, como uma moção para reabrir ou reconsiderar. Para os pedidos de extensão e mudança de status desta trilha, em regra não existe recurso de apelação. <span class="tag chk">CONFERIR NO PM</span> Qualquer decisão sobre o que fazer depois de uma negativa é do advogado. <span class="tag adv">LEVAR AO ADVOGADO</span>"<br />
+<strong>Na tela:</strong> Fluxo: "Envio → I-797C (recibo) → I-797C (biometria) → Aprovação | RFE | NOID → Decisão". Destaques: "Recibo ≠ aprovação" · "RFE = pedido de evidências" · "NOID = aviso de intenção de negar" · "Prazo do aviso, em regra, sem prorrogação" · "Negativa → advogado".</p>
+<h3>[10:00–11:15] Taxas e prazos: onde consultar</h3>
+<p class="fala"><strong>Fala:</strong> "Taxas e prazos não estão no Policy Manual. As taxas estão no formulário G-1055, a tabela oficial de taxas do USCIS. Os prazos estão na página oficial de tempos de processamento do USCIS. No treinamento, usamos uma tabela central de taxas, mas atenção: os valores podem ser alterados sem aviso prévio. Antes de informar o cliente ou de enviar qualquer pagamento, confira o valor atual no G-1055. E, quando houver taxa SEVIS, confira no site oficial do SEVP, do ICE. Taxa errada é um dos motivos mais comuns de rejeição do pacote. <span class="tag src">FONTE DIFERENTE DO PM: USCIS G-1055; ICE/SEVP</span> Sobre prazos: o site do USCIS informa em quanto tempo a maioria dos casos foi concluída, por formulário, categoria e centro de serviço. Isso é estimativa, não promessa. Um RFE reinicia ou alonga a contagem. Por isso, ao falar de prazo, registre a data da consulta e diga ao cliente: 'hoje, a estimativa oficial é esta; ela pode mudar, e pode haver pedido de evidências'. <span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times</span>"<br />
+<strong>Na tela:</strong> "Taxas → G-1055 (USCIS) · SEVIS → SEVP/ICE" · "Prazos → USCIS Processing Times (egov.uscis.gov/processing-times)" · "Registrar: formulário, categoria, centro de serviço, data da consulta" · "Prazo = estimativa, não promessa".</p>
+<h3>[11:15–12:15] Depois da negativa: o risco de NTA</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o cenário mais grave. O NTA, Notice to Appear, é a notificação para comparecer perante o juiz de imigração. É o documento que abre um processo de remoção, ou seja, de deportação. Em 2025, o USCIS publicou um memorando que ampliou as situações em que ele emite um NTA, inclusive quando nega um pedido e a pessoa fica sem status. Esse memorando não faz parte do Policy Manual: é outra fonte, e a data, o alcance e as exceções precisam ser conferidos. <span class="tag chk">CONFERIR: memorando do USCIS de 2025, fonte diferente do PM</span> Mas a mensagem para nós é clara: uma negativa não é só 'perder a taxa'. Para quem está com o I-94 vencido, ou perto de vencer, uma negativa pode significar presença ilegal acumulando e o risco real de um processo de remoção. Esse risco deve ser explicado ao cliente antes de qualquer pedido, e o advogado deve avaliar os casos sensíveis antes do envio. <span class="tag adv">LEVAR AO ADVOGADO</span>"<br />
+<strong>Na tela:</strong> "NTA = Notice to Appear = início de processo de remoção" · "Memorando do USCIS de 2025 (fora do PM) <span class="tag chk">CONFERIR</span>" · "Negativa + I-94 vencido = presença ilegal + risco de NTA" · "Explicar o risco ANTES do pedido".</p>
+<h3>[12:15–13:00] O que o comercial nunca promete</h3>
+<p class="fala"><strong>Fala:</strong> "Para fechar, o que o comercial nunca promete. Nunca prometa aprovação. Nunca diga que o caso é fácil ou garantido. Nunca garanta prazo. Nunca diga que, com o pedido enviado, a pessoa 'já está legal' ou 'pode trabalhar'. Nunca diga que viajar com o pedido pendente não tem problema. E nunca dê opinião sobre presença ilegal, perdão, histórico criminal ou entrada irregular. Nesses momentos, use a frase: 'Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação.' O cliente pode até gostar menos dessa resposta na hora. Mas vai confiar muito mais em nós quando perceber que falamos a verdade desde o começo."<br />
+<strong>Na tela:</strong> "Nunca prometa": aprovação · caso fácil · prazo garantido · 'já está legal' / 'pode trabalhar' · viagem com pedido pendente · opinião sobre presença ilegal, perdão, crime ou entrada irregular. Frase-padrão em destaque.</p>
+<h3>[13:00–14:00] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Resumindo. Visto serve para viajar; status é a classe em que a pessoa está; e o I-94 define o prazo. Manter o status é cumprir as regras da classe, o tempo todo. Overstay gera presença ilegal, e presença ilegal pode gerar barreiras de três ou dez anos quando a pessoa sai. Recibo não é aprovação; RFE e NOID têm prazo; e uma negativa pode trazer um NTA. Taxas e prazos se conferem sempre nas fontes oficiais, na data do atendimento. No próximo vídeo, vamos aplicar tudo isso ao pedido mais comum entre os nossos clientes: a extensão de turista. Até lá."<br />
+<strong>Na tela:</strong> Resumo: 1. Visto ≠ status ≠ I-94 · 2. Manter status = cumprir as regras da classe · 3. Overstay → presença ilegal → barreiras de 3/10 anos · 4. Recibo ≠ aprovação; RFE/NOID com prazo; negativa → risco de NTA · 5. Taxas e prazos: só fontes oficiais.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Glossário rápido</h3>
+<ul>
+<li><strong>USCIS:</strong> U.S. Citizenship and Immigration Services, decide pedidos feitos dentro dos EUA.</li>
+<li><strong>CBP:</strong> Customs and Border Protection, inspeciona e admite na fronteira; emite o I-94.</li>
+<li><strong>Departamento de Estado (DOS):</strong> emite vistos nos consulados. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></li>
+<li><strong>Visto:</strong> documento de viagem que permite pedir admissão; não define o prazo de permanência.</li>
+<li><strong>Status:</strong> classe de admissão (B-1, B-2, F-1…) com as suas regras.</li>
+<li><strong>I-94:</strong> registro de admissão, com classe e data limite (ou D/S).</li>
+<li><strong>D/S (duration of status):</strong> admissão sem data fixa, enquanto a pessoa mantém o status (ex.: F-1).</li>
+<li><strong>Overstay:</strong> permanência além do I-94.</li>
+<li><strong>Unlawful presence (presença ilegal):</strong> conceito técnico da lei para fins das barreiras de 3 e 10 anos. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>I-797C:</strong> aviso do USCIS (recibo, agendamento de biometria, transferência, rejeição). Outros tipos de I-797 (A, B, E) existem para aprovação e RFE <span class="tag chk">CONFERIR</span>.</li>
+<li><strong>ASC:</strong> Application Support Center, onde se faz a biometria.</li>
+<li><strong>RFE:</strong> Request for Evidence, pedido de evidências adicionais.</li>
+<li><strong>NOID:</strong> Notice of Intent to Deny, aviso de intenção de negar.</li>
+<li><strong>Denial:</strong> negativa.</li>
+<li><strong>NTA:</strong> Notice to Appear, notificação que inicia processo de remoção.</li>
+<li><strong>G-1055:</strong> tabela oficial de taxas do USCIS. <span class="tag src">FONTE DIFERENTE DO PM: USCIS G-1055</span></li>
+</ul>
+<h3>Critérios de elegibilidade</h3>
+<p>(Regras gerais que valem para os pedidos de extensão e de mudança de status desta trilha. Os critérios específicos estão nos vídeos 1.2, 1.3 e 1.4.)<br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> Ter sido admitido legalmente como não-imigrante (inspecionado e admitido). Quem entrou sem inspeção não pede extensão nem mudança de status. (base citada pelo PM: 8 CFR 214.1 e 8 CFR 248.1) <span class="tag chk">CONFERIR</span><br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> Ter mantido o status até o pedido: sem trabalho não autorizado e sem atividade incompatível com a classe. <span class="tag chk">CONFERIR NO PM</span><br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> Pedido recebido pelo USCIS antes do vencimento do I-94. O atraso só é perdoado em caráter excepcional e discricionário. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span><br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> A classe atual precisa permitir extensão ou mudança. Em regra, não podem: quem entrou pelo Visa Waiver (ESTA), quem está em trânsito (C) e tripulantes (D). <span class="tag chk">CONFERIR NO PM</span><br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> Extensão e mudança de status são benefícios discricionários: cumprir requisitos não garante aprovação. O PM tem orientação própria sobre análise discricionária, que pode ter sido atualizada em 2025–2026. <span class="tag chk">CONFERIR NO PM</span><br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> O ônus da prova é de quem pede; o padrão geral é a "preponderância das evidências" (mais provável do que não). <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Quadro de presença ilegal (para o prep work reconhecer, não para decidir):</strong><br />
+- Mais de 180 dias e menos de 1 ano de presença ilegal + saída voluntária antes de processo de remoção → barreira de 3 anos. (base citada pelo PM: INA 212(a)(9)(B)) <span class="tag chk">CONFERIR</span><br />
+- 1 ano ou mais de presença ilegal + saída ou remoção → barreira de 10 anos. (base citada pelo PM: INA 212(a)(9)(B)) <span class="tag chk">CONFERIR</span><br />
+- Exceções previstas (ex.: menores de 18 anos; pedido de asilo de boa-fé pendente, salvo trabalho não autorizado; pedido de extensão ou mudança de status tempestivo e não frívolo, com limites da lei e da política do USCIS). <span class="tag chk">CONFERIR NO PM</span><br />
+- Admitidos com D/S (ex.: F-1): contagem própria, em regra a partir de uma decisão formal. <span class="tag chk">CONFERIR NO PM</span><br />
+- Barreira permanente para certas reentradas ou tentativas de reentrada sem admissão depois de presença ilegal. (base citada pelo PM: INA 212(a)(9)(C)) <span class="tag chk">CONFERIR</span> <span class="tag adv">LEVAR AO ADVOGADO</span><br />
+- Visto cancelado automaticamente por permanência além do I-94. (base citada pelo PM: INA 222(g)) <span class="tag chk">CONFERIR</span><br />
+- Perdões (waivers) existem só em certas situações e são sempre <span class="tag adv">LEVAR AO ADVOGADO</span>. Taxas: <span class="tag fill">PREENCHER valor atual no G-1055</span>.</p>
+<h3>Checklist de documentos</h3>
+<p>(Triagem inicial de qualquer cliente de não-imigrante, antes de propor qualquer pedido.)</p>
+<p><strong>Formulários</strong><br />
+- ☐ Nenhum formulário é enviado nesta fase. Registrar no CRM o formulário provável (ex.: I-539) e conferir no site do USCIS a edição aceita na data do envio. <span class="tag chk">CONFERIR</span></p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte: página de dados, vistos, carimbos de entrada e saída. Conferir validade (cópia).<br />
+- ☐ Visto: classe, validade, anotações (cópia).<br />
+- ☐ I-94 mais recente, impresso do site oficial da CBP no dia da triagem: classe de admissão e data limite ou D/S. Conferir se bate com o carimbo e com o relato do cliente.<br />
+- ☐ Histórico de viagens (entradas e saídas) do site oficial da CBP, quando houver dúvida sobre datas.<br />
+- ☐ Todos os avisos I-797 anteriores (recibos, aprovações, RFEs, NOIDs, negativas) e cartas do USCIS.<br />
+- ☐ Estudantes: todos os I-20 e o comprovante do SEVIS I-901.</p>
+<p><strong>Provas de elegibilidade (perguntas obrigatórias da triagem)</strong><br />
+- ☐ Com qual passaporte e qual documento entrou (visto ou ESTA)? Clientes com dupla cidadania exigem atenção. <span class="tag mk">PRÁTICA DE MERCADO</span><br />
+- ☐ Já trabalhou nos EUA, de qualquer forma? Já estudou em curso regular?<br />
+- ☐ Já teve visto negado, pedido negado pelo USCIS ou entrada recusada?<br />
+- ☐ Já foi preso, detido, multado ou teve qualquer contato com a polícia ou com a imigração?<br />
+- ☐ Existe petição de green card, petição familiar, de trabalho ou pedido de asilo em seu nome, enviado ou planejado?<br />
+- ☐ Qualquer "sim" acima → <span class="tag adv">LEVAR AO ADVOGADO</span> antes de propor o serviço.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Todo documento em língua estrangeira enviado ao USCIS vai com tradução completa para o inglês e certificação do tradutor, declarando competência e exatidão. (base citada pelo PM: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span></p>
+<p><strong>Taxas</strong><br />
+- ☐ Valor conferido no G-1055 na data do envio e forma de pagamento aceita para aquele formulário. <span class="tag chk">CONFERIR</span></p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pedido</th>
+<th>Tempo informado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-539 – Extensão de turista (B-1/B-2)</td>
+<td>~9 meses em 80% dos casos (dado informado pela Dri, consulta oficial na semana de 23 a 28/11/2026)</td>
+</tr>
+<tr>
+<td>I-539 – Mudança de status (ex.: B-2 → F-1)</td>
+<td>~9 meses em 80% dos casos (dado informado pela Dri, consulta oficial na semana de 23 a 28/11/2026)</td>
+</tr>
+<tr>
+<td>Demais pedidos citados na trilha (I-765 do OPT, I-539 de reinstatement, I-290B)</td>
+<td><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Processamento premium (I-907) para I-539 de mudança para F/J/M: 30 dias. <span class="tag chk">CONFERIR</span> O premium acelera só a decisão daquele formulário; não garante aprovação.</li>
+<li><span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é estimativa, não promessa. Sempre informar que pode haver RFE e que o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso nesta trilha</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-539</td>
+<td>Extensão, mudança de status, reinstatement de F-1</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Premium do I-539 (só mudança para F/J/M)</td>
+<td>US$ 1.965</td>
+<td>Valores de 26/02/2024; pode ter havido reajuste em 2026 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Premium do I-765 elegível (ex.: OPT/STEM OPT)</td>
+<td>US$ 1.685</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (OPT, STEM OPT)</td>
+<td>US$ 520 (papel) / US$ 470 (online)</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>SEVIS I-901</td>
+<td>Estudante F-1 <span class="tag src">FONTE DIFERENTE DO PM: ICE/SEVP – DHS</span></td>
+<td>US$ 350</td>
+<td>Pago antes de enviar a mudança para F-1 ou de ir à entrevista consular <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-290B</td>
+<td>Moção ou recurso após negativa</td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td>Decisão sempre do advogado</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> I-94 ausente ou ilegível; falta de prova de manutenção do status; motivo do pedido sem prova; prova financeira fraca; formulário em edição errada ou incompleto.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> pedido fora do prazo; classe que não permite o pedido (ex.: Visa Waiver); trabalho ou estudo não autorizado; intenção imigrante incompatível; não comparecimento à biometria; RFE sem resposta ou respondido fora do prazo.</li>
+<li><strong>Consequências de uma negativa:</strong> perda do status; presença ilegal acumulando quando o I-94 já venceu <span class="tag chk">CONFERIR NO PM</span>; visto cancelado em caso de permanência além do I-94 <span class="tag chk">CONFERIR NO PM</span>; risco de NTA pelo memorando de 2025 <span class="tag chk">CONFERIR: fonte diferente do PM</span>; barreiras de 3 ou 10 anos ao sair; dificuldade em vistos e pedidos futuros.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> qualquer dia além do I-94; entrada sem inspeção; entrada pelo ESTA; trabalho não autorizado; prisão, detenção ou antecedentes; negativa anterior (de visto ou do USCIS); petição de imigrante ou asilo pendente ou planejada; recebimento de NTA, NOID ou negativa; dúvida sobre qual pedido fazer.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O pedido é analisado caso a caso: pode ser aprovado, pode vir um pedido de evidências ou pode ser negado."</td>
+<td>"Seu caso é fácil, vai ser aprovado."</td>
+</tr>
+<tr>
+<td>"Hoje, a estimativa oficial do USCIS é esta [informar e citar a data da consulta]; pode mudar, e um RFE pode alongar."</td>
+<td>"Em três meses está resolvido."</td>
+</tr>
+<tr>
+<td>"O recibo mostra que o pedido foi recebido; ainda não é aprovação."</td>
+<td>"Com o recibo você já está legal e pode trabalhar."</td>
+</tr>
+<tr>
+<td>"Antes de qualquer pagamento, confirmamos a taxa atual no site oficial do USCIS."</td>
+<td>"A taxa é sempre esse valor."</td>
+</tr>
+<tr>
+<td>"Viajar com o pedido pendente pode encerrar o pedido; antes de qualquer viagem, falamos com o advogado."</td>
+<td>"Pode viajar tranquilo, o pedido continua."</td>
+</tr>
+<tr>
+<td>"Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</td>
+<td>"Overstay pequeno não dá nada."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Imprimir o I-94 do site oficial da CBP na triagem e de novo no dia do envio; anexar ao dossiê.</li>
+<li>Manter uma planilha de datas por cliente: vencimento do I-94, data de envio, recibo, biometria, prazo de RFE ou NOID (contar a partir da data do aviso e trabalhar com margem), data da decisão.</li>
+<li>Conferir no site do USCIS, no dia do envio, a edição do formulário, o endereço de envio e a forma de pagamento. <span class="tag chk">CONFERIR</span></li>
+<li>Assinaturas: conferir se todos os campos de assinatura estão preenchidos, por quem deve assinar. Falta de assinatura leva à rejeição. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Endereço do cliente: toda mudança deve ser comunicada ao USCIS no prazo legal (em regra, 10 dias). <span class="tag chk">CONFERIR NO PM</span> Avisos enviados a endereço antigo podem fazer o cliente perder prazo.</li>
+<li>Guardar cópia integral do pacote enviado e o comprovante de entrega.</li>
+<li>RFE e NOID: responder tudo de uma vez, dentro do prazo, seguindo as instruções do próprio aviso. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Negativa recebida: escalar ao advogado no mesmo dia, com cópia da decisão e do I-94.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>O visto de turista do cliente vale por mais oito anos, mas o I-94 venceu há 20 dias. Ele está regular? <strong>Resposta:</strong> Não. Dentro dos EUA, o prazo é o do I-94. Ele está em overstay; em regra o visto é cancelado e pode haver presença ilegal acumulando, salvo exceções. <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li>Qual a diferença entre RFE e NOID? <strong>Resposta:</strong> RFE é o pedido de evidências adicionais; NOID é o aviso de que o USCIS pretende negar, com chance de resposta. Os dois têm prazo, em regra sem prorrogação.</li>
+<li>O cliente recebeu o I-797C e quer começar a trabalhar. O que dizer? <strong>Resposta:</strong> O I-797C de recibo só prova que o pedido foi recebido. Não é aprovação e não autoriza trabalho.</li>
+<li>Onde se confirmam taxas e prazos antes de informar o cliente? <strong>Resposta:</strong> Taxas no G-1055 do USCIS (SEVIS no site do SEVP/ICE); prazos na página oficial de Processing Times, registrando a data da consulta.</li>
+<li>Por que uma negativa pode ser mais grave do que "perder a taxa"? <strong>Resposta:</strong> Porque, se o I-94 já venceu, a pessoa pode passar a acumular presença ilegal, e o memorando do USCIS de 2025 ampliou a emissão de NTA após negativas <span class="tag chk">CONFERIR</span>, com risco de processo de remoção.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Títulos e organização atuais: Vol. 1 (Partes B, C, E), Vol. 2 (Parte A), Vol. 8 (Parte O); indicar os capítulos.</li>
+<li>☐ Definição de manutenção de status e requisitos gerais de extensão e mudança de status (Vol. 2, Parte A).</li>
+<li>☐ Definição de presença ilegal, exceções (menores, pedidos pendentes tempestivos e não frívolos) e regra de contagem para admitidos com D/S (Vol. 8, Parte O).</li>
+<li>☐ Barreiras de 3 e 10 anos e barreira permanente (base citada pelo PM: INA 212(a)(9)(B) e (C)).</li>
+<li>☐ Cancelamento automático do visto por overstay (base citada pelo PM: INA 222(g)).</li>
+<li>☐ Falta à biometria = pedido considerado abandonado (Vol. 1, Parte C).</li>
+<li>☐ Prazos de resposta a RFE e NOID e impossibilidade de prorrogação (Vol. 1, Parte E).</li>
+<li>☐ Ausência de recurso de apelação nas negativas de I-539; cabimento de moção (I-290B) e onde o PM trata disso.</li>
+<li>☐ Ônus e padrão de prova; orientação sobre análise discricionária e eventuais atualizações de 2025–2026.</li>
+<li>☐ Fora do PM: memorando do USCIS de 2025 sobre NTA (data, número, alcance e exceções).</li>
+<li>☐ Prazo legal para comunicar mudança de endereço ao USCIS.</li>
+</ul></article>
+<nav class="pager"><a class="next" href="video-1.2-extensao-turista-b1-b2-i539.html"><small>Próximo · 1.2 →</small>Extensão de permanência de turista (B-1/B-2) pelo Formulário I-539</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

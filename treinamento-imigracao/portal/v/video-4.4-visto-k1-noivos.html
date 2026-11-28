@@ -1,0 +1,331 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>4.4 Visto K-1 (noivo ou noiva de cidadão americano)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-4.html">Trilha 4 · Green card familiar, casamento e K-1</a></div>
+<h1 class="disp">4.4 · Visto K-1 (noivo ou noiva de cidadão americano)</h1>
+<div class="chips"><span class="chip">12 min</span><span class="chip">~1596 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 4.4 — Visto K-1 (noivo ou noiva de cidadão americano)</h1>
+<p><strong>Trilha:</strong> 4 — Green Card Familiar, por Casamento e Visto K-1 · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 4<br />
+<strong>Duração estimada:</strong> 12 min (~1600 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> não foi identificada, no conhecimento deste instrutor, uma parte do PM dedicada ao I-129F/K-1 com o mesmo detalhamento de outras categorias <span class="tag chk">CONFERIR NO PM</span>. Ajuste de status do K-1 e do K-2: PM, Vol. 7 [parte e capítulo a confirmar]. Residência condicional depois do casamento: PM, Vol. 6, Parte I <span class="tag chk">CONFERIR NO PM</span>. Etapa consular: <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+<p><strong>Nota de transparência sobre a fonte:</strong> as regras básicas do K-1 vêm da lei de imigração (INA 101(a)(15)(K) e 214(d)) e do regulamento (8 CFR 214.2(k)) <span class="tag chk">CONFERIR</span>. O instrutor não tem confiança de que o Policy Manual trate o I-129F em parte própria. Antes de gravar, confirme no PM onde o tema aparece; se o PM não tratar o assunto, o vídeo deve dizer isso na abertura (como já faz) e manter os rótulos <span class="tag chk">CONFERIR NO PM</span>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar quem pode pedir o K-1 e o papel do <strong>I-129F</strong>.</li>
+<li>Conhecer os requisitos: <strong>encontro pessoal nos 2 anos anteriores</strong> (e as exceções), <strong>liberdade para casar</strong> e <strong>intenção real de casar</strong>.</li>
+<li>Fixar as regras depois da entrada: <strong>casamento em até 90 dias</strong>, sem prorrogação, sem mudança de status e <strong>ajuste só com base no casamento com o peticionário</strong>.</li>
+<li>Entender o <strong>K-2</strong> para os filhos e a <strong>etapa consular</strong> (fonte diferente do PM).</li>
+<li>Comparar, com vantagens e riscos, o <strong>K-1</strong> e a alternativa <strong>casar e pedir o I-130</strong>.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:15] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá, bem-vindo ao último vídeo da Trilha 4. Hoje o assunto é o visto K-1, o visto de noivo ou de noiva de cidadão americano. É o caminho para quem está fora dos Estados Unidos, é noivo de um cidadão e quer entrar no país para casar aqui. Vamos ver o formulário I-129F, os requisitos, a regra dos 90 dias, as limitações depois da entrada, o visto K-2 para os filhos e, no final, uma comparação honesta entre o K-1 e a alternativa de casar primeiro e pedir o green card pelo I-130. E começo com uma transparência importante: até onde vai o meu conhecimento, o Policy Manual não tem uma parte dedicada ao K-1 com o mesmo detalhamento que tem para outras categorias. As regras básicas estão na lei de imigração e no regulamento, e a fase do consulado segue o Departamento de Estado. Por isso, vários pontos deste vídeo estão marcados para conferência no Policy Manual antes da gravação <span class="tag chk">CONFERIR NO PM</span>."<br />
+<strong>Na tela:</strong> Título "Visto K-1: noivo ou noiva de cidadão americano" · Agenda: I-129F · requisitos · 90 dias · K-2 · comparação K-1 x I-130. Caixa de transparência: "Sem parte específica identificada no PM <span class="tag chk">CONFERIR NO PM</span> · Etapa consular: <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span>".</p>
+<h3>[01:15–02:15] Quem pode pedir e o I-129F</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos começar pelo básico. Só cidadão americano pode pedir o K-1. Residente permanente, com green card, não pode. O pedido é feito pelo formulário I-129F, a petição para noivo ou noiva estrangeiro. Quem assina é o cidadão, chamado de peticionário, e o noivo ou a noiva no exterior é o beneficiário. Atenção: o K-1 é para quem está fora dos Estados Unidos. O beneficiário vai ao consulado, recebe o visto e entra no país para casar. Se a noiva ou o noivo já está nos Estados Unidos, o K-1 não é o caminho, e a situação deve ser avaliada pelo advogado. O I-129F, assim como o I-130, não dá status nem autorização de trabalho a ninguém. Ele só abre a porta para o pedido de visto no consulado."<br />
+<strong>Na tela:</strong> "K-1 = noivo(a) de <strong>cidadão</strong> americano, que está <strong>fora</strong> dos EUA." · "Residente permanente NÃO pede K-1." · Fluxo: Cidadão → I-129F (USCIS) → Consulado → Entrada K-1 → Casamento → I-485.</p>
+<h3>[02:15–04:05] Os requisitos</h3>
+<p class="fala"><strong>Fala:</strong> "Os requisitos principais são quatro. Primeiro: os dois precisam estar livres para casar quando o I-129F é protocolado. Isso significa que qualquer casamento anterior, de qualquer um dos dois, precisa estar legalmente desfeito antes do protocolo, e não depois <span class="tag chk">CONFERIR NO PM</span>. Aqui, de novo, o vídeo de divórcio da Trilha 7 é essencial. Segundo: o casal precisa ter se encontrado pessoalmente pelo menos uma vez nos dois anos anteriores ao protocolo. Encontro por vídeo não vale. A prova vem de documentos como passagens, cartões de embarque, carimbos no passaporte, reservas de hotel e fotos do casal com data. Existem duas exceções que podem ser pedidas: quando exigir o encontro causaria sofrimento extremo ao cidadão, ou quando o encontro antes do casamento violaria costumes estritos e tradicionais da cultura ou da prática social do beneficiário. As exceções são analisadas caso a caso e não são automáticas. Terceiro: a intenção real de casar dentro de 90 dias depois da entrada nos Estados Unidos, demonstrada, por exemplo, por declarações assinadas pelos dois e por provas do relacionamento. Quarto: existem regras de proteção previstas na lei sobre agências internacionais de casamento, conhecida pela sigla IMBRA <span class="tag chk">CONFERIR</span>. Elas exigem que o cidadão informe certos antecedentes criminais e limitam quantas petições de noivo ele pode fazer sem uma dispensa. Além disso, cidadão condenado por determinados crimes contra menores pode ser impedido de peticionar. Antecedente criminal do peticionário ou do beneficiário, ou petição de noivo anterior: advogado."<br />
+<strong>Na tela:</strong> Quatro requisitos: 1. <strong>Livres para casar no protocolo</strong> (divórcios concluídos antes) · 2. <strong>Encontro pessoal nos 2 anos anteriores</strong> (exceções: sofrimento extremo; costumes estritos) · 3. <strong>Intenção real de casar em até 90 dias</strong> · 4. <strong>Regras de proteção (IMBRA) e antecedentes</strong> <span class="tag chk">CONFERIR</span>. Faixa: <span class="tag adv">LEVAR AO ADVOGADO</span> antecedentes · petição K-1 anterior.</p>
+<h3>[04:05–05:40] Etapa consular e a regra dos 90 dias</h3>
+<p class="fala"><strong>Fala:</strong> "Aprovado o I-129F, o caso segue para o Departamento de Estado. O beneficiário preenche o formulário consular, faz o exame médico com um médico credenciado pela embaixada, apresenta prova de sustento e passa pela entrevista no consulado. Essa etapa segue regras do Departamento de Estado, não do Policy Manual, e as taxas consulares devem ser conferidas no site oficial. Vale também conferir, antes de cada caso, se existe alguma medida vigente que suspenda ou restrinja vistos para nacionais brasileiros; houve medidas desse tipo para listas de países em 2025 e 2026 <span class="tag chk">CONFERIR</span>. Emitido o visto, o noivo entra nos Estados Unidos com uma admissão de 90 dias. Dentro desses 90 dias, o casal precisa se casar. E aqui estão as regras mais importantes do K-1, que o cliente precisa ouvir antes de começar. O K-1 não pode ser prorrogado. O K-1 não pode mudar para outro status. E o K-1 só pode ajustar status com base no casamento com o próprio peticionário <span class="tag chk">CONFERIR NO PM</span>. Se o casamento não acontecer, ou se o noivo decidir casar com outra pessoa, ele não pode pedir green card aqui dentro por esse caminho e precisa sair do país antes de perder o status. Ficar além do prazo gera presença ilegal e pode trazer barreiras para vistos futuros."<br />
+<strong>Na tela:</strong> Etapa consular <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span>: formulário consular · exame médico · prova de sustento · entrevista. Regras do K-1 em vermelho: <strong>90 dias para casar</strong> · <strong>sem prorrogação</strong> · <strong>sem mudança de status</strong> · <strong>ajuste só com o peticionário</strong>. "Não casou? Saída antes do fim do prazo."</p>
+<h3>[05:40–06:55] Depois do casamento: o ajuste de status</h3>
+<p class="fala"><strong>Fala:</strong> "Feito o casamento dentro do prazo, o próximo passo é o I-485, o ajuste de status, com o I-864, a declaração de sustento, e os opcionais I-765 e I-131. No ajuste do K-1 não se apresenta um novo I-130, porque o I-129F aprovado já cumpre esse papel <span class="tag chk">CONFERIR NO PM</span>. O exame médico feito no exterior pode ser aproveitado, dentro de certo prazo, com a apresentação apenas do registro de vacinas; essa regra precisa ser conferida <span class="tag chk">CONFERIR NO PM</span>. E como o casamento é recente, o green card será, quase sempre, condicional de dois anos. Ou seja, o cliente do K-1 também vai passar pelo I-751, que vimos no vídeo anterior. No prep work, confira se o casamento foi celebrado de forma válida no estado americano onde aconteceu e peça a certidão de casamento oficial, não apenas o certificado da cerimônia. Casou depois dos 90 dias? Casou e separou antes do ajuste? Atrasou o I-485 por muito tempo depois do casamento? Advogado."<br />
+<strong>Na tela:</strong> Pacote pós-casamento: certidão de casamento · <strong>I-485</strong> · <strong>I-864</strong> · exame médico (ou só vacinas, se no prazo <span class="tag chk">CONFERIR</span>) · opcionais <strong>I-765</strong> e <strong>I-131</strong>. "Sem novo I-130 <span class="tag chk">CONFERIR</span>." · "Resultado: green card condicional → I-751 (vídeo 4.3)."</p>
+<h3>[06:55–07:40] O K-2 para os filhos</h3>
+<p class="fala"><strong>Fala:</strong> "E os filhos? Os filhos solteiros e menores de 21 anos do noivo ou da noiva podem receber o visto K-2, com base no mesmo I-129F, desde que estejam informados na petição <span class="tag chk">CONFERIR NO PM</span>. Eles entram junto ou depois do pai ou da mãe e fazem o ajuste de status com base no ajuste do K-1. O K-2 não ajusta sozinho, separado do pai ou da mãe. A idade é um ponto sensível: filho perto dos 21 anos exige atenção ao prazo e análise do advogado, porque completar 21 anos antes da hora certa pode tirar o filho desse caminho <span class="tag chk">CONFERIR NO PM</span>."<br />
+<strong>Na tela:</strong> <strong>K-2:</strong> filho solteiro, menor de 21 anos, do beneficiário · informado no I-129F · ajusta com base no K-1 · não ajusta sozinho. Alerta: "Filho perto dos 21 = advogado."</p>
+<h3>[07:40–09:30] K-1 x casar e pedir o I-130</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, a comparação que o cliente sempre pede: é melhor o K-1 ou casar primeiro e o cidadão pedir o green card do cônjuge pelo I-130, com processo consular? Vamos ver os dois lados, sem decidir pelo cliente. O K-1 tem vantagens: o casal pode casar nos Estados Unidos, perto da família do cidadão, e o beneficiário pode chegar ao país antes de o green card sair. Mas tem desvantagens: são dois processos e duas rodadas de taxas, o I-129F e depois o I-485 aqui dentro; o noivo chega como não-imigrante e, em regra, só trabalha depois de ter a autorização de trabalho; enquanto o I-485 estiver pendente, viajar exige o documento de viagem; e, se o casamento não acontecer, ele fica sem caminho. Já o casamento seguido de I-130 e processo consular tem outro perfil: o cônjuge entra nos Estados Unidos já como residente, sem precisar do I-485, e pode trabalhar desde a chegada. A desvantagem é que o casal fica separado durante todo o processo, e o casamento precisa acontecer antes, normalmente fora dos Estados Unidos. Nos dois caminhos, a etapa consular pode atrasar o caso. Qual é mais rápido? Depende do momento, e prazo é sempre estimativa, nunca promessa. E um alerta final: entrar como turista com a intenção de casar e ficar não é atalho. Pode ser tratado como declaração falsa na entrada, com consequências graves <span class="tag chk">CONFERIR NO PM</span>. Cliente que pergunta sobre isso vai para o advogado."<br />
+<strong>Na tela:</strong> Tabela comparativa. <strong>K-1:</strong> + casa nos EUA · + chega antes do green card · − dois processos e duas taxas · − trabalho só com EAD · − viagem só com advance parole · − sem casamento, sem caminho. <strong>Casar + I-130 consular:</strong> + entra já como residente · + trabalha desde a chegada · − casal separado durante o processo · − casamento antes, em geral fora dos EUA. Rodapé: "Turista que entra para casar e ficar ≠ atalho → advogado."</p>
+<h3>[09:30–10:35] No atendimento: as perguntas de triagem do K-1</h3>
+<p class="fala"><strong>Fala:</strong> "Na prática, antes de explicar qualquer caminho, faça a triagem com seis perguntas. Primeira: o noivo ou a noiva que vai pedir é cidadão americano? Confira com documento. Segunda: onde o beneficiário está hoje? Se estiver nos Estados Unidos, o caso vai para o advogado. Terceira: quando foi o último encontro pessoal do casal, e existe prova disso? Quarta: algum dos dois já foi casado, e o divórcio está concluído e documentado? Quinta: o beneficiário tem filhos solteiros menores de 21 anos, e quais são as idades? Sexta: algum dos dois tem antecedente criminal, pedido de visto negado, permanência além do prazo numa viagem anterior ou petição de noivo feita antes? Com essas respostas, o comercial sabe se o caso pode seguir para o prep work ou se precisa passar antes pelo advogado."<br />
+<strong>Na tela:</strong> Seis perguntas de triagem: 1. Peticionário é cidadão? (documento) · 2. Onde está o beneficiário? · 3. Último encontro pessoal e prova · 4. Casamentos anteriores e divórcios concluídos · 5. Filhos solteiros &lt; 21 e idades · 6. Antecedentes, visto negado, overstay, petição anterior. Faixa: "Resposta sensível = advogado antes do prep work."</p>
+<h3>[10:35–11:15] Taxas</h3>
+<p class="fala"><strong>Fala:</strong> "Referências de valores: o I-129F custa 675 dólares. Depois do casamento, o I-485 custa 1.440 dólares, o I-765 com o I-485 pendente custa 260 dólares, e o I-131, 630 dólares. As taxas consulares são do Departamento de Estado. Na alternativa do I-130 consular, o I-130 custa 675 dólares em papel ou 625 online, e, depois do visto, há a taxa de imigrante do USCIS, de 235 dólares. Os valores podem ser alterados sem aviso prévio e devem ser conferidos no G-1055 e no site do Departamento de Estado antes de qualquer informação ao cliente."<br />
+<strong>Na tela:</strong> <strong>K-1:</strong> I-129F US$ 675 → I-485 US$ 1.440 (+ I-765 US$ 260 · I-131 US$ 630) + taxas consulares <span class="tag fill">PREENCHER</span>. <strong>I-130 consular:</strong> I-130 US$ 675/625 + taxas consulares <span class="tag fill">PREENCHER</span> + Immigrant Fee US$ 235 <span class="tag chk">CONFERIR</span>. Selo: "Conferir no G-1055 e no Departamento de Estado".</p>
+<h3>[11:15–12:10] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Resumindo este último vídeo da trilha: o K-1 é só para noivo ou noiva de cidadão americano que está fora do país. Exige liberdade para casar já no protocolo, encontro pessoal nos dois anos anteriores, salvo exceções, e intenção real de casar. O casamento tem de acontecer em até 90 dias depois da entrada, e só com o peticionário. O K-2 protege os filhos solteiros menores de 21 anos. E a escolha entre K-1 e casamento seguido de I-130 tem vantagens e riscos que o advogado ajuda o cliente a pesar. Obrigado por acompanhar a Trilha 4. Revise o quiz e os pontos a conferir de cada vídeo antes de atender o próximo cliente."<br />
+<strong>Na tela:</strong> Resumo: Só cidadão pede K-1 · Livres para casar + encontro em 2 anos + intenção real · 90 dias, só com o peticionário · K-2 para filhos &lt; 21 · K-1 x I-130: prós e riscos → advogado.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong>Peticionário cidadão americano.</strong> Residente permanente não pode pedir K-1. (base: INA 101(a)(15)(K)(i)) <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Beneficiário fora dos EUA</strong>, que vai obter o visto no consulado. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> <span class="tag chk">CONFERIR</span></li>
+<li><strong>Liberdade para casar na data do protocolo do I-129F:</strong> casamentos anteriores dos dois dissolvidos antes do protocolo; capacidade legal para casar no estado americano onde o casamento vai ocorrer. (base: 8 CFR 214.2(k)) <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Encontro pessoal nos 2 anos anteriores ao protocolo</strong> (base: INA 214(d)) <span class="tag chk">CONFERIR NO PM</span>. Exceções, a critério do USCIS:</li>
+<li>sofrimento extremo (extreme hardship) ao peticionário se o encontro fosse exigido;</li>
+<li>violação de costumes estritos e tradicionais da cultura ou prática social do beneficiário.</li>
+<li><strong>Intenção de casar em até 90 dias após a admissão</strong>, com declarações assinadas pelos dois. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Regras de proteção (IMBRA):</strong> divulgação de certos antecedentes criminais do peticionário; limites a petições múltiplas de noivo(a) sem dispensa; o beneficiário recebe informações sobre esses antecedentes e sobre direitos. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Lei Adam Walsh:</strong> peticionário condenado por certos crimes contra menores pode ser impedido de peticionar. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Validade do I-129F aprovado</strong> para fins consulares e possibilidade de revalidação pelo consulado. <span class="tag chk">CONFERIR</span> <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></li>
+<li><strong>Depois da entrada:</strong> admissão por 90 dias; sem prorrogação; sem mudança de status (base: INA 248) <span class="tag chk">CONFERIR</span>; ajuste só com base no casamento com o peticionário (base: INA 245(d)) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>K-2:</strong> filho(a) solteiro(a) menor de 21 anos do beneficiário, informado(a) no I-129F; ajuste vinculado ao do K-1. <span class="tag chk">CONFERIR NO PM regras de idade e prazo</span></li>
+<li><strong>K-3 (cônjuge de cidadão aguardando I-130):</strong> existe na lei, mas tem uso raro na prática atual. <span class="tag chk">CONFERIR</span> Fora do escopo deste vídeo.</li>
+<li><strong>Autorização de trabalho:</strong> o K-1 pode pedir EAD com base no próprio status de K-1, com validade limitada ao período de admissão; na prática, o usual é pedir o EAD junto com o I-485. <span class="tag chk">CONFERIR NO PM, Vol. 10</span></li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ I-129F assinado pelo peticionário (edição vigente), com o(s) filho(s) do beneficiário informados, se houver.<br />
+- ☐ Depois do casamento: I-485 (K-1 e K-2), I-864, exame médico ou registro de vacinas <span class="tag chk">CONFERIR</span>, opcionais I-765 e I-131.<br />
+- ☐ Etapa consular: formulário consular e prova de sustento exigidos pelo Departamento de Estado. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> <span class="tag chk">CONFERIR quais formulários</span></p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Prova de cidadania do peticionário (passaporte americano, certificado de naturalização ou certidão de nascimento americana).<br />
+- ☐ Passaporte do beneficiário (validade suficiente para a etapa consular). <span class="tag chk">CONFERIR</span><br />
+- ☐ Certidões de nascimento do beneficiário e dos filhos K-2 (inteiro teor).<br />
+- ☐ Fotos no padrão exigido. <span class="tag chk">CONFERIR quantidade</span><br />
+- ☐ Antecedentes criminais: do peticionário (IMBRA) e os exigidos do beneficiário pelo consulado. <span class="tag adv">LEVAR AO ADVOGADO se houver qualquer registro</span></p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Prova do encontro pessoal nos 2 anos anteriores: fotos juntos com data, passagens, cartões de embarque, carimbos de passaporte, reservas de hotel.<br />
+- ☐ Ou pedido de exceção ao encontro, com provas. <span class="tag adv">LEVAR AO ADVOGADO</span><br />
+- ☐ Declarações de intenção de casar em até 90 dias, assinadas pelos dois.<br />
+- ☐ Provas do relacionamento (conversas, viagens, planos de casamento).<br />
+- ☐ Dissolução de todos os casamentos anteriores dos dois <strong>antes</strong> do protocolo (sentença, escritura, certidão com averbação, certidão de óbito).<br />
+- ☐ Depois da entrada: I-94 do K-1, visto K-1, aprovação do I-129F e certidão de casamento celebrado em até 90 dias.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução integral para o inglês de todo documento estrangeiro apresentado ao USCIS, com declaração de competência e exatidão do tradutor (ver Trilha 7). Para o consulado, seguir as regras do Departamento de Estado. <span class="tag chk">CONFERIR</span></p>
+<p><strong>Taxas</strong><br />
+- ☐ I-129F conferido no G-1055; taxas consulares conferidas no site do Departamento de Estado; I-485 e opcionais conferidos no G-1055 na semana do envio.</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li>
+<p><strong>I-129F – petição de noivo(a):</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>I-485 – ajuste do K-1/K-2:</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>I-130 – cônjuge de cidadão (alternativa consular):</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>Etapa consular (K-1 ou visto de imigrante de cônjuge):</strong> <span class="tag fill">PREENCHER</span> <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span>. Não informar estimativa sem consulta oficial.</p>
+</li>
+</ul>
+<p><strong>Prática de mercado obrigatória no discurso:</strong> prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-129F</td>
+<td>Petição de noivo(a) (K-1)</td>
+<td>US$ 675</td>
+<td></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole, reentry permit)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-864 / I-693</td>
+<td>Declaração de sustento / exame médico</td>
+<td>Sem taxa do USCIS</td>
+<td>Médico civil credenciado cobra à parte</td>
+</tr>
+<tr>
+<td>I-130</td>
+<td>Petição familiar (alternativa: casar e pedir pelo I-130)</td>
+<td>US$ 675 (papel) / US$ 625 (online)</td>
+<td></td>
+</tr>
+<tr>
+<td>USCIS Immigrant Fee</td>
+<td>Emissão do green card após visto de imigrante consular</td>
+<td>US$ 235 <span class="tag chk">CONFERIR</span></td>
+<td>Pago ao USCIS depois da emissão do visto (alternativa I-130 consular)</td>
+</tr>
+<tr>
+<td>I-751</td>
+<td>Remoção de condição (green card de 2 anos por casamento)</td>
+<td>US$ 750</td>
+<td>Etapa futura do K-1 (vídeo 4.3)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Taxas consulares do visto K-1 e do visto de imigrante:</strong> <span class="tag fill">PREENCHER valor atual</span> <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></li>
+<li><strong>Exame médico no exterior (médico credenciado pela embaixada):</strong> cobrado à parte pelo médico. <span class="tag fill">PREENCHER</span></li>
+</ul>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum no I-129F:</strong> prova insuficiente do encontro nos 2 anos anteriores; falta das declarações de intenção de casar; falta de prova da dissolução de casamento anterior; informações de antecedentes do peticionário incompletas (IMBRA); petições anteriores de noivo(a) não informadas. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> um dos dois não estava livre para casar no protocolo; ausência de encontro sem exceção aprovada; dúvida sobre a intenção real de casar; impedimento por antecedentes do peticionário (Adam Walsh). Na etapa consular: recusa ou retenção para processamento administrativo, inadmissibilidade do beneficiário (fraude, presença ilegal anterior, antecedentes). <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> <span class="tag chk">CONFERIR</span></li>
+<li><strong>Riscos depois da entrada:</strong> não casar em 90 dias (perda de status e presença ilegal); casar com outra pessoa (sem ajuste por esse caminho); separação antes do ajuste; atraso longo no I-485; viagem com I-485 pendente sem advance parole (abandono do pedido) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Consequências de uma negativa:</strong> perda das taxas; para quem está nos EUA sem status, risco de NTA, ampliado pelo memorando de NTA de 2025 <span class="tag chk">CONFERIR – fonte: memorando, não o PM</span>; presença ilegal acumulada e barreiras futuras.</li>
+<li><strong>Mudanças recentes a observar:</strong> medidas de 2025–2026 que suspenderam ou restringiram vistos para nacionais de listas de países; conferir se há medida vigente que afete brasileiros na data do atendimento. <span class="tag chk">CONFERIR</span> <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado / proclamação presidencial</span></li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong></li>
+<li>Noivo(a) que já está nos EUA, em qualquer status.</li>
+<li>Cliente que quer "entrar como turista para casar".</li>
+<li>Antecedente criminal do peticionário ou do beneficiário; petição de noivo(a) anterior.</li>
+<li>Pedido de exceção ao encontro pessoal.</li>
+<li>Divórcio anterior não concluído na data pretendida do protocolo.</li>
+<li>Casamento depois dos 90 dias, separação antes do ajuste, desistência do casamento.</li>
+<li>K-2 perto dos 21 anos.</li>
+<li>Negativa anterior de visto americano, overstay ou deportação anterior do beneficiário.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O K-1 é para noivo(a) de cidadão americano que está fora dos EUA."</td>
+<td>"Seu noivo tem green card? Dá para pedir o K-1 também."</td>
+</tr>
+<tr>
+<td>"Os divórcios anteriores precisam estar concluídos antes de protocolarmos o I-129F."</td>
+<td>"Protocola agora e termina o divórcio depois."</td>
+</tr>
+<tr>
+<td>"Depois da entrada, vocês têm 90 dias para casar, e o green card só pode vir pelo casamento com quem fez a petição."</td>
+<td>"Se não der certo com o noivo, depois você vê outro jeito aqui dentro."</td>
+</tr>
+<tr>
+<td>"Há vantagens e riscos no K-1 e no casamento seguido de I-130; o advogado ajuda vocês a escolher."</td>
+<td>"O K-1 é sempre mais rápido."</td>
+</tr>
+<tr>
+<td>"Entrar como turista para casar e ficar pode trazer consequências graves; vou levar ao advogado e retorno com a orientação."</td>
+<td>"Vem de turista, casa aqui e resolve tudo."</td>
+</tr>
+<tr>
+<td>"Os valores são de referência; confirmamos no USCIS e no Departamento de Estado antes do pagamento."</td>
+<td>"O processo inteiro custa exatamente isso."</td>
+</tr>
+<tr>
+<td>"Prazo é estimativa; pode haver RFE e atrasos no consulado."</td>
+<td>"Em poucos meses você está aqui."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li><strong>Confirme a cidadania do peticionário</strong> e a localização do beneficiário (fora dos EUA) antes de abrir o caso K-1.</li>
+<li><strong>Datas críticas:</strong> data do último encontro pessoal (deve estar dentro dos 2 anos anteriores ao protocolo); data dos divórcios (antes do protocolo); idade dos filhos K-2.</li>
+<li><strong>Histórico do peticionário:</strong> petições K-1 anteriores, casamentos anteriores, antecedentes criminais. Qualquer item positivo: <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+<li><strong>Provas do encontro:</strong> organize em ordem cronológica, com legenda (data, local, quem aparece).</li>
+<li><strong>Filhos K-2:</strong> informe todos no I-129F; confira a idade na data prevista de entrada e de ajuste. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Depois da entrada:</strong> registre no sistema a data de admissão e o fim dos 90 dias; agende lembrete para o casamento e para a montagem do I-485.</li>
+<li><strong>Exame médico:</strong> verifique se o I-485 será protocolado dentro do prazo que permite aproveitar o exame consular (só vacinas). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Etapa consular:</strong> acompanhe as instruções do Departamento de Estado; o Policy Manual não rege essa fase.</li>
+<li><strong>Planejamento futuro:</strong> green card condicional → I-751 (vídeo 4.3) → alerta da janela de 90 dias.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Um residente permanente pode pedir o K-1 para a noiva? <strong>Resposta:</strong> Não. Só cidadão americano pode pedir o K-1.</li>
+<li>Quantos dias o K-1 tem para casar depois da entrada, e com quem? <strong>Resposta:</strong> Até 90 dias depois da admissão, e somente com o peticionário do I-129F.</li>
+<li>A beneficiária do K-1 desistiu do noivo e quer casar com outro cidadão americano. Pode ajustar status aqui por esse novo casamento? <strong>Resposta:</strong> Pela regra geral, não: o K-1 só ajusta com base no casamento com o peticionário (INA 245(d)) <span class="tag chk">CONFERIR NO PM</span>. Levar ao advogado.</li>
+<li>Qual é o requisito de encontro pessoal e quais são as exceções? <strong>Resposta:</strong> Encontro pessoal pelo menos uma vez nos 2 anos anteriores ao protocolo do I-129F; exceções: sofrimento extremo ao peticionário ou violação de costumes estritos e tradicionais da cultura do beneficiário.</li>
+<li>Qual é a principal diferença entre o K-1 e o casamento seguido de I-130 com processo consular? <strong>Resposta:</strong> No K-1, o beneficiário entra como não-imigrante, casa nos EUA e depois faz o I-485; no I-130 consular, o casal casa antes e o cônjuge entra nos EUA já como residente, sem I-485.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Se o PM tem parte ou capítulo sobre o I-129F/K-1 (Vol. 2, Vol. 6 ou outro) e, se não tiver, manter a nota de transparência.</li>
+<li>☐ Onde o PM trata o ajuste do K-1 e do K-2 (Vol. 7) e a regra da INA 245(d).</li>
+<li>☐ Regra de "livres para casar" na data do protocolo do I-129F.</li>
+<li>☐ Exceções ao encontro pessoal e forma de pedir.</li>
+<li>☐ Regras da IMBRA e da Lei Adam Walsh aplicadas ao I-129F.</li>
+<li>☐ Ajuste do K-1 sem novo I-130 e tratamento do casamento após os 90 dias.</li>
+<li>☐ Aproveitamento do exame médico consular no I-485 (só registro de vacinas) e prazo.</li>
+<li>☐ Regras de idade do K-2 para ajustar.</li>
+<li>☐ Medidas do Departamento de Estado de 2025–2026 que possam afetar vistos de brasileiros (fonte diferente do PM).</li>
+<li>☐ Validade do I-129F aprovado para a etapa consular (fonte diferente do PM).</li>
+</ul></article>
+<nav class="pager"><a href="video-4.3-residencia-condicional-i-751.html"><small>← Anterior · 4.3</small>Residência condicional e o I-751</a><a class="next" href="video-5.1-eb1a-criterios-e-analise.html"><small>Próximo · 5.1 →</small>EB-1A: critérios e análise em duas etapas</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

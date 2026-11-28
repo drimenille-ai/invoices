@@ -1,0 +1,110 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trilha 6 EB-3, O-1, L-1 e E-2</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead"><h1 class="disp">Trilha 6 · EB-3, O-1, L-1 e E-2</h1>
+<div class="chips"><span class="chip">4 vídeos</span><span class="chip">53 min no total</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h2>Vídeos</h2><ol style="list-style:none;padding:0"><li><a href="../v/video-6.1-eb3-skilled-worker.html"><b>6.1</b> EB-3: trabalhador qualificado, profissional e outros trabalhadores</a> · 14 min</li><li><a href="../v/video-6.2-o1-habilidade-extraordinaria.html"><b>6.2</b> O-1 (O-1A e O-1B): habilidade ou realização extraordinária</a> · 13 min</li><li><a href="../v/video-6.3-l1-transferencia-intracompanhia.html"><b>6.3</b> L-1 (L-1A e L-1B): transferência intracompanhia</a> · 12 min</li><li><a href="../v/video-6.4-e2-investidor-por-tratado.html"><b>6.4</b> E-2: investidor por tratado</a> · 14 min</li></ol><h1>Trilha 6 — EB-3 Skilled Worker e Vistos de Trabalho e Negócios: O-1, L-1 e E-2</h1>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Apresentação do(a) instrutor(a)</h2>
+<p>Olá! Sou o(a) Instrutor(a) da Trilha 6. Esta trilha junta o green card por oferta de emprego (<strong>EB-3</strong>) e três vistos de trabalho e negócios muito procurados: <strong>O-1</strong>, <strong>L-1</strong> e <strong>E-2</strong>. Em todos eles há uma empresa ou um empregador no centro do caso, e boa parte das negativas vem de empresas sem operação real ou de documentos inconsistentes. O alerta mais importante para o comercial: <strong>o Brasil não consta como país com tratado E-2</strong>. O cliente brasileiro só se qualifica com outra cidadania de um país com tratado <span class="tag chk">CONFERIR na lista do Departamento de Estado</span>.</p>
+<h2>Vídeos</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Vídeo</th>
+<th>Arquivo</th>
+<th>Duração</th>
+<th>Resumo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6.1 — EB-3</strong></td>
+<td><code>video-6.1-eb3-skilled-worker.md</code></td>
+<td>~14 min</td>
+<td>Subcategorias, PERM (etapa do Departamento do Trabalho), I-140, capacidade de pagar, data de prioridade e os riscos quando o empregador desiste.</td>
+</tr>
+<tr>
+<td><strong>6.2 — O-1 (O-1A e O-1B)</strong></td>
+<td><code>video-6.2-o1-habilidade-extraordinaria.md</code></td>
+<td>~13 min</td>
+<td>Critérios, análise de mérito final, consulta obrigatória, peticionário e itinerário, O-2 e O-3, e a diferença para o EB-1A.</td>
+</tr>
+<tr>
+<td><strong>6.3 — L-1 (L-1A e L-1B)</strong></td>
+<td><code>video-6.3-l1-transferencia-intracompanhia.md</code></td>
+<td>~12 min</td>
+<td>Relação entre as empresas, 1 ano nos últimos 3, função gerencial x conhecimento especializado, escritório novo, L-2 e riscos comuns.</td>
+</tr>
+<tr>
+<td><strong>6.4 — E-2 (investidor por tratado)</strong></td>
+<td><code>video-6.4-e2-investidor-por-tratado.md</code></td>
+<td>~14 min</td>
+<td>Alerta sobre o Brasil, investimento substancial e em risco, empresa real e não marginal, mudança de status x consulado e dependentes.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Base no Policy Manual</h2>
+<ul>
+<li><strong>Vol. 6</strong> (Imigrantes): Parte F (EB-3) e Parte E (regras gerais, capacidade de pagar) <span class="tag chk">CONFERIR se o capítulo do EB-3 está publicado</span>.</li>
+<li><strong>Vol. 7</strong> (Ajuste de status): Parte E (por emprego, portabilidade) <span class="tag chk">CONFERIR</span>.</li>
+<li><strong>Vol. 2</strong> (Não-imigrantes): partes de O (Parte M, pelo conhecimento do instrutor), L e E <span class="tag chk">CONFERIR letras e se o conteúdo está publicado</span>.</li>
+<li><strong>Fontes diferentes do PM:</strong> Departamento do Trabalho (PERM), Departamento de Estado (lista de tratados, vistos consulares), G-1055, egov.uscis.gov.</li>
+</ul>
+<h2>Pendências para a coordenação</h2>
+<ul>
+<li>Validar os itens <span class="tag chk">CONFERIR NO PM</span> listados ao final de cada vídeo.</li>
+<li>Confirmar na lista do Departamento de Estado a situação do Brasil no E-2 antes de gravar o vídeo 6.4.</li>
+</ul></article></main></body></html>

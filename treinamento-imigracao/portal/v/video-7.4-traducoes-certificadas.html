@@ -1,0 +1,265 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>7.4 Traduções certificadas para o USCIS</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-7.html">Trilha 7 · Cidadania, divórcio e traduções</a></div>
+<h1 class="disp">7.4 · Traduções certificadas para o USCIS</h1>
+<div class="chips"><span class="chip">12 min</span><span class="chip">~1563 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 7.4 — Traduções certificadas para o USCIS</h1>
+<p><strong>Trilha:</strong> 7 — Cidadania (Naturalização), Divórcio e seus efeitos imigratórios, Traduções certificadas · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 7<br />
+<strong>Duração estimada:</strong> 12 min (~1.520 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 1 (General Policies and Procedures), Parte E (Adjudications) [capítulo a confirmar], aplicando a exigência de tradução do regulamento (base citada pelo PM: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR volume, parte e capítulo em que o PM trata de documentos em língua estrangeira; conferir também menções específicas nos volumes de cada benefício, como o Vol. 12</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar a exigência de tradução completa para o inglês com certificação do tradutor.</li>
+<li>Listar o que a certificação deve conter (exigido pela regra x prática de mercado).</li>
+<li>Diferenciar tradução completa de tradução resumida ou parcial e entender por que, no USCIS, a regra é a completa.</li>
+<li>Reconhecer os erros mais comuns e aplicar as boas práticas de montagem.</li>
+<li>Saber o que o comercial informa ao cliente, sem inventar exigências (como notarização).</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:00] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá! Chegamos ao último vídeo da Trilha 7, o 7.4, sobre traduções certificadas para o USCIS. Parece um detalhe, mas a tradução mal feita é uma causa comum de pedido de evidências, o RFE, e de atraso. E, em alguns casos, uma tradução inconsistente pode levantar dúvidas sobre a credibilidade de todo o pedido. Hoje vamos ver a regra, o que a certificação do tradutor deve conter, o que significa tradução completa, os erros mais comuns, as boas práticas de montagem e o que o comercial informa ao cliente. Como sempre: a Total Help é suporte imigratório e encaminhamento a advogados, não escritório de advocacia, e a base deste conteúdo é o Policy Manual do USCIS, o PM."<br />
+<strong>Na tela:</strong> "Trilha 7 · Vídeo 7.4 — Traduções certificadas para o USCIS" · "Tradução ruim = RFE, atraso e dúvida de credibilidade".</p>
+<h3>[01:00–02:20] A regra</h3>
+<p class="fala"><strong>Fala:</strong> "A regra é simples de dizer e fácil de errar. Todo documento em língua estrangeira enviado ao USCIS precisa vir acompanhado de uma tradução completa para o inglês. E essa tradução precisa vir com uma certificação do tradutor, em que ele afirma duas coisas: que é competente para traduzir do idioma estrangeiro para o inglês, e que a tradução é completa e precisa. A base dessa exigência é um regulamento, o 8 CFR 103.2(b)(3), parte do Código de Regulamentos Federais, que o PM aplica <span class="tag chk">CONFERIR NO PM</span>. Em qual volume e parte do PM essa exigência aparece de forma mais detalhada é um ponto a conferir antes da gravação. Repare nos três elementos: tradução completa, declaração de competência e declaração de fidelidade. E um alerta: sobre notarização da tradução, eu não vou afirmar nada aqui. Se existe ou não alguma exigência desse tipo, é um ponto a conferir no PM <span class="tag chk">CONFERIR NO PM</span>. Até a confirmação, a orientação é: não diga ao cliente que a notarização é obrigatória e também não diga que ela é dispensada. Simplesmente não trate do assunto como regra."<br />
+<strong>Na tela:</strong> Três blocos: "1) Tradução COMPLETA para o inglês" · "2) Tradutor declara COMPETÊNCIA (idioma → inglês)" · "3) Tradutor declara que a tradução é COMPLETA E PRECISA" · Rodapé: "Base citada pelo PM: 8 CFR 103.2(b)(3) <span class="tag chk">CONFERIR</span>" · "Notarização: <span class="tag chk">CONFERIR NO PM</span>".</p>
+<h3>[02:20–04:00] O que a certificação deve conter</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos à certificação. Ela é uma declaração assinada pelo tradutor, normalmente numa página anexada à tradução. Os elementos que a regra exige são: a declaração de que o tradutor é competente para traduzir do português, ou de outro idioma, para o inglês; e a declaração de que a tradução é completa e precisa. Por prática de mercado, a certificação também traz: o nome completo do tradutor; a identificação do documento traduzido, por exemplo, 'certidão de nascimento de fulano de tal'; o idioma de origem; a assinatura; a data; e um contato, como endereço, telefone ou e-mail. Identificar o documento é importante porque, num pacote com vinte documentos, uma certificação genérica não deixa claro a qual tradução ela se refere. Uma pergunta frequente: o próprio cliente pode traduzir? O instrutor não conhece uma proibição expressa no PM, e isso precisa ser conferido <span class="tag chk">CONFERIR NO PM</span>. Mas a prática da Total Help é usar um tradutor independente, que não seja o requerente nem o beneficiário, porque isso protege a credibilidade do pacote. Outra pergunta frequente: a tradução juramentada feita no Brasil serve? Ela pode servir, se trouxer tudo o que a regra exige. Mas atenção: o que o USCIS pede é a certificação do tradutor, com competência e fidelidade, e não o título de tradutor público. Então o que conferimos é o conteúdo da certificação, e não o carimbo <span class="tag chk">CONFERIR NO PM</span>."<br />
+<strong>Na tela:</strong> "Exigido pela regra: competência + tradução completa e precisa" · "Prática de mercado: nome · documento traduzido · idioma · assinatura · data · contato" · "Tradutor independente (não o cliente)" · "Juramentada brasileira: vale se cumprir a regra <span class="tag chk">CONFERIR</span>".</p>
+<h3>[04:00–05:05] Completa x resumida ou parcial</h3>
+<p class="fala"><strong>Fala:</strong> "Tradução completa quer dizer o documento inteiro. Não é um resumo, não é um extrato com os dados principais, não é só a parte que interessa. Inclui cabeçalho, corpo, rodapé, carimbos, selos, assinaturas, anotações à mão, averbações e o verso, se houver texto no verso. Quando uma parte é ilegível, o tradutor indica isso entre colchetes, com a palavra 'ilegível', em vez de pular. Quando há uma assinatura, ele indica 'assinatura' entre colchetes. Você talvez ouça dizer que, em vistos consulares, o Departamento de Estado aceita traduções resumidas para certos documentos. Essa é outra fonte, com outras regras, e não vale automaticamente para o USCIS. Para o USCIS, a regra que citamos fala em tradução completa. Se houver alguma situação em que o PM ou as instruções de um formulário aceitem tradução parcial, isso precisa ser conferido antes de ser usado <span class="tag chk">CONFERIR NO PM</span>. Na dúvida, traduza tudo."<br />
+<strong>Na tela:</strong> "Completa = TUDO: cabeçalho · corpo · rodapé · carimbos · selos · averbações · anotações · verso" · "[illegible] · [signature]" · "Resumida/parcial: não usar no USCIS sem confirmação <span class="tag chk">CONFERIR</span>".</p>
+<h3>[05:05–06:05] Quais documentos precisam de tradução</h3>
+<p class="fala"><strong>Fala:</strong> "Quais documentos precisam de tradução? Qualquer documento com conteúdo em língua estrangeira que vá para o USCIS, seja junto com o formulário, seja na resposta a um RFE, seja levado à entrevista. Para clientes brasileiros, os mais comuns são: certidão de nascimento, certidão de casamento com averbações, sentença ou escritura de divórcio, certidão de óbito, certidões de antecedentes criminais, documentos de processos judiciais, diplomas e históricos escolares, carteira de trabalho, declarações e extratos bancários. Atenção aos documentos mistos: se um documento tem partes em inglês e partes em português, as partes em português também precisam de tradução. E um cuidado extra: quando o documento é criminal ou judicial, ele vai também ao advogado, porque o problema pode estar no conteúdo, e não só na forma da tradução."<br />
+<strong>Na tela:</strong> "Traduzir: tudo o que vai ao USCIS (envio, resposta a RFE, entrevista)" · Exemplos: certidões · sentenças/escrituras · antecedentes · processos · diplomas · carteira de trabalho · extratos · "Documento misto: traduzir as partes em português" · "Criminal/judicial → também ao advogado".</p>
+<h3>[06:05–08:05] Erros comuns</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, os erros que mais vemos. Primeiro: nomes divergentes. O nome na tradução precisa ser exatamente o que está no documento, e nome próprio não se traduz. Os problemas aparecem com acentos, com 'de', 'da' e 'dos', com o sobrenome de casada, com 'Filho' e 'Júnior' e com a ordem dos sobrenomes. Se o nome é diferente entre documentos, isso não se corrige 'ajeitando' a tradução: o prep work registra a divergência e, se necessário, prepara uma explicação ou leva ao advogado. Segundo: carimbos e averbações não traduzidos. Na certidão de casamento brasileira, a averbação de divórcio costuma estar na margem ou no verso. Se ela não for traduzida, o USCIS pode entender que a pessoa ainda está casada. Isso conecta diretamente com o vídeo 7.3. Terceiro: versos esquecidos. Certidões, diplomas e documentos de cartório muitas vezes têm texto no verso. Peça ao cliente cópia frente e verso de tudo. Quarto: datas. No Brasil escrevemos dia, mês e ano; nos Estados Unidos, mês, dia e ano. Uma data como cinco do três pode virar três de maio. A boa prática é escrever o mês por extenso. Quinto: termos de estado civil. 'Separado judicialmente' não é 'divorced'. Traduzir errado muda o sentido jurídico do documento. Sexto: traduzir uma versão diferente do documento enviado, por exemplo, a tradução de uma certidão antiga junto com a cópia de uma certidão nova. Sétimo: tradução automática sem revisão humana, e certificação sem assinatura ou sem data. Todos esses erros podem gerar RFE e atraso e, se o RFE não for bem respondido, até a negativa do pedido."<br />
+<strong>Na tela:</strong> Lista "7 erros": 1) Nomes divergentes · 2) Carimbos e averbações sem tradução · 3) Verso esquecido · 4) Datas (dia/mês x mês/dia) · 5) Estado civil mal traduzido · 6) Tradução de outra versão do documento · 7) Tradução automática / certificação incompleta.</p>
+<h3>[08:05–09:50] Boas práticas de prep work</h3>
+<p class="fala"><strong>Fala:</strong> "Para o prep work, aqui vão as boas práticas. Monte um kit por documento, nesta ordem: a cópia completa e legível do original, frente e verso; a tradução; e a certificação. Os três juntos, nunca separados no pacote. Mantenha o layout da tradução parecido com o do original, para o oficial localizar cada parte. Crie uma ficha de nomes do caso, com a grafia exata de cada nome em cada documento, e compare com os formulários. Confira datas, números de registro, nomes dos pais e locais, campo a campo, contra o original. Peça certidões atualizadas quando o estado civil mudou: a certidão de casamento antiga não mostra o divórcio. Guarde o arquivo editável da tradução e os dados do tradutor no caso, porque um RFE pode exigir correção. E lembre o cliente de levar à entrevista os originais e as traduções. Um ponto de atenção: em regra, o USCIS recebe cópias, e não originais, a não ser quando pede expressamente <span class="tag chk">CONFERIR NO PM</span>. Nunca envie um original que o cliente não pode perder sem confirmar a instrução do formulário. E se chegar um RFE por causa de tradução: leia exatamente o que o oficial apontou, corrija o que foi pedido, envie a nova tradução completa com nova certificação datada e responda dentro do prazo. Perder o prazo de um RFE pode levar à negativa."<br />
+<strong>Na tela:</strong> Kit por documento: "Cópia do original (frente e verso) → Tradução → Certificação" · "Ficha de nomes do caso" · "Conferência campo a campo" · "Certidão atualizada" · "Arquivo editável guardado".</p>
+<h3>[09:50–11:10] O que o comercial informa ao cliente</h3>
+<p class="fala"><strong>Fala:</strong> "E o comercial, o que informa ao cliente? Primeiro: que todo documento em português, ou em outro idioma, precisa de tradução completa para o inglês, com certificação do tradutor. Segundo: que a tradução é um serviço à parte, com custo e prazo próprios, e não é uma taxa do USCIS. Terceiro: que o cliente deve enviar cópias completas e legíveis, frente e verso, inclusive de carimbos e averbações. Quarto: que, se o estado civil mudou, pode ser preciso pedir uma certidão atualizada no cartório, o que leva tempo e deve entrar no planejamento. Quinto: que o cliente não deve traduzir os próprios documentos para o pacote. E o que o comercial não diz: não diz que 'qualquer tradução serve'; não promete que a tradução evita RFE; não afirma que notarização ou tradução juramentada é obrigatória, ou dispensada, sem confirmação; e não diz que 'dá para mandar só a parte importante'. Se o cliente tiver documento com nome divergente, ou documento criminal ou judicial do Brasil, registre e encaminhe ao prep work e, quando for o caso, ao advogado."<br />
+<strong>Na tela:</strong> "Informe: tradução completa + certificação · custo e prazo próprios (não é taxa do USCIS) · cópias frente e verso · certidão atualizada · não traduzir os próprios documentos" · "Não diga: 'qualquer tradução serve' · 'só a parte importante' · 'notarização é obrigatória/dispensada'".</p>
+<h3>[11:10–11:55] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos resumir. Um: todo documento estrangeiro vai com tradução completa para o inglês. Dois: a certificação do tradutor declara competência e que a tradução é completa e precisa, com nome, assinatura e data. Três: completa significa tudo, inclusive carimbos, averbações e verso. Quatro: nomes, datas e estado civil precisam bater com o original e com os formulários. Cinco: o que não sabemos com segurança, como a notarização, conferimos no PM antes de falar ao cliente. Com isso fechamos a Trilha 7: naturalização, divórcio e traduções. Obrigado pela atenção e até a próxima trilha!"<br />
+<strong>Na tela:</strong> Resumo: 1) Tradução completa · 2) Certificação: competência + fidelidade · 3) Tudo: carimbos, averbações, verso · 4) Consistência de nomes e datas · 5) Na dúvida: <span class="tag chk">CONFERIR NO PM</span>.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<p>(Neste vídeo, os "critérios" são os requisitos de aceitação de uma tradução.)<br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> Todo documento com conteúdo em língua estrangeira enviado ao USCIS deve vir com tradução <strong>completa</strong> para o inglês (base citada pelo PM: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR volume e parte do PM</span>.<br />
+- <span class="tag pm">REGRA OFICIAL – PM</span> A tradução deve vir com certificação do tradutor declarando (a) que é competente para traduzir do idioma estrangeiro para o inglês e (b) que a tradução é completa e precisa <span class="tag chk">CONFERIR NO PM</span>.<br />
+- <span class="tag chk">CONFERIR NO PM</span> Notarização da tradução ou da certificação: o instrutor não afirma exigência nem dispensa. Não informar ao cliente como regra até a confirmação.<br />
+- <span class="tag chk">CONFERIR NO PM</span> Tradução resumida, parcial ou por extrato: a regra fala em tradução completa; não usar resumo no USCIS sem confirmação expressa no PM ou nas instruções do formulário. Regras de tradução do Departamento de Estado (vistos consulares) são outra fonte <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> e não se aplicam automaticamente ao USCIS.<br />
+- <span class="tag chk">CONFERIR NO PM</span> Tradução pelo próprio requerente, beneficiário ou parente: o instrutor não conhece proibição expressa; a política da Total Help é usar tradutor independente <span class="tag mk">PRÁTICA DE MERCADO</span>.<br />
+- <span class="tag chk">CONFERIR NO PM</span> Tradução juramentada brasileira (tradutor público): pode ser aceita se contiver a certificação exigida; o critério é o conteúdo da certificação, não o título do tradutor.<br />
+- <span class="tag chk">CONFERIR NO PM</span> Em regra, o USCIS aceita cópias legíveis, salvo quando pede originais (base citada pelo PM: 8 CFR 103.2(b)(4) e (5)) <span class="tag chk">CONFERIR</span>. Originais e traduções devem ir à entrevista.<br />
+- <span class="tag chk">CONFERIR NO PM</span> Apostilamento: não é o mesmo que tradução; não informar ao cliente como exigência geral sem confirmação.</p>
+<p><strong>Modelo de certificação</strong> <span class="tag mk">PRÁTICA DE MERCADO — confirmar no PM antes de adotar como padrão</span>:</p>
+<blockquote>
+<p><em>Certification of Translation</em><br />
+I, [nome completo do tradutor], certify that I am competent to translate from Portuguese into English, and that the attached English translation of [identificação do documento, ex.: Birth Certificate of NOME] is complete and accurate to the best of my knowledge and ability.<br />
+Signature: __________ Date: __________<br />
+Name: __________ Address: __________ Phone/E-mail: __________</p>
+</blockquote>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ Identificar no pacote de cada formulário (N-400, I-130, I-485, I-751 etc.) todos os documentos em língua estrangeira.</p>
+<p><strong>Documentos pessoais (exemplos comuns de clientes brasileiros)</strong><br />
+- ☐ Certidão de nascimento (preferir a versão atualizada; conferir se é "inteiro teor" ou "breve relato" conforme a necessidade do caso) <span class="tag chk">CONFERIR NO PM qual versão é exigida</span>.<br />
+- ☐ Certidão de casamento atualizada, com averbações (divórcio, mudança de nome).<br />
+- ☐ Sentença ou escritura de divórcio; certidão de óbito.<br />
+- ☐ Certidões de antecedentes criminais e documentos de processos no Brasil <span class="tag adv">LEVAR AO ADVOGADO</span>.<br />
+- ☐ Diplomas, históricos, carteira de trabalho, declarações, extratos.</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Para cada documento: cópia completa e legível do original, frente e verso.<br />
+- ☐ Ficha de nomes do caso (grafia exata em cada documento) comparada com os formulários.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa (incluindo carimbos, selos, averbações, anotações manuscritas, verso).<br />
+- ☐ Indicação de partes ilegíveis ("[illegible]") e de assinaturas ("[signature]").<br />
+- ☐ Datas com o mês por extenso <span class="tag mk">PRÁTICA DE MERCADO</span>.<br />
+- ☐ Termos de estado civil traduzidos com precisão ("separado judicialmente" ≠ "divorced").<br />
+- ☐ Certificação assinada e datada, identificando o documento.<br />
+- ☐ Tradução corresponde exatamente à cópia enviada (mesma versão do documento).<br />
+- ☐ Arquivo editável e dados do tradutor guardados no caso.</p>
+<p><strong>Taxas</strong><br />
+- ☐ Não há taxa do USCIS para tradução; o custo é do serviço contratado.</p>
+<h3>Tempo médio de processamento</h3>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+<p><span class="tag mk">PRÁTICA DE MERCADO</span> O prazo da tradução (serviço contratado) e o da emissão de certidões atualizadas no Brasil devem entrar no planejamento do caso, mas não são dados oficiais. Tradução incompleta pode gerar RFE, que alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<ul>
+<li><strong>Tradução:</strong> não existe taxa do USCIS. O custo é do serviço de tradução contratado e não deve ser apresentado como taxa do governo.</li>
+<li><strong>Formulários que normalmente levam traduções</strong> (valores da tabela de referência do guia):</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N-400</td>
+<td>Naturalização (cidadania)</td>
+<td>US$ 760 (papel) / US$ 710 (online); taxa reduzida: US$ 380</td>
+<td>Taxa reduzida depende da renda <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-130</td>
+<td>Petição familiar</td>
+<td>US$ 675 (papel) / US$ 625 (online)</td>
+<td></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>I-765 e I-131 cobrados à parte desde 2024</td>
+</tr>
+<tr>
+<td>I-751</td>
+<td>Remoção de condição</td>
+<td>US$ 750</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> tradução ausente ou incompleta (sem carimbos, averbações ou verso); certificação sem declaração de competência ou de fidelidade; certificação sem assinatura ou data; tradução que não corresponde à cópia enviada; nomes ou datas divergentes entre documentos e formulários.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> RFE de tradução não respondido ou respondido de forma incompleta; divergências que levantam dúvida sobre identidade, estado civil ou credibilidade; prova essencial (ex.: divórcio anterior) que não aparece na tradução.</li>
+<li><strong>Consequências de uma negativa:</strong> perda da taxa do formulário; atraso de meses; perda de status ou presença ilegal, conforme o caso; registro de inconsistências que podem ser usadas em pedidos futuros.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> nomes divergentes que não se explicam por grafia (pessoas diferentes, identidades diferentes); documentos criminais ou judiciais estrangeiros; estado civil confuso (separação x divórcio, casamento anterior sem averbação); documento que o cliente quer "corrigir" na tradução; suspeita de documento adulterado.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Todo documento em português precisa de tradução completa para o inglês, com a certificação do tradutor."</td>
+<td>"Qualquer tradução serve."</td>
+</tr>
+<tr>
+<td>"A tradução é um serviço à parte, com custo e prazo próprios; não é taxa do USCIS."</td>
+<td>"A tradução já está incluída na taxa do governo."</td>
+</tr>
+<tr>
+<td>"Mande cópia frente e verso de tudo, inclusive carimbos e averbações."</td>
+<td>"Pode mandar só a frente, o verso não importa."</td>
+</tr>
+<tr>
+<td>"Sobre notarização, vamos confirmar a regra antes de orientar você."</td>
+<td>"Tem que notarizar, senão o USCIS recusa." / "Notarização nunca é necessária."</td>
+</tr>
+<tr>
+<td>"Pedimos que um tradutor independente faça a tradução."</td>
+<td>"Pode traduzir você mesmo, ninguém confere."</td>
+</tr>
+<tr>
+<td>"Uma tradução bem feita reduz problemas, mas o USCIS ainda pode pedir evidências."</td>
+<td>"Com essa tradução não vai ter RFE."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Kit por documento na ordem: cópia do original (frente e verso) → tradução → certificação.</li>
+<li>Layout da tradução parecido com o original; indicar "[illegible]", "[signature]", "[stamp]", "[seal]" quando for o caso <span class="tag mk">PRÁTICA DE MERCADO</span>.</li>
+<li>Ficha de nomes do caso; comparar com todos os formulários antes de assinar.</li>
+<li>Conferência campo a campo (datas, números de registro, nomes dos pais, locais).</li>
+<li>Mês por extenso nas datas.</li>
+<li>Certidões brasileiras atualizadas quando houve mudança de estado civil ou de nome.</li>
+<li>Guardar arquivo editável e dados do tradutor; registrar data da tradução.</li>
+<li>Revisão por segunda pessoa antes do envio <span class="tag mk">PRÁTICA DE MERCADO</span>.</li>
+<li>Para a entrevista: pasta com originais e traduções, na ordem dos formulários.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais são os dois pontos que o tradutor precisa declarar na certificação, segundo a regra citada? <strong>Resposta:</strong> Que é competente para traduzir do idioma estrangeiro para o inglês e que a tradução é completa e precisa (base citada pelo PM: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span>.</li>
+<li>Uma tradução com "dados principais" da certidão de casamento, sem as averbações, atende ao USCIS? <strong>Resposta:</strong> Não. A regra fala em tradução completa: carimbos, averbações e verso também devem ser traduzidos. Sem a averbação, o divórcio pode nem aparecer.</li>
+<li>O cliente pergunta se precisa notarizar a tradução. O que o comercial responde? <strong>Resposta:</strong> Que vai confirmar a regra antes de orientar. O material não afirma exigência nem dispensa de notarização <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Por que escrever o mês por extenso na tradução de datas? <strong>Resposta:</strong> Porque no Brasil a ordem é dia/mês/ano e nos EUA é mês/dia/ano; o mês por extenso evita que, por exemplo, 05/03 seja lido como 3 de maio <span class="tag mk">PRÁTICA DE MERCADO</span>.</li>
+<li>Os nomes da cliente aparecem de formas diferentes na certidão de nascimento e na de casamento. O tradutor deve "padronizar" o nome na tradução? <strong>Resposta:</strong> Não. A tradução reproduz exatamente o que está em cada documento; o prep work registra a divergência e, se necessário, prepara explicação ou leva ao advogado.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Volume, parte e capítulo do PM que tratam de documentos em língua estrangeira e da exigência de tradução (Vol. 1, Parte E?).</li>
+<li>☐ Redação aplicada pelo PM ao 8 CFR 103.2(b)(3): elementos da certificação.</li>
+<li>☐ Existência ou não de exigência de notarização.</li>
+<li>☐ Aceitação (ou não) de tradução resumida, parcial ou por extrato no USCIS.</li>
+<li>☐ Tradução feita pelo próprio requerente, beneficiário ou parente.</li>
+<li>☐ Regras sobre cópias x originais (8 CFR 103.2(b)(4) e (5)).</li>
+<li>☐ Qual versão de certidão brasileira é esperada (inteiro teor x breve relato), se o PM tratar disso.</li>
+</ul></article>
+<nav class="pager"><a href="video-7.3-divorcio-e-imigracao.html"><small>← Anterior · 7.3</small>Divórcio e imigração: o que o PM diz</a><a class="next" href="video-8.1-servicos-fora-do-pm.html"><small>Próximo · 8.1 →</small>Serviços de suporte fora do Policy Manual</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

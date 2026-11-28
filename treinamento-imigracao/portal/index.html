@@ -1,0 +1,306 @@
+<title>Treinamento Total Help</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+/* VOICE everyday: aprendizado interno de equipe, firme e organizado
+   IDEA um mapa de linhas de metrô: cada trilha é uma linha, cada vídeo uma estação
+   PICTURE o mapa das 8 trilhas ocupando a largura, estações clicáveis, processos-chave em dourado
+   COLOUR branco, tinta preta, dourado da marca Total Help, cinzas quentes
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT laptop: título e números no topo, mapa largo embaixo; celular: título, números, linhas empilhadas */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:28px}
+.hero h1{font-size:clamp(38px,5.4vw,60px);margin:0 0 10px}
+.hero p{margin:0;max-width:62ch;color:var(--mute);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:12px}
+.stat{border-top:3px solid var(--black);padding-top:6px}
+.stat .n{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1}
+.stat .l{font-size:14px;color:var(--mute)}
+.stat.gold{border-color:var(--gold)}
+.map{margin-top:28px;border-top:2px solid var(--black)}
+.line{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px 28px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.lname{display:flex;gap:12px;align-items:center;text-decoration:none}
+.lnum{flex:none;width:44px;height:44px;border-radius:50%;background:var(--black);color:var(--bg);display:grid;place-items:center;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:24px}
+.ltxt{font-weight:700;line-height:1.2}
+.ltxt small{display:block;font-weight:500;color:var(--mute);font-size:13.5px}
+.stations{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.stations::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:6px;border-radius:3px;background:var(--black)}
+.st{position:relative;text-decoration:none;display:block;padding-top:30px;font-size:14px;line-height:1.25}
+.st::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--black)}
+.st.key::before{background:var(--gold);border-color:var(--black)}
+.st b{display:block;font-family:"Barlow Condensed",Arial,sans-serif;font-size:17px}
+.st span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st em{font-style:normal;color:var(--mute);font-size:13px}
+.st:hover span,.st:focus-visible span{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--black);vertical-align:-2px;margin-right:6px}
+.legend i.k{background:var(--gold)}
+.goldband{background:var(--gold);color:#151413}
+.goldband h2,.cols h2,.ref h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.cols ul{margin:0;padding-left:1.1em}
+.cols li{margin:.3em 0}
+.taglist{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px 28px;margin:0;padding:0;list-style:none}
+.taglist li{font-size:15px}
+.ref{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px 48px}
+.reminder{background:var(--gold);color:#151413;padding:12px 16px;font-weight:600;margin:0 0 12px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.ref{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.line{grid-template-columns:minmax(0,1fr)}.stations{grid-auto-flow:row;grid-auto-columns:auto;gap:4px;padding-left:4px}.stations::before{left:15px;right:auto;top:8px;bottom:8px;width:6px;height:auto}.st{padding:4px 0 4px 40px;min-height:34px}.st::before{top:4px;left:2px}.st span{-webkit-line-clamp:3}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Immigration Support</b></span><span style="color:var(--mute);font-size:14px">Uso interno · Comercial e Prep Work &amp; Case</span></div>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="hero">
+<div><h1 class="disp">Treinamento de processos imigratórios</h1>
+<p>Roteiros de vídeo de 10 a 15 minutos, com elegibilidade, checklist de documentos, prazos, taxas e riscos de cada serviço da Total Help. Cada estação do mapa abre um vídeo.</p></div>
+<div class="stats">
+<div class="stat"><div class="n">8</div><div class="l">trilhas, uma por instrutor(a)</div></div>
+<div class="stat"><div class="n">29</div><div class="l">vídeos</div></div>
+<div class="stat"><div class="n">~6.2h</div><div class="l">de conteúdo gravado</div></div>
+<div class="stat gold"><div class="n">1369</div><div class="l">marcações [CONFERIR] a validar no PM antes de gravar</div></div>
+</div></div>
+<p class="notice" style="margin-top:22px"><strong>Versão 1, não verificada na fonte.</strong> O site do USCIS bloqueou o acesso automatizado. Por isso o conteúdo foi escrito a partir do conhecimento sobre o USCIS Policy Manual (até meados de 2026). Cada ponto marcado <span class="tag chk">CONFERIR NO PM</span> precisa ser validado no Policy Manual antes da gravação. Material interno, que não é aconselhamento jurídico.</p>
+<div class="map"><div class="line"><a class="lname" href="t/trilha-1.html"><span class="lnum">1</span><span class="ltxt">Status de não-imigrante dentro dos EUA<small>Instrutor(a) da Trilha 1 · 4 vídeos</small></span></a><div class="stations"><a class="st" href="v/video-1.1-fundamentos-status-nao-imigrante.html"><b>1.1</b><span>Fundamentos: USCIS, Policy Manual, visto, status, I-94 e a vida de um pedido</span><em>14 min</em></a><a class="st key" href="v/video-1.2-extensao-turista-b1-b2-i539.html"><b>1.2</b><span>Extensão de permanência de turista (B-1/B-2) pelo Formulário I-539</span><em>12 min</em></a><a class="st key" href="v/video-1.3-mudanca-status-turista-para-estudante-f1.html"><b>1.3</b><span>Mudança de status de turista para estudante (B-1/B-2 → F-1): I-539, I-20 e SEVIS</span><em>13 min</em></a><a class="st" href="v/video-1.4-estudante-f1-manutencao-de-status.html"><b>1.4</b><span>Estudante F-1: como manter o status depois da aprovação</span><em>11 min</em></a></div></div><div class="line"><a class="lname" href="t/trilha-2.html"><span class="lnum">2</span><span class="ltxt">Visto T e Visto U<small>Instrutor(a) da Trilha 2 · 4 vídeos</small></span></a><div class="stations"><a class="st key" href="v/video-2.1-visto-t-elegibilidade.html"><b>2.1</b><span>Visto T: elegibilidade e provas</span><em>12 min</em></a><a class="st key" href="v/video-2.2-visto-t-processo-familia-green-card.html"><b>2.2</b><span>Visto T: processo, família e green card</span><em>12 min</em></a><a class="st key" href="v/video-2.3-visto-u-elegibilidade-certificacao.html"><b>2.3</b><span>Visto U: elegibilidade e certificação</span><em>12 min</em></a><a class="st key" href="v/video-2.4-visto-u-processo-bfd-lista-espera-green-card.html"><b>2.4</b><span>Visto U: processo, bona fide determination, lista de espera, família e green card</span><em>12 min</em></a></div></div><div class="line"><a class="lname" href="t/trilha-3.html"><span class="lnum">3</span><span class="ltxt">VAWA e SIJS<small>Instrutor(a) da Trilha 3 · 3 vídeos</small></span></a><div class="stations"><a class="st" href="v/video-3.1-vawa-quem-pode-autopeticionar.html"><b>3.1</b><span>VAWA: quem pode autopeticionar e o que provar (I-360)</span><em>13 min</em></a><a class="st" href="v/video-3.2-vawa-do-i360-ao-green-card.html"><b>3.2</b><span>VAWA: do I-360 ao green card</span><em>13 min</em></a><a class="st" href="v/video-3.3-sijs-jovens-especiais.html"><b>3.3</b><span>SIJS: jovens imigrantes especiais (Special Immigrant Juvenile)</span><em>13 min</em></a></div></div><div class="line"><a class="lname" href="t/trilha-4.html"><span class="lnum">4</span><span class="ltxt">Green card familiar, casamento e K-1<small>Instrutor(a) da Trilha 4 · 4 vídeos</small></span></a><div class="stations"><a class="st" href="v/video-4.1-green-card-familiar-visao-geral.html"><b>4.1</b><span>Green card familiar: visão geral</span><em>14 min</em></a><a class="st" href="v/video-4.2-green-card-casamento-cidadao.html"><b>4.2</b><span>Green card por casamento com cidadão americano</span><em>12 min</em></a><a class="st" href="v/video-4.3-residencia-condicional-i-751.html"><b>4.3</b><span>Residência condicional e o I-751</span><em>12 min</em></a><a class="st" href="v/video-4.4-visto-k1-noivos.html"><b>4.4</b><span>Visto K-1 (noivo ou noiva de cidadão americano)</span><em>12 min</em></a></div></div><div class="line"><a class="lname" href="t/trilha-5.html"><span class="lnum">5</span><span class="ltxt">EB-1A e EB-2 NIW<small>Instrutor(a) da Trilha 5 · 3 vídeos</small></span></a><div class="stations"><a class="st key" href="v/video-5.1-eb1a-criterios-e-analise.html"><b>5.1</b><span>EB-1A: critérios e análise em duas etapas</span><em>13 min</em></a><a class="st key" href="v/video-5.2-eb2-niw-dhanasar.html"><b>5.2</b><span>EB-2 NIW: requisitos e o teste Dhanasar</span><em>13 min</em></a><a class="st" href="v/video-5.3-do-i140-ao-green-card.html"><b>5.3</b><span>Do I-140 ao green card</span><em>13 min</em></a></div></div><div class="line"><a class="lname" href="t/trilha-6.html"><span class="lnum">6</span><span class="ltxt">EB-3, O-1, L-1 e E-2<small>Instrutor(a) da Trilha 6 · 4 vídeos</small></span></a><div class="stations"><a class="st key" href="v/video-6.1-eb3-skilled-worker.html"><b>6.1</b><span>EB-3: trabalhador qualificado, profissional e outros trabalhadores</span><em>14 min</em></a><a class="st" href="v/video-6.2-o1-habilidade-extraordinaria.html"><b>6.2</b><span>O-1 (O-1A e O-1B): habilidade ou realização extraordinária</span><em>13 min</em></a><a class="st" href="v/video-6.3-l1-transferencia-intracompanhia.html"><b>6.3</b><span>L-1 (L-1A e L-1B): transferência intracompanhia</span><em>12 min</em></a><a class="st" href="v/video-6.4-e2-investidor-por-tratado.html"><b>6.4</b><span>E-2: investidor por tratado</span><em>14 min</em></a></div></div><div class="line"><a class="lname" href="t/trilha-7.html"><span class="lnum">7</span><span class="ltxt">Cidadania, divórcio e traduções<small>Instrutor(a) da Trilha 7 · 4 vídeos</small></span></a><div class="stations"><a class="st" href="v/video-7.1-naturalizacao-elegibilidade.html"><b>7.1</b><span>Naturalização: elegibilidade (N-400)</span><em>14 min</em></a><a class="st" href="v/video-7.2-naturalizacao-processo-riscos.html"><b>7.2</b><span>Naturalização: processo, entrevista e riscos</span><em>12 min</em></a><a class="st key" href="v/video-7.3-divorcio-e-imigracao.html"><b>7.3</b><span>Divórcio e imigração: o que o PM diz</span><em>12 min</em></a><a class="st" href="v/video-7.4-traducoes-certificadas.html"><b>7.4</b><span>Traduções certificadas para o USCIS</span><em>12 min</em></a></div></div><div class="line"><a class="lname" href="t/trilha-8.html"><span class="lnum">8</span><span class="ltxt">Fora do escopo do PM e referrals<small>Instrutor(a) da Trilha 8 · 3 vídeos</small></span></a><div class="stations"><a class="st" href="v/video-8.1-servicos-fora-do-pm.html"><b>8.1</b><span>Serviços de suporte fora do Policy Manual</span><em>14 min</em></a><a class="st" href="v/video-8.2-lawyer-referral-casos-imigratorios.html"><b>8.2</b><span>Lawyer Referral: casos imigratórios (deportação, asilo e SIJS)</span><em>13 min</em></a><a class="st" href="v/video-8.3-lawyer-referral-nao-imigratorios-codigo-do-comercial.html"><b>8.3</b><span>Lawyer Referral: casos não imigratórios e o Código do Comercial</span><em>13 min</em></a></div></div></div>
+<div class="legend"><span><i class="k"></i>Processo-chave (os mais trabalhados pela Total Help)</span><span><i></i>Demais serviços</span></div>
+</div></section>
+
+<section class="band goldband"><div class="wrap cols">
+<div><h2 class="disp">Para o Comercial</h2><ul>
+<li>Assista primeiro ao vídeo 1.1 (fundamentos) e ao 8.3 (código do comercial).</li>
+<li>Use as tabelas “Diga / Não diga” de cada vídeo nas ligações.</li>
+<li>Prazo é estimativa, nunca promessa. Taxa sempre vem com o lembrete de que pode mudar sem aviso.</li>
+<li>Diante de dúvida estratégica, a resposta é: “vou levar ao advogado e retorno”.</li></ul></div>
+<div><h2 class="disp">Para Prep Work &amp; Case</h2><ul>
+<li>Monte o pacote pelo checklist de documentos de cada vídeo.</li>
+<li>Os blocos “Pontos de atenção na montagem” trazem as causas comuns de RFE.</li>
+<li>Traduções seguem o vídeo 7.4. Taxas e prazos são confirmados no dia do envio.</li>
+<li>Situações marcadas <span class="tag adv">LEVAR AO ADVOGADO</span> param o pacote até haver orientação.</li></ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 class="disp" style="font-size:clamp(28px,3.4vw,38px);margin:0 0 12px">Como ler os rótulos</h2>
+<ul class="taglist">
+<li><span class="tag pm">REGRA OFICIAL – PM</span> O que o USCIS Policy Manual estabelece.</li>
+<li><span class="tag mk">PRÁTICA DE MERCADO</span> Experiência operacional, que não é regra oficial.</li>
+<li><span class="tag chk">CONFERIR NO PM</span> Validar na fonte antes de gravar.</li>
+<li><span class="tag src">FONTE DIFERENTE DO PM</span> Taxas, prazos, SEVIS ou regra consular.</li>
+<li><span class="tag adv">LEVAR AO ADVOGADO</span> Comercial e prep work não decidem; escalar.</li>
+<li><span class="tag fill">PREENCHER</span> Dado a consultar no site oficial e completar.</li>
+</ul></div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap ref">
+<div><h2 class="disp">Taxas de referência</h2>
+<p class="reminder">⚠️ Os valores das taxas de imigração e da taxa SEVIS podem ser alterados sem aviso prévio. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+<p style="font-size:14px;color:var(--mute);margin:0">Fonte diferente do PM: tabela do USCIS em vigor desde 01/04/2024 (G-1055) e taxa SEVIS do ICE/SEVP. Valores não conferidos no site nesta versão.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-539</td>
+<td>Extensão ou mudança de status de não-imigrante</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-129 (O-1)</td>
+<td>Trabalhador com habilidade extraordinária</td>
+<td>US$ 1.055 (empregador com até 25 funcionários ou sem fins lucrativos: US$ 530)</td>
+<td>+ Asylum Program Fee (abaixo)</td>
+</tr>
+<tr>
+<td>I-129 (L-1)</td>
+<td>Transferência intracompanhia</td>
+<td>US$ 1.385 (pequeno empregador/sem fins lucrativos: US$ 695)</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>I-129 (E-1/E-2)</td>
+<td>Tratado de comércio ou investimento (mudança/extensão nos EUA)</td>
+<td>US$ 1.015 (pequeno empregador/sem fins lucrativos: US$ 510)</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>Asylum Program Fee</td>
+<td>Cobrada com I-129 e I-140</td>
+<td>US$ 600 (até 25 funcionários: US$ 300; sem fins lucrativos: US$ 0)</td>
+<td>Autopeticionário de I-140 (EB-1A, NIW) paga o valor cheio <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-140</td>
+<td>Petição de imigrante por trabalho (EB-1, EB-2, EB-3)</td>
+<td>US$ 715</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Processamento prioritário (premium)</td>
+<td>I-129/I-140: US$ 2.805 · I-539 (F/J/M): US$ 1.965 · I-765 elegível: US$ 1.685</td>
+<td>Valores de 26/02/2024. Pode ter havido reajuste por inflação em 2026 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole, reentry permit)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-130</td>
+<td>Petição familiar</td>
+<td>US$ 675 (papel) / US$ 625 (online)</td>
+<td></td>
+</tr>
+<tr>
+<td>I-129F</td>
+<td>Petição de noivo(a) (K-1)</td>
+<td>US$ 675</td>
+<td></td>
+</tr>
+<tr>
+<td>I-751</td>
+<td>Remoção de condição (green card de 2 anos por casamento)</td>
+<td>US$ 750</td>
+<td></td>
+</tr>
+<tr>
+<td>I-864 / I-693</td>
+<td>Declaração de sustento / exame médico</td>
+<td>Sem taxa do USCIS</td>
+<td>Médico civil credenciado cobra à parte</td>
+</tr>
+<tr>
+<td>N-400</td>
+<td>Naturalização (cidadania)</td>
+<td>US$ 760 (papel) / US$ 710 (online); taxa reduzida: US$ 380</td>
+<td>Taxa reduzida depende da renda <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-914 (Visto T)</td>
+<td>Pedido de status T</td>
+<td>US$ 0</td>
+<td>Suplementos também sem taxa <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-918 (Visto U)</td>
+<td>Pedido de status U</td>
+<td>US$ 0</td>
+<td>Suplemento B (certificação policial) sem taxa</td>
+</tr>
+<tr>
+<td>I-192</td>
+<td>Perdão de inadmissibilidade para T/U</td>
+<td>US$ 1.100</td>
+<td>Isenção ou fee waiver conforme a categoria <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-360</td>
+<td>VAWA (autopetição) / SIJS</td>
+<td>VAWA: US$ 0. SIJS: US$ 0 na tabela de 2024</td>
+<td>A lei H.R. 1 (2025) pode ter criado taxa para o SIJS <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+<tr>
+<td>I-589</td>
+<td>Asilo</td>
+<td>US$ 100 (H.R. 1, 2025) + taxa anual de US$ 100 enquanto o pedido estiver pendente há mais de 1 ano</td>
+<td>Implementação e valores <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>USCIS Immigrant Fee</td>
+<td>Emissão do green card após visto de imigrante consular</td>
+<td>US$ 235 <span class="tag chk">CONFERIR</span></td>
+<td>Pago ao USCIS depois da emissão do visto</td>
+</tr>
+<tr>
+<td><strong>SEVIS I-901</strong></td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: ICE/SEVP – DHS</span></td>
+<td>F-1/M-1: US$ 350 · J-1: US$ 220 (J de curta duração: US$ 35)</td>
+<td>Pago <strong>antes</strong> de enviar a mudança de status para F-1 ou de ir à entrevista consular <span class="tag chk">CONFERIR</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Formulários sem valor nesta tabela (I-601, I-601A, I-212, I-290B, N-336, N-600 etc.): consultar o G-1055. Nos vídeos, eles aparecem como <span class="tag fill">PREENCHER</span>.</p></div>
+<div><h2 class="disp">Tempos de processamento</h2><p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<p><strong>Dados informados pela Dri</strong> (consulta oficial na semana de 23 a 28/11/2026):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pedido</th>
+<th>Tempo informado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-539 – Extensão de turista (B-1/B-2)</td>
+<td>~9 meses em 80% dos casos</td>
+</tr>
+<tr>
+<td>I-539 – Mudança de status (ex.: B-2 → F-1)</td>
+<td>~9 meses em 80% dos casos</td>
+</tr>
+<tr>
+<td>EB-1A</td>
+<td>~29 meses</td>
+</tr>
+<tr>
+<td>EB-2 NIW</td>
+<td>~30 meses</td>
+</tr>
+</tbody>
+</table></div>
+<p>EB-1A e EB-2 NIW: confirmar a qual formulário (I-140 ou I-485) e a qual centro de serviço o dado se refere.</p>
+<p><strong>Demais pedidos:</strong> consultar egov.uscis.gov/processing-times e registrar formulário, categoria, centro de serviço, data da consulta e percentil (80% dos casos). Nos vídeos, esses pontos estão marcados <span class="tag fill">PREENCHER</span>.</p>
+<p><strong>Premium, prazo de decisão do USCIS</strong> <span class="tag chk">CONFERIR</span>: I-140 para EB-1A, EB-2 sem NIW e EB-3: 15 dias úteis · I-140 para EB-2 NIW e EB-1C: 45 dias úteis · I-129 para O-1, L-1 e E: 15 dias úteis · I-539 para F/J/M: 30 dias. O premium acelera só aquele formulário, e não o I-485 nem a fila do Visa Bulletin.</p>
+<p><strong>Prazo é estimativa, não promessa.</strong> Um RFE alonga a contagem.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Total Help Immigration Support · material de treinamento interno · versão 1, de novembro de 2026. Fonte de conteúdo: USCIS Policy Manual, ainda não conferido na fonte. Não é aconselhamento jurídico.</div></footer>

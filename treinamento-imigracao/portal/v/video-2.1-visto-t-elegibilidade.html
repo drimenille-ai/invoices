@@ -1,0 +1,287 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>2.1 Visto T: elegibilidade e provas</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-2.html">Trilha 2 · Visto T e Visto U</a></div>
+<h1 class="disp">2.1 · Visto T: elegibilidade e provas</h1>
+<div class="chips"><span class="chip k">Processo-chave</span><span class="chip">12 min</span><span class="chip">~1639 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 2.1 — Visto T: elegibilidade e provas</h1>
+<p><strong>Trilha:</strong> 2 — Visto T (vítimas de tráfico humano) e Visto U (vítimas de crimes) · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 2<br />
+<strong>Duração estimada:</strong> 12–13 min (~1.600 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 3 (Humanitarian Protection and Parole), Parte B (Victims of Trafficking) [capítulos: a confirmar] <span class="tag chk">CONFERIR NO PM nome e letra da Parte</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar o que é o visto T, para quem foi criado e por que todo caso de visto T passa pelo advogado parceiro.</li>
+<li>Reconhecer os quatro requisitos centrais de elegibilidade: forma grave de tráfico, presença física por causa do tráfico, cooperação com pedidos razoáveis (e as exceções) e sofrimento extremo com dano incomum e grave.</li>
+<li>Entender a regra de "qualquer prova crível", o papel da declaração pessoal e o caráter opcional do Suplemento B.</li>
+<li>Conhecer, em linhas gerais, as mudanças da regra final do visto T de 2024, a bona fide determination e a autorização de trabalho (EAD).</li>
+<li>Acolher a vítima sem revitimizar e sem prometer resultado.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:05] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá, seja bem-vindo e bem-vinda à Trilha 2 do nosso treinamento interno. Nesta trilha, vamos falar de dois pedidos humanitários muito especiais: o visto T, para vítimas de tráfico humano, e o visto U, para vítimas de certos crimes. Este é o primeiro vídeo, e o tema é o visto T: quem pode pedir, quais são os requisitos e como se prova cada um deles. Antes de começar, um lembrete importante. A Total Help é uma empresa de suporte imigratório e de encaminhamento a advogados. Nós não somos escritório de advocacia e não damos aconselhamento jurídico. O conteúdo deste vídeo vem do Manual de Políticas do USCIS, o Policy Manual, no Volume 3, que trata de proteção humanitária, Parte B, dedicada às vítimas de tráfico. E, como você vai perceber ao longo da trilha, todo caso de visto T passa pelo advogado parceiro. Sempre, sem exceção."<br />
+<strong>Na tela:</strong> Título "Visto T — elegibilidade e provas" · Trilha 2 · "Fonte: USCIS Policy Manual, Vol. 3, Parte B" · selo "A Total Help não é escritório de advocacia".</p>
+<h3>[01:05–02:35] Antes da técnica: acolher sem revitimizar</h3>
+<p class="fala"><strong>Fala:</strong> "Antes da parte técnica, quero falar de gente. Quem chega até nós com uma história de tráfico humano muitas vezes ainda vive com medo: medo do aliciador, medo da polícia, medo de ser deportado, vergonha do que passou. O nosso primeiro trabalho é não causar mais dano. Isso tem nome: evitar a revitimização. Na prática, significa atender em local reservado, explicar desde o início que as informações são tratadas com sigilo e perguntar só o necessário para a triagem. Você não precisa, e não deve, pedir detalhes do abuso no primeiro contato. Os detalhes serão trabalhados com calma, com o advogado e no momento certo. Nunca questione a pessoa com frases como 'por que você não fugiu?' ou 'por que não chamou a polícia?'. Essas perguntas soam como acusação. Nunca use como intérprete um parente ou acompanhante que a própria pessoa não escolheu: ele pode ser parte do problema. Pergunte se a pessoa está em segurança agora. Se houver perigo imediato, a orientação é ligar para o 911. E, por fim, não prometa nada: nem aprovação, nem prazo, nem que o caso é fácil. Acolher é ouvir com respeito e encaminhar com responsabilidade."<br />
+<strong>Na tela:</strong> "Acolher sem revitimizar": local reservado · sigilo · só o necessário na triagem · sem julgamento · intérprete escolhido pela vítima · perigo imediato = 911 · nenhuma promessa.</p>
+<h3>[02:35–03:40] O que é o visto T</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o que é o visto T. É um status de não-imigrante criado pela lei americana de proteção às vítimas de tráfico, do ano 2000, e previsto na lei de imigração americana, o INA. Ele tem dois objetivos: proteger a vítima e, ao mesmo tempo, fortalecer o combate ao tráfico. Quem recebe o status T pode ficar legalmente nos Estados Unidos por até quatro anos <span class="tag chk">CONFERIR NO PM</span>, trabalhar legalmente, incluir certos familiares e, cumpridos os requisitos, pedir o green card. Vamos ver essa parte no próximo vídeo. O pedido é feito ao USCIS, o Serviço de Cidadania e Imigração dos Estados Unidos, no formulário I-914, e o próprio formulário não tem taxa do USCIS. Segundo o Policy Manual, a pessoa precisa demonstrar quatro requisitos centrais, além de ser admissível ou obter um perdão de inadmissibilidade. Vamos a eles, um por um."<br />
+<strong>Na tela:</strong> "Visto T = status de não-imigrante" · base citada pelo PM: INA 101(a)(15)(T) <span class="tag chk">CONFERIR</span> · Formulário I-914 · até 4 anos <span class="tag chk">CONFERIR</span> · 4 requisitos + admissibilidade.</p>
+<h3>[03:40–05:30] Requisito 1: forma grave de tráfico</h3>
+<p class="fala"><strong>Fala:</strong> "Requisito número um: a pessoa é ou foi vítima de uma forma grave de tráfico de pessoas. A lei reconhece dois tipos. O primeiro é o tráfico sexual: quando alguém é recrutado, transportado, abrigado ou obtido para um ato sexual comercial induzido por força, fraude ou coação. Atenção: se a vítima tinha menos de 18 anos, não é preciso provar força, fraude ou coação. O segundo é o tráfico para trabalho: quando a pessoa é recrutada, transportada ou mantida para trabalhar por meio de força, fraude ou coação, com o objetivo de submetê-la a servidão involuntária, peonagem, servidão por dívida ou escravidão. Vamos trazer isso para situações reais. Uma pessoa que veio com promessa de emprego em restaurante, teve o passaporte retido, trabalha sem salário para pagar a dívida da viagem e é ameaçada se tentar sair. Uma pessoa que foi enganada e forçada a fazer programas. Uma trabalhadora doméstica que não pode sair da casa e é ameaçada de ser denunciada à imigração. Repare: a coação nem sempre é física. Ameaças de deportação, ameaças contra a família no país de origem ou dívidas impagáveis podem caracterizar coação. Agora, um alerta. Nem todo trabalho mal pago ou abusivo é tráfico. Salário atrasado, jornada excessiva ou chefe grosseiro podem ser violações trabalhistas sem serem tráfico. Quem avalia se a situação se encaixa na definição legal é o advogado. O seu papel, no comercial, é reconhecer os sinais, ouvir com cuidado e encaminhar."<br />
+<strong>Na tela:</strong> Dois quadros: "Tráfico sexual" (força, fraude ou coação; menor de 18 anos dispensa esses meios) · "Tráfico para trabalho" (servidão involuntária, peonagem, servidão por dívida, escravidão). Sinais de alerta: documento retido, dívida impagável, ameaças, isolamento. Rodapé: "Violação trabalhista ≠ tráfico, necessariamente. Quem avalia: advogado."</p>
+<h3>[05:30–06:45] Requisito 2: presença física por causa do tráfico</h3>
+<p class="fala"><strong>Fala:</strong> "Requisito número dois: a pessoa está fisicamente presente nos Estados Unidos, incluindo certos territórios americanos ou um porto de entrada, por causa do tráfico. Ou seja, precisa haver uma ligação entre o tráfico e a presença atual da pessoa aqui. Isso inclui quem foi trazido pelo traficante, quem continua aqui por causa das consequências do tráfico e quem recebeu permissão de entrada para participar de uma investigação ou de um processo judicial ligado ao tráfico. Daqui sai uma consequência prática: quem está fora dos Estados Unidos não pode pedir o visto T como titular. A regra final de 2024 esclareceu esse requisito, por exemplo, para pessoas que saíram e voltaram ao país e para vítimas que escaparam há algum tempo. Esses detalhes precisam ser conferidos no Policy Manual antes da gravação. O ponto para você: se a vítima saiu dos Estados Unidos depois do tráfico, ou se o tráfico aconteceu em outro país, essa é uma situação para o advogado analisar."<br />
+<strong>Na tela:</strong> "Presença física nos EUA (territórios ou porto de entrada) POR CAUSA do tráfico" · inclui entrada para colaborar com investigação · titular fora dos EUA não pede T · saída e retorno, tráfico no exterior → <span class="tag adv">LEVAR AO ADVOGADO</span> · regra de 2024 <span class="tag chk">CONFERIR NO PM</span>.</p>
+<h3>[06:45–08:05] Requisito 3: cooperação com pedidos razoáveis e as exceções</h3>
+<p class="fala"><strong>Fala:</strong> "Requisito número três: a pessoa atendeu a qualquer pedido razoável de assistência das autoridades policiais na investigação ou no processo do tráfico. Repare na palavra 'razoável'. O Policy Manual explica que a razoabilidade é avaliada considerando as circunstâncias da vítima, como idade, maturidade, trauma, segurança e medo de represálias. E existem duas exceções muito importantes. A primeira: quem tinha menos de 18 anos na época do tráfico não precisa demonstrar essa cooperação. A segunda é a exceção por trauma: quem não consegue cooperar por causa de trauma físico ou psicológico pode ser dispensado, desde que isso seja demonstrado com provas, como uma avaliação de profissional de saúde mental ou a própria declaração da vítima. Na prática, isso quer dizer que a vítima não precisa ter registrado boletim de ocorrência antes de nos procurar. Mas a decisão sobre contatar a polícia, quando e como, é estratégica e envolve a segurança da pessoa. Por isso, essa conversa é sempre do advogado. Você nunca deve pressionar a vítima a procurar a polícia, nem prometer que ela não precisará fazer isso."<br />
+<strong>Na tela:</strong> "Cooperação com pedidos RAZOÁVEIS" (idade, maturidade, trauma, segurança) · Exceção 1: menor de 18 anos na época do tráfico <span class="tag chk">CONFERIR NO PM marco da idade</span> · Exceção 2: trauma físico ou psicológico, com provas · "Contato com a polícia = decisão do advogado".</p>
+<h3>[08:05–09:05] Requisito 4: sofrimento extremo com dano incomum e grave</h3>
+<p class="fala"><strong>Fala:</strong> "Requisito número quatro: a pessoa sofreria um sofrimento extremo, envolvendo dano incomum e grave, se fosse removida dos Estados Unidos. Esse padrão é mais exigente do que o sofrimento extremo de outros pedidos. Não basta dizer que a vida seria mais difícil no país de origem ou que lá a economia é pior. O USCIS considera fatores como: idade e circunstâncias pessoais; doenças físicas ou mentais graves que exigem tratamento que não está razoavelmente disponível no país de origem; as consequências físicas e psicológicas do tráfico; a perda de acesso à justiça americana; o risco de ser punida no país de origem por causa do que viveu; e o risco de ser vitimizada de novo ou de sofrer retaliação do traficante. Cada caso é analisado individualmente, com base nas provas apresentadas."<br />
+<strong>Na tela:</strong> "Dano incomum e grave se removido" · fatores: idade e circunstâncias · saúde e tratamento indisponível · consequências do tráfico · perda de acesso à justiça dos EUA · punição no país de origem · revitimização ou retaliação · <span class="tag chk">CONFERIR NO PM lista completa</span>.</p>
+<h3>[09:05–10:30] Como se prova: declaração pessoal, Suplemento B e qualquer prova crível</h3>
+<p class="fala"><strong>Fala:</strong> "E como tudo isso se prova? Aqui está uma das regras mais importantes do visto T: o USCIS considera qualquer prova crível, em inglês, any credible evidence. Isso significa que não existe uma lista fechada de documentos. A peça central costuma ser a declaração pessoal: um relato escrito e assinado, na voz da vítima, contando como ela foi recrutada, o que aconteceu, como saiu da situação, se houve contato com a polícia e por que sofreria dano grave se fosse removida. Essa declaração é construída com o advogado, com cuidado e no tempo da vítima. Outra peça possível é o Suplemento B do formulário I-914, uma declaração assinada por um agente da autoridade policial sobre a vitimização e a cooperação. Atenção: o Suplemento B é opcional. Ele pode ajudar, mas não é obrigatório, e o USCIS não lhe dá peso especial em relação às outras provas. Outras provas podem incluir boletins de ocorrência, documentos de processos, laudos médicos e psicológicos, declarações de testemunhas, cartas de organizações de apoio, mensagens e reportagens. Todo documento em língua estrangeira precisa de tradução completa para o inglês, com certificado do tradutor."<br />
+<strong>Na tela:</strong> "Qualquer prova crível (any credible evidence)" · Declaração pessoal = peça central · Suplemento B do I-914 = OPCIONAL, sem peso especial <span class="tag chk">CONFERIR NO PM</span> · Outras provas: B.O., processos, laudos, testemunhas, ONGs, mensagens · Tradução completa + certificado.</p>
+<h3>[10:30–11:40] Regra final de 2024, bona fide determination e EAD</h3>
+<p class="fala"><strong>Fala:</strong> "Por fim, as novidades. Em 2024, o Departamento de Segurança Interna, o DHS, publicou a regra final do visto T, com vigência a partir de agosto de 2024 <span class="tag chk">CONFERIR</span>. Atenção: essa fonte é uma regra federal, não o Policy Manual, e o manual foi atualizado para acompanhá-la <span class="tag chk">CONFERIR NO PM</span>. Entre as mudanças que conheço está a formalização da bona fide determination, uma análise preliminar em que o USCIS verifica se o pedido está completo, se tem as provas iniciais e se passou na checagem de antecedentes. Se o pedido for considerado de boa-fé, o USCIS pode conceder deferred action, que é a decisão de não priorizar a remoção da pessoa, e autorização de trabalho, o EAD, enquanto o caso aguarda a decisão final. A regra também reforçou o uso de qualquer prova crível e esclareceu os requisitos de presença física e de cooperação. Lembre-se: bona fide não é aprovação. É um passo intermediário."<br />
+<strong>Na tela:</strong> "Regra final do visto T (DHS, 2024) [FONTE: regra federal, não o PM] <span class="tag chk">CONFERIR data e conteúdo</span>" · Bona fide determination: pedido completo + provas iniciais + antecedentes · Pode trazer deferred action + EAD <span class="tag chk">CONFERIR NO PM categoria e procedimento</span> · "Bona fide ≠ aprovação".</p>
+<h3>[11:40–12:30] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos resumir. O visto T protege vítimas de uma forma grave de tráfico, sexual ou para trabalho. São quatro requisitos: ser ou ter sido vítima; estar nos Estados Unidos por causa do tráfico; ter atendido aos pedidos razoáveis da polícia, salvo as exceções de idade e de trauma; e sofrer dano incomum e grave se removida. A prova é ampla, com a declaração pessoal no centro e o Suplemento B como opção. E o mais importante: acolher sem revitimizar, não prometer resultado e levar sempre ao advogado. No próximo vídeo, vamos ver o processo, a inclusão da família e o caminho para o green card. Até lá."<br />
+<strong>Na tela:</strong> Resumo: 1) Forma grave de tráfico (sexual ou trabalho) · 2) Presença nos EUA por causa do tráfico · 3) Cooperação razoável, com exceções (menor de 18, trauma) · 4) Dano incomum e grave · 5) Qualquer prova crível; Suplemento B opcional · "Sempre: advogado."</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> É ou foi vítima de uma <strong>forma grave de tráfico de pessoas</strong> (definição da lei federal de proteção às vítimas de tráfico de 2000, a TVPA <span class="tag chk">CONFERIR</span>):</li>
+<li><strong>Tráfico sexual:</strong> recrutamento, abrigo, transporte, fornecimento ou obtenção de pessoa para ato sexual comercial induzido por força, fraude ou coação, <strong>ou</strong> em que a pessoa tinha menos de 18 anos (nesse caso, não é preciso provar força, fraude ou coação).</li>
+<li><strong>Tráfico para trabalho:</strong> recrutamento, abrigo, transporte, fornecimento ou obtenção de pessoa para trabalho ou serviços, por meio de força, fraude ou coação, com o objetivo de submetê-la a servidão involuntária, peonagem, servidão por dívida ou escravidão.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Está <strong>fisicamente presente</strong> nos EUA, na Samoa Americana, nas Ilhas Marianas do Norte ou em um porto de entrada <strong>por causa do tráfico</strong>, incluindo quem teve entrada permitida para participar de investigação ou processo judicial ligado ao tráfico <span class="tag chk">CONFERIR NO PM a lista de territórios e os esclarecimentos da regra de 2024 sobre saída e retorno</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> <strong>Atendeu a qualquer pedido razoável</strong> de assistência de autoridade policial (federal, estadual, local e, conforme a regra de 2024, tribal <span class="tag chk">CONFERIR</span>) na investigação ou no processo do tráfico, <strong>ou</strong> se enquadra em uma exceção:</li>
+<li>tinha <strong>menos de 18 anos</strong> na época do tráfico <span class="tag chk">CONFERIR NO PM o marco exato da idade</span>;</li>
+<li><strong>exceção por trauma:</strong> não consegue cooperar por causa de trauma físico ou psicológico (com provas).</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Sofreria <strong>sofrimento extremo envolvendo dano incomum e grave</strong> se removido (padrão mais alto que o "extreme hardship" comum) <span class="tag chk">CONFERIR NO PM a lista de fatores</span>.</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> É <strong>admissível</strong> ou obtém perdão de inadmissibilidade pelo <strong>I-192</strong> (detalhes no vídeo 2.2).</li>
+<li><strong><span class="tag pm">REGRA OFICIAL – PM</span></strong> Padrão de prova: o USCIS considera <strong>qualquer prova crível</strong>; o Suplemento B é <strong>opcional</strong> e não recebe peso especial <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Base legal citada pelo PM: INA 101(a)(15)(T) <span class="tag chk">CONFERIR</span>; regulamento no 8 CFR, parte 214, com seções do visto T reorganizadas pela regra final de 2024 <span class="tag chk">CONFERIR seções</span>.</li>
+<li><strong><span class="tag chk">CONFERIR NO PM</span></strong> Regra final do visto T (DHS), publicada em 2024, com vigência a partir de agosto de 2024 <span class="tag chk">CONFERIR datas</span>: formalizou a bona fide determination (com possibilidade de deferred action e EAD), reforçou "qualquer prova crível" e esclareceu presença física e cooperação. <strong>Fonte: regra federal, não o PM.</strong></li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ <strong>I-914</strong> (Application for T Nonimmigrant Status): conferir a edição aceita na página oficial do formulário; todas as perguntas respondidas (não deixar em branco o que pede "N/A" ou "None"); assinatura do solicitante; dados idênticos aos da declaração e dos documentos.<br />
+- ☐ <strong>I-914, Suplemento B</strong> (declaração de autoridade policial), <strong>opcional</strong>: assinatura do agente; conferir requisitos de data e de assinatura nas instruções do formulário <span class="tag chk">CONFERIR</span>. <strong>Quem solicita à autoridade é o advogado, ou alguém sob orientação dele.</strong><br />
+- ☐ <strong>I-914, Suplemento A</strong>, um por familiar, se houver derivados (vídeo 2.2).<br />
+- ☐ <strong>I-192</strong>, se o advogado identificar inadmissibilidade (vídeo 2.2).<br />
+- ☐ <strong>I-765</strong>, se o advogado indicar pedido de EAD (por exemplo, ligado à bona fide determination) <span class="tag chk">CONFERIR NO PM categoria e momento</span>.<br />
+- ☐ <strong>G-28</strong> do advogado parceiro (representação), assinado.</p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte e outros documentos de identidade (cópia legível; original fica com o cliente). Se o traficante reteve os documentos, registrar isso por escrito para o advogado: a ausência deve ser explicada na declaração.<br />
+- ☐ Certidão de nascimento (importante para provar idade na época do tráfico, se aplicável).<br />
+- ☐ I-94 ou outro registro de entrada, se houver.<br />
+- ☐ Fotos no padrão exigido nas instruções do formulário <span class="tag chk">CONFERIR quantidade e especificação</span>.</p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ <strong>Declaração pessoal</strong>: em primeira pessoa, assinada e datada, consistente com formulários e documentos; cobre recrutamento, tráfico, saída da situação, presença nos EUA, cooperação (ou exceção) e dano se removido.<br />
+- ☐ Provas da vitimização: boletins de ocorrência, documentos de processo, mensagens, contratos de trabalho falsos, recibos de "dívida", fotos, reportagens.<br />
+- ☐ Provas da presença física por causa do tráfico.<br />
+- ☐ Provas da cooperação <strong>ou</strong> da exceção (idade: certidão de nascimento; trauma: avaliação de profissional de saúde mental).<br />
+- ☐ Provas do dano incomum e grave: laudos médicos e psicológicos, relatórios sobre o país de origem, provas de ameaças.<br />
+- ☐ Declarações de testemunhas e cartas de organizações de apoio às vítimas.</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução <strong>completa</strong> para o inglês de todo documento estrangeiro, com certificado do tradutor declarando competência e fidelidade <span class="tag chk">CONFERIR NO PM ou nas instruções do formulário o texto exigido</span>.</p>
+<p><strong>Taxas</strong><br />
+- ☐ Confirmar no G-1055 que o I-914 e os suplementos continuam sem taxa e qual é o valor ou a isenção do I-192 e do I-765 no caso concreto.</p>
+<p><strong>Prazos de controle (prep work)</strong><br />
+- ☐ Data de assinatura do Suplemento B, se houver, e eventual exigência de prazo <span class="tag chk">CONFERIR</span>.<br />
+- ☐ Prazo de resposta de cada RFE ou NOID: usar <strong>somente</strong> a data escrita no próprio aviso do USCIS.</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li>
+<p>I-914 (pedido de status T):</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p>Bona fide determination do I-914 e EAD relacionado:</p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+</ul>
+<p><strong><span class="tag mk">PRÁTICA DE MERCADO</span></strong> Prazo é <strong>estimativa</strong>, não promessa. Sempre informe ao cliente que pode haver RFE e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-914 (Visto T)</td>
+<td>Pedido de status T</td>
+<td>US$ 0</td>
+<td>Suplementos também sem taxa <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-192</td>
+<td>Perdão de inadmissibilidade para T/U</td>
+<td>US$ 1.100</td>
+<td>Isenção ou fee waiver conforme a categoria <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-912</td>
+<td>Pedido de isenção de taxa (fee waiver)</td>
+<td>Sem taxa</td>
+<td>Só para formulários e categorias elegíveis</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> declaração pessoal genérica, curta ou inconsistente com outros documentos; falta de ligação clara entre o tráfico e a presença atual nos EUA; exceção de trauma alegada sem prova; dano "incomum e grave" descrito só em termos econômicos; traduções incompletas ou sem certificado; inadmissibilidade não tratada.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> fatos que configuram violação trabalhista, mas não forma grave de tráfico; ausência de presença física por causa do tráfico; recusa de pedido razoável sem exceção aplicável; contradições relevantes que afetam a credibilidade; inadmissibilidade sem perdão concedido; indício de fraude.</li>
+<li><strong>Consequências de uma negativa:</strong> a pessoa continua sem status e sem a proteção do visto T; pode haver encaminhamento para NTA, a notificação para comparecer ao juiz de imigração <span class="tag chk">CONFERIR o memorando de NTA de 2025 e sua aplicação a T; fonte: memorando, não o PM</span>; possíveis recurso, moção ou novo pedido são decisão do advogado (I-290B: <span class="tag fill">PREENCHER valor atual no G-1055</span>).</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> <strong>todo caso de visto T</strong>, sem exceção. Com prioridade: perigo imediato ou vítima ainda em contato com o traficante; processo de remoção ou ordem de deportação; histórico criminal, prisões ou uso de documento falso; saída dos EUA depois do tráfico ou tráfico ocorrido no exterior; vítima menor de idade; dúvida entre T, U, VAWA (lei de proteção contra violência doméstica) ou asilo; pedido anterior negado.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Você está em segurança agora? Se houver perigo imediato, ligue para o 911."</td>
+<td>"Isso já passou, vamos direto aos documentos."</td>
+</tr>
+<tr>
+<td>"Você não precisa me contar todos os detalhes agora. Isso será feito com calma, com o advogado."</td>
+<td>"Me conte exatamente tudo o que aconteceu."</td>
+</tr>
+<tr>
+<td>"As suas informações são tratadas com sigilo dentro da nossa equipe."</td>
+<td>"Pode falar na frente dele, ele traduz para você." (quando o acompanhante não foi escolhido pela vítima)</td>
+</tr>
+<tr>
+<td>"Quem avalia se o seu caso se encaixa no visto T é o advogado parceiro. Vou levar ao advogado e retorno com a orientação."</td>
+<td>"Isso é tráfico, sim; o seu visto T está garantido."</td>
+</tr>
+<tr>
+<td>"O USCIS analisa cada caso, e pode pedir mais provas (RFE) ou negar o pedido."</td>
+<td>"É um caso fácil, a aprovação é certa."</td>
+</tr>
+<tr>
+<td>"A decisão de procurar a polícia é tomada com o advogado, pensando na sua segurança."</td>
+<td>"Você precisa ir à polícia hoje" ou "Você nunca vai precisar falar com a polícia."</td>
+</tr>
+<tr>
+<td>"Os prazos do USCIS são estimativas e podem mudar."</td>
+<td>"Em poucos meses você estará trabalhando."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li><strong>Atendimento informado pelo trauma:</strong> marque reuniões curtas, com pausas; nunca peça que a vítima repita o relato inteiro a cada pessoa da equipe. Uma única fonte interna de informações (a ficha do caso) evita revitimização.</li>
+<li><strong>Sigilo e acesso:</strong> pasta do caso com acesso restrito; não comentar o caso em canais abertos; confirmar com o cliente qual é o canal seguro de contato e se é possível deixar recado.</li>
+<li><strong>Nunca contatar o traficante, o empregador ou terceiros</strong> citados no relato. Contato com autoridade policial só pelo advogado ou com orientação dele.</li>
+<li><strong>A declaração é da vítima:</strong> o prep work organiza cronologia, datas e nomes; não reescreve o conteúdo nem "melhora" a história. A versão final é revisada pelo advogado.</li>
+<li><strong>Checagem cruzada de consistência:</strong> datas de entrada, nomes, endereços e empregadores devem bater entre declaração, I-914, boletins e laudos. Divergências vão por escrito ao advogado.</li>
+<li><strong>Idade na época do tráfico:</strong> documentar com certidão de nascimento (impacta a exceção de cooperação).</li>
+<li><strong>Antecedentes:</strong> registrar por escrito tudo o que o cliente informar sobre prisões, acusações, entradas e saídas; nada é omitido, a análise é do advogado.</li>
+<li><strong>Traduções:</strong> completas, com certificado; conferir nomes próprios e datas.</li>
+<li><strong>Edição do formulário e endereço de envio:</strong> conferir na página oficial do USCIS no dia do envio.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais são os dois tipos de "forma grave de tráfico" que podem levar ao visto T? <strong>Resposta:</strong> tráfico sexual (ato sexual comercial induzido por força, fraude ou coação, ou com vítima menor de 18 anos) e tráfico para trabalho (por força, fraude ou coação, para servidão involuntária, peonagem, servidão por dívida ou escravidão).</li>
+<li>A vítima precisa ter feito boletim de ocorrência para pedir o visto T? <strong>Resposta:</strong> não necessariamente. Ela precisa ter atendido aos pedidos <strong>razoáveis</strong> de assistência, e há exceções para quem tinha menos de 18 anos e para quem não consegue cooperar por trauma. A estratégia sobre contato com a polícia é do advogado.</li>
+<li>O Suplemento B do I-914 é obrigatório? <strong>Resposta:</strong> não. É opcional; o USCIS considera qualquer prova crível, e o Suplemento B não recebe peso especial <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Uma pessoa que está no Brasil pode pedir o visto T como titular? <strong>Resposta:</strong> não. O titular precisa estar fisicamente presente nos EUA (ou territórios ou porto de entrada) por causa do tráfico. Situações de saída e retorno vão ao advogado.</li>
+<li>A bona fide determination significa que o visto T foi aprovado? <strong>Resposta:</strong> não. É uma análise preliminar (pedido completo, provas iniciais, antecedentes) que pode levar a deferred action e EAD; a decisão final vem depois.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Nome e letra da Parte do Vol. 3 dedicada ao visto T ("Victims of Trafficking", Parte B) e os capítulos que tratam de elegibilidade, provas e bona fide determination.</li>
+<li>☐ Definição de "forma grave de tráfico" como o PM a apresenta (sexual e trabalho) e a dispensa de força, fraude ou coação para menores de 18 anos no tráfico sexual.</li>
+<li>☐ Lista de territórios e porto de entrada no requisito de presença física; esclarecimentos da regra de 2024 sobre saída e retorno e sobre vítimas que escaparam há tempo.</li>
+<li>☐ Critérios de "pedido razoável", marco de idade da exceção de menor de 18 anos e provas aceitas para a exceção por trauma; inclusão de autoridades tribais.</li>
+<li>☐ Lista de fatores do "sofrimento extremo envolvendo dano incomum e grave".</li>
+<li>☐ Redação do PM sobre "any credible evidence" e sobre o Suplemento B (opcional, sem peso especial).</li>
+<li>☐ Datas de publicação e de vigência da regra final do visto T de 2024 e o que ela mudou; como o PM foi atualizado.</li>
+<li>☐ Procedimento da bona fide determination do T: requisitos, deferred action, categoria do EAD e se é preciso protocolar I-765.</li>
+<li>☐ Base legal citada pelo PM: INA 101(a)(15)(T) e seções do 8 CFR após a regra de 2024.</li>
+<li>☐ Duração de até 4 anos do status T.</li>
+<li>☐ Se o memorando de NTA de 2025 se aplica a pedidos de T negados e quais proteções de vítimas continuam valendo.</li>
+</ul></article>
+<nav class="pager"><a href="video-1.4-estudante-f1-manutencao-de-status.html"><small>← Anterior · 1.4</small>Estudante F-1: como manter o status depois da aprovação</a><a class="next" href="video-2.2-visto-t-processo-familia-green-card.html"><small>Próximo · 2.2 →</small>Visto T: processo, família e green card</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

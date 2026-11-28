@@ -1,0 +1,355 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>6.3 L-1 (L-1A e L-1B): transferência intracompanhia</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-6.html">Trilha 6 · EB-3, O-1, L-1 e E-2</a></div>
+<h1 class="disp">6.3 · L-1 (L-1A e L-1B): transferência intracompanhia</h1>
+<div class="chips"><span class="chip">12 min</span><span class="chip">~1729 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 6.3 — L-1 (L-1A e L-1B): transferência intracompanhia</h1>
+<p><strong>Trilha:</strong> 6 — EB-3 Skilled Worker e vistos de trabalho e negócios: O-1, L-1 e E-2 · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 6<br />
+<strong>Duração estimada:</strong> 12 min (~1.600 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 2 (Nonimmigrants), parte sobre Intracompany Transferees (L) <span class="tag chk">CONFERIR letra da parte (pelo conhecimento do instrutor, Parte L) e se todos os capítulos estão publicados; capítulos: a confirmar</span> · Autorização de trabalho do cônjuge L-2: <span class="tag chk">CONFERIR em qual volume do PM está a política atual</span> · Visto no consulado: <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar a diferença entre L-1A (executivo ou gerente) e L-1B (conhecimento especializado).</li>
+<li>Reconhecer as quatro formas de relação qualificada entre as empresas e o conceito de "fazer negócios".</li>
+<li>Aplicar o requisito de um ano contínuo de trabalho fora dos EUA nos três anos anteriores ao pedido.</li>
+<li>Entender as regras do escritório novo (new office), o prazo inicial reduzido e o que a extensão exige.</li>
+<li>Identificar os riscos mais comuns (empresa sem operação real, organograma inconsistente, cargo "gerencial" só no papel) e quando levar ao advogado.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:15] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá! Neste vídeo da Trilha 6, vamos falar do L-1, o visto de transferência intracompanhia. É o visto para quem trabalha numa empresa fora dos Estados Unidos e vai ser transferido para uma empresa do mesmo grupo dentro dos Estados Unidos. No nosso público, ele aparece muito com empresários brasileiros que querem abrir uma filial ou uma subsidiária nos Estados Unidos e se transferir para gerenciá-la. É um caminho legítimo, mas tem regras rígidas, e é um dos vistos em que o USCIS mais desconfia de estruturas montadas 'só no papel'. Neste vídeo, vamos ver o L-1A e o L-1B, a relação que precisa existir entre as empresas, o requisito de um ano de trabalho fora dos Estados Unidos, as regras do escritório novo, os dependentes L-2 e os riscos que mais derrubam esses casos. A nossa base é o PM, o Policy Manual do USCIS, no Volume 2, na parte sobre transferidos intracompanhia. <span class="tag chk">CONFERIR NO PM a letra da parte</span>"</p>
+<p class="tela"><strong>Na tela:</strong> "Trilha 6 · Vídeo 6.3 — L-1: transferência intracompanhia". Diagrama: "Empresa no exterior" ⇄ "Empresa nos EUA", com a seta "mesmo grupo".</p>
+<h3>[01:15–02:30] O que é o L-1: L-1A e L-1B</h3>
+<p class="fala"><strong>Fala:</strong> "O L-1 tem duas variações. <span class="tag pm">REGRA OFICIAL – PM</span></p>
+<p>O L-1A é para executivos e gerentes. É quem dirige a empresa ou uma área importante dela, ou quem gerencia outras pessoas ou uma função essencial da empresa.</p>
+<p>O L-1B é para quem tem conhecimento especializado. É o profissional que conhece, de forma especial, os produtos, os serviços, as técnicas, os equipamentos ou os procedimentos da empresa, de um jeito que não é comum no mercado.</p>
+<p>Nos dois casos, quem pede é a empresa nos Estados Unidos, com o formulário I-129, a petição para trabalhador não-imigrante. Se o beneficiário está fora dos Estados Unidos, depois da aprovação ele pede o visto no consulado. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> Se já está nos Estados Unidos em outro status válido, a empresa pode pedir a mudança de status. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>E, nos dois casos, é preciso provar três coisas: que existe uma relação qualificada entre a empresa de fora e a empresa dos Estados Unidos; que o beneficiário trabalhou pelo menos um ano contínuo para a empresa de fora; e que ele vai ocupar, nos Estados Unidos, uma função executiva, gerencial ou de conhecimento especializado. Vamos ver cada uma."</p>
+<p class="tela"><strong>Na tela:</strong> dois cartões: <strong>L-1A</strong> = executivo ou gerente · <strong>L-1B</strong> = conhecimento especializado. Abaixo, "Os 3 requisitos": 1. Relação qualificada entre as empresas · 2. 1 ano contínuo fora dos EUA · 3. Função qualificada nos EUA.</p>
+<h3>[02:30–04:15] A relação qualificada entre as empresas</h3>
+<p class="fala"><strong>Fala:</strong> "Primeiro requisito: a relação qualificada entre as empresas. O regulamento, aplicado pelo PM, reconhece quatro formas. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></p>
+<p>A matriz, que é a empresa principal, com filiais ou subsidiárias. A filial, que é um escritório da mesma empresa em outro local, sem ser uma pessoa jurídica separada. A subsidiária, que é uma empresa separada controlada pela matriz: em regra, a matriz tem mais da metade, ou metade com poder de controle, ou até menos da metade, se tiver o controle de fato. E a afiliada, que é uma empresa irmã, controlada pelo mesmo dono ou pelo mesmo grupo de donos, mais ou menos nas mesmas proporções. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Além disso, as empresas precisam estar 'fazendo negócios', ou seja, prestando bens ou serviços de forma regular, sistemática e contínua. E isso vale nos Estados Unidos e em pelo menos um outro país, durante toda a permanência do beneficiário. Ter só um endereço, um agente ou uma caixa postal não é fazer negócios. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Para o prep work, isso significa provar a estrutura societária dos dois lados: contrato social, quotas ou ações, alterações, e documentos que mostram quem é dono de quê. Se o contrato social brasileiro diz uma coisa e os documentos da empresa americana dizem outra, temos um problema."</p>
+<p class="tela"><strong>Na tela:</strong> organograma simples com quatro caixas: <strong>Matriz</strong> · <strong>Filial</strong> (mesma pessoa jurídica) · <strong>Subsidiária</strong> (controlada pela matriz) · <strong>Afiliada</strong> (mesmos donos, proporções parecidas). Rodapé: "'Fazer negócios' = atividade regular, sistemática e contínua, nos EUA e em pelo menos 1 outro país."</p>
+<h3>[04:15–05:15] Um ano contínuo nos últimos três anos</h3>
+<p class="fala"><strong>Fala:</strong> "Segundo requisito: o beneficiário precisa ter trabalhado pelo menos um ano contínuo, em tempo integral, para a empresa qualificada fora dos Estados Unidos, dentro dos três anos anteriores ao pedido. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Esse trabalho precisa ter sido em função executiva, gerencial ou de conhecimento especializado. Viagens curtas aos Estados Unidos nesse período, em regra, não interrompem a contagem, mas o tempo passado nos Estados Unidos não conta como tempo trabalhado fora. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Na prática, o cliente que é dono da empresa no Brasil precisa provar que trabalhava de fato na empresa, e não apenas que era sócio. Comprovantes de remuneração e documentos que mostram as funções exercidas fazem diferença. <span class="tag mk">PRÁTICA DE MERCADO</span> E, quando o beneficiário é dono ou sócio relevante, a regra pede provas adicionais de que a transferência é temporária. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span>"</p>
+<p class="tela"><strong>Na tela:</strong> linha do tempo de 3 anos antes do pedido, com um trecho destacado de "1 ano contínuo, tempo integral, fora dos EUA". Nota: "Tempo nos EUA não conta como tempo fora."</p>
+<h3>[05:15–07:00] Executivo ou gerente x conhecimento especializado</h3>
+<p class="fala"><strong>Fala:</strong> "Terceiro requisito: a função. E é aqui que muitos casos caem.</p>
+<p>No L-1A, a lei define o que é função executiva e o que é função gerencial. <span class="tag chk">CONFERIR NO PM</span> Em resumo, o executivo dirige a gestão da empresa ou de uma área principal, define metas e políticas, tem ampla liberdade de decisão e responde só a níveis mais altos, como a diretoria ou os acionistas. O gerente administra a empresa, um departamento ou uma função; supervisiona e controla o trabalho de outros supervisores, de profissionais ou de gerentes, ou gerencia uma função essencial; e tem autoridade para contratar e demitir, ou para recomendar essas e outras decisões de pessoal.</p>
+<p>Um ponto crítico: supervisionar pessoas que não são profissionais nem supervisores não transforma ninguém em gerente. E quem passa a maior parte do tempo fazendo o trabalho operacional, como atender cliente, vender, fazer entregas ou cuidar da contabilidade do dia a dia, em regra não é executivo nem gerente. <span class="tag chk">CONFERIR NO PM</span> O título do cargo não importa. O que importa são as funções reais.</p>
+<p>No L-1B, o conhecimento especializado é um conhecimento especial dos produtos, serviços, pesquisas, equipamentos, técnicas ou da gestão da empresa e da sua aplicação nos mercados internacionais, ou um nível avançado de conhecimento dos processos e procedimentos da empresa. <span class="tag chk">CONFERIR NO PM</span> Não basta ser um bom profissional. É preciso mostrar por que esse conhecimento é diferente do que outros profissionais da mesma área têm."</p>
+<p class="tela"><strong>Na tela:</strong> duas colunas:<br />
+- <strong>L-1A — executivo ou gerente:</strong> dirige, define metas, decide; supervisiona supervisores ou profissionais, ou gerencia função essencial; autoridade sobre pessoal. "Título não importa: importam as funções reais."<br />
+- <strong>L-1B — conhecimento especializado:</strong> conhecimento especial dos produtos, técnicas ou processos da empresa; diferente do comum no mercado.</p>
+<h3>[07:00–08:30] Escritório novo (new office)</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, um tema muito comum no nosso público: o escritório novo, ou new office. É quando a empresa nos Estados Unidos ainda não está operando há pelo menos um ano. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Nesse caso, há exigências extras. A empresa precisa provar que já garantiu um espaço físico suficiente para funcionar, o que normalmente significa um contrato de locação comercial. No L-1A, precisa mostrar que o beneficiário exerceu função executiva ou gerencial no exterior e que a empresa americana vai ter condições de sustentar uma função executiva ou gerencial em até um ano. Para isso, entram o tamanho do investimento, a capacidade financeira para pagar o beneficiário e começar a operar, e a estrutura da organização. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>E aqui está o ponto mais importante: no escritório novo, a aprovação inicial é por prazo reduzido, em regra de até um ano, e não de três. <span class="tag chk">CONFERIR NO PM</span> Na extensão, a empresa precisa provar que de fato começou a operar: que está fazendo negócios, que contratou pessoas, que tem a estrutura prometida e que o beneficiário deixou de fazer o trabalho operacional. Quem não cresceu como prometeu corre sério risco de negativa na extensão. Por isso, o cliente precisa saber, desde o primeiro dia, que o primeiro ano é de construção, e não de espera."</p>
+<p class="tela"><strong>Na tela:</strong> "Escritório novo (new office)": ✔ espaço físico garantido · ✔ investimento e capacidade de pagar · ✔ plano para sustentar função executiva ou gerencial em até 1 ano. Destaque: "Aprovação inicial: em regra, até 1 ano <span class="tag chk">CONFERIR</span>". Seta para "Extensão: provar operação real, equipe e estrutura".</p>
+<h3>[08:30–09:30] Duração total, dupla intenção e dependentes L-2</h3>
+<p class="fala"><strong>Fala:</strong> "Fora do escritório novo, o L-1 é aprovado, inicialmente, por até três anos, com extensões de até dois anos. O limite total é de sete anos para o L-1A e de cinco anos para o L-1B. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>O L-1 admite a chamada dupla intenção: ter um pedido de green card em andamento não impede, por si só, o L-1. <span class="tag chk">CONFERIR NO PM</span> E o L-1A conversa com o EB-1C, o green card de executivo ou gerente multinacional. Esse planejamento, se o cliente quiser, é do advogado.</p>
+<p>Os dependentes têm o status L-2: o cônjuge e os filhos solteiros menores de 21 anos. Os filhos podem estudar, mas não podem trabalhar. Quanto ao cônjuge, uma mudança de política do USCIS passou a reconhecer o cônjuge L-2 como autorizado a trabalhar em razão do próprio status, comprovado pelo I-94 com uma anotação específica. <span class="tag chk">CONFERIR NO PM a política atual e a forma de comprovação</span>"</p>
+<p class="tela"><strong>Na tela:</strong> "Duração": inicial até 3 anos · extensões de até 2 anos · máximo: L-1A 7 anos / L-1B 5 anos <span class="tag chk">CONFERIR</span>. "L-2": cônjuge (trabalho pelo status, conforme política atual <span class="tag chk">CONFERIR</span>) · filhos solteiros &lt; 21 (estudam, não trabalham).</p>
+<h3>[09:30–11:00] Riscos comuns</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos aos riscos. Primeiro o problema, depois a solução.</p>
+<p>Risco um: empresa nos Estados Unidos sem operação real. Empresa aberta só para o visto, sem clientes, sem faturamento, sem contrato de locação, ou com escritório virtual. Isso costuma gerar RFE, o pedido de evidências adicionais, NOID, o aviso de intenção de negar, negativa e até suspeita de fraude. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>Risco dois: organograma inconsistente. O organograma diz que o cliente gerencia cinco pessoas, mas a folha de pagamento mostra uma. Ou os cargos do organograma não aparecem em nenhum outro documento. O USCIS cruza essas informações.</p>
+<p>Risco três: cargo 'gerencial' só no papel. O cliente se apresenta como CEO, mas, na prática, atende o balcão, faz as vendas e cuida de tudo sozinho. Isso não é função executiva nem gerencial.</p>
+<p>Risco quatro: empresa de fora que parou de operar. Se a empresa no Brasil fecha ou deixa de fazer negócios, a relação qualificada pode deixar de existir. <span class="tag chk">CONFERIR NO PM</span></p>
+<p>As consequências de uma negativa vão da perda do investimento até ficar sem status nos Estados Unidos, com risco de presença ilegal e de um NTA, o aviso para comparecer ao tribunal de imigração. Estrutura societária, organograma e plano de negócios são temas para o advogado. <span class="tag adv">LEVAR AO ADVOGADO</span>"</p>
+<p class="tela"><strong>Na tela:</strong> quatro alertas:<br />
+1. Empresa nos EUA sem operação real.<br />
+2. Organograma ≠ folha de pagamento.<br />
+3. "CEO" que faz o trabalho operacional.<br />
+4. Empresa no exterior parada ou fechada.</p>
+<h3>[11:00–12:30] Prazos, taxas e encerramento</h3>
+<p class="fala"><strong>Fala:</strong> "Sobre prazos e taxas. O tempo de processamento do I-129 para o L-1 é consultado no site oficial do USCIS. <span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times</span> Existe processamento premium, pago à parte, que acelera a decisão, mas não muda a análise nem garante aprovação. A taxa do I-129 para o L-1 varia conforme o tamanho do empregador, e a ela se somam a Asylum Program Fee, a taxa do programa de asilo, e, nas petições iniciais, uma taxa de prevenção de fraude, cujo valor deve ser conferido. Tudo está no material de apoio e deve ser confirmado no site oficial antes de qualquer pagamento. E lembre sempre o cliente: prazo é estimativa, e pode haver RFE.</p>
+<p>Resumindo: o L-1 exige relação qualificada entre as empresas, um ano contínuo de trabalho fora dos Estados Unidos nos últimos três anos e função executiva, gerencial ou de conhecimento especializado. O escritório novo tem prazo inicial reduzido e uma extensão exigente. E cargo bonito no papel não substitui operação real. No próximo vídeo, vamos ao E-2, com um alerta muito importante para o comercial. Até lá!"</p>
+<p class="tela"><strong>Na tela:</strong> resumo:<br />
+- Relação qualificada (matriz, filial, subsidiária, afiliada) + fazer negócios.<br />
+- 1 ano contínuo fora dos EUA nos 3 anos anteriores.<br />
+- L-1A: executivo/gerente · L-1B: conhecimento especializado.<br />
+- Escritório novo: prazo inicial reduzido; extensão exige operação real.<br />
+- Funções reais &gt; título do cargo.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong>Relação qualificada</strong> entre a empresa no exterior e a empresa nos EUA: matriz, filial, subsidiária ou afiliada. <span class="tag pm">REGRA OFICIAL – PM</span> (base citada pelo PM: 8 CFR 214.2(l)(1)(ii)) <span class="tag chk">CONFERIR</span></li>
+<li><strong>Fazer negócios:</strong> prestação regular, sistemática e contínua de bens ou serviços nos EUA e em pelo menos um outro país durante toda a permanência do beneficiário; mera presença de agente ou escritório não basta. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Um ano contínuo</strong> de trabalho em tempo integral para a empresa qualificada fora dos EUA, nos 3 anos anteriores ao pedido, em função executiva, gerencial ou de conhecimento especializado; tempo nos EUA não interrompe nem conta. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Função nos EUA:</strong> executiva ou gerencial (L-1A) ou de conhecimento especializado (L-1B). (base citada pelo PM: INA 101(a)(44) para executivo e gerente; INA 214(c)(2)(B) para conhecimento especializado) <span class="tag chk">CONFERIR</span></li>
+<li><strong>Beneficiário dono ou sócio relevante:</strong> provas adicionais de que os serviços nos EUA são temporários e de que haverá transferência para função no exterior ao final. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Escritório novo (empresa nos EUA operando há menos de 1 ano):</strong> espaço físico garantido; no L-1A, função executiva ou gerencial no exterior e plano para sustentar função executiva ou gerencial em até 1 ano (tamanho do investimento, capacidade financeira, estrutura); aprovação inicial de até 1 ano; extensão exige prova de operação. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>L-1B em local de cliente (terceiro não afiliado):</strong> existem restrições (controle e supervisão pelo próprio empregador; vedação a mera cessão de mão de obra). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Duração:</strong> inicial até 3 anos; extensões de até 2 anos; máximo de 7 anos (L-1A) e 5 anos (L-1B). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Dupla intenção:</strong> pedido de green card em andamento não impede o L-1. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>L-2:</strong> cônjuge e filhos solteiros menores de 21 anos; cônjuge com autorização de trabalho decorrente do status, conforme política do USCIS <span class="tag chk">CONFERIR NO PM política atual e data</span>; filhos não trabalham.</li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ I-129 com o suplemento L (conferir edição atual). <span class="tag chk">CONFERIR</span><br />
+- ☐ G-28 do advogado responsável.<br />
+- ☐ I-907, se houver processamento premium.<br />
+- ☐ Dependentes nos EUA: I-539 (L-2). Fora dos EUA: visto no consulado. <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span><br />
+- ☐ I-765 do cônjuge L-2, só se ele quiser o cartão de autorização de trabalho além do I-94 anotado. <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte válido; I-94 atual e anteriores; vistos anteriores.<br />
+- ☐ Certidões de casamento e de nascimento dos filhos (L-2), com tradução certificada.<br />
+- ☐ Currículo do beneficiário e diplomas (especialmente no L-1B).</p>
+<p><strong>Provas de elegibilidade: empresa no exterior</strong><br />
+- ☐ Contrato social e todas as alterações (participação de cada sócio).<br />
+- ☐ Prova de operação contínua: notas fiscais, contratos com clientes, extratos, folha de pagamento, demonstrações financeiras. <span class="tag mk">PRÁTICA DE MERCADO para a lista</span><br />
+- ☐ Organograma da empresa no exterior com o cargo do beneficiário.<br />
+- ☐ Carta da empresa descrevendo o cargo do beneficiário, período, funções, percentual de tempo em cada função e subordinados. <span class="tag mk">PRÁTICA DE MERCADO para o percentual de tempo</span><br />
+- ☐ Comprovantes de remuneração do beneficiário no período de 1 ano.</p>
+<p><strong>Provas de elegibilidade: empresa nos EUA</strong><br />
+- ☐ Documentos de constituição, acordo de sócios ou estatuto, e prova da participação de cada sócio.<br />
+- ☐ Número de identificação fiscal do empregador (EIN) e registros estaduais.<br />
+- ☐ Contrato de locação comercial compatível com a atividade (escritório virtual é sinal de alerta).<br />
+- ☐ Extratos bancários e prova da transferência do investimento.<br />
+- ☐ Organograma, descrição de cargos e folha de pagamento que confirmem o organograma.<br />
+- ☐ Escritório novo: plano de negócios com estrutura de pessoal prevista para o primeiro ano; na extensão, provas de operação do primeiro ano (contratos, faturamento, folha, declarações fiscais).</p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução completa e certificada para o inglês de todos os documentos em português (contrato social, notas, cartas, certidões). <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Taxas</strong><br />
+- ☐ Valores conferidos no G-1055 na semana do envio; taxa do I-129 conforme o tamanho do empregador; Asylum Program Fee; taxas adicionais do L (ver tabela); I-907 se premium; I-539 dos dependentes.</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pedido</th>
+<th>Tempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-129 (L-1)</td>
+<td><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></td>
+</tr>
+<tr>
+<td>I-539 (dependentes L-2 dentro dos EUA)</td>
+<td><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span> (Referência informada pela Dri para I-539 de mudança de status, exemplo B-2 → F-1: ~9 meses em 80% dos casos. Conferir se a categoria L-2 tem dado próprio.)</td>
+</tr>
+<tr>
+<td>Visto L-1/L-2 no consulado</td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> <span class="tag fill">PREENCHER: consultar o tempo de espera do consulado competente e registrar a data.</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Processamento premium:</strong> I-129 para L-1: 15 dias úteis. <span class="tag chk">CONFERIR</span> O premium acelera <strong>só a decisão do I-129</strong>; pelo conhecimento do instrutor, não alcança automaticamente o I-539 dos dependentes. <span class="tag chk">CONFERIR</span></li>
+<li><strong>Prática de mercado obrigatória no discurso:</strong> prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-129 (L-1)</td>
+<td>Transferência intracompanhia</td>
+<td>US$ 1.385 (pequeno empregador/sem fins lucrativos: US$ 695)</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>Asylum Program Fee</td>
+<td>Cobrada com o I-129</td>
+<td>US$ 600 (até 25 funcionários: US$ 300; sem fins lucrativos: US$ 0)</td>
+<td>Paga pelo empregador peticionário</td>
+</tr>
+<tr>
+<td>Taxa de prevenção e detecção de fraude (L)</td>
+<td>Petições iniciais de L-1 <span class="tag chk">CONFERIR em quais outras situações se aplica</span></td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>Taxa adicional para certos empregadores</td>
+<td>Empregadores com 50 ou mais funcionários e mais da metade em H-1B ou L <span class="tag chk">CONFERIR</span></td>
+<td><span class="tag fill">PREENCHER valor atual no G-1055</span></td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-907</td>
+<td>Processamento premium do I-129</td>
+<td>US$ 2.805</td>
+<td>Valores de 26/02/2024. Pode ter havido reajuste por inflação em 2026 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-539</td>
+<td>Mudança ou extensão de status dos dependentes L-2</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Cartão de autorização de trabalho (opcional para o cônjuge L-2)</td>
+<td>US$ 520 (papel) / US$ 470 (online)</td>
+<td>Só se o cônjuge quiser o cartão <span class="tag chk">CONFERIR NO PM</span></td>
+</tr>
+<tr>
+<td>Taxas consulares</td>
+<td>Visto L no consulado</td>
+<td><span class="tag fill">PREENCHER: valor atual no site do Departamento de Estado</span></td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> relação societária mal documentada ou contraditória; falta de prova de que a empresa no exterior continua fazendo negócios; descrição de cargo genérica, sem funções e percentuais; organograma sem folha de pagamento correspondente; L-1B sem demonstrar por que o conhecimento é diferente do comum; escritório novo sem contrato de locação adequado ou sem prova do investimento.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> beneficiário que faz principalmente trabalho operacional; empresa nos EUA sem operação real; ano de trabalho no exterior não comprovado; perda da relação qualificada (venda, fechamento, mudança de participação); extensão de escritório novo sem crescimento; inconsistências ou fraude.</li>
+<li><strong>Consequências de uma negativa:</strong> perda das taxas e, muitas vezes, de parte do investimento; o beneficiário e os dependentes L-2 podem ficar sem status, acumular presença ilegal e receber um NTA, situação que o memorando do USCIS de 2025 sobre NTA ampliou <span class="tag chk">CONFERIR: a fonte é um memorando, não o PM</span>; a negativa fica no histórico e pesa em pedidos futuros (inclusive de green card); fraude ou declaração falsa pode gerar inadmissibilidade. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> definição da estrutura societária e dos percentuais; empresa familiar ou muito pequena no exterior; beneficiário dono ou sócio relevante; escritório novo e sua extensão; L-1B trabalhando no local de cliente; status atual perto de vencer; histórico de overstay; fechamento ou venda da empresa no Brasil; planos de green card (EB-1C).</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"O L-1 exige uma empresa no exterior operando de verdade e uma relação qualificada com a empresa nos EUA."</td>
+<td>"Basta abrir uma LLC nos EUA."</td>
+</tr>
+<tr>
+<td>"No escritório novo, a primeira aprovação costuma ser curta, e a extensão exige prova de crescimento real."</td>
+<td>"Você ganha três anos de cara."</td>
+</tr>
+<tr>
+<td>"O cargo é avaliado pelas funções reais, não pelo título."</td>
+<td>"Coloca CEO no cartão que resolve."</td>
+</tr>
+<tr>
+<td>"O cônjuge L-2 pode ter autorização de trabalho pelo status; vamos confirmar a regra atual. Os filhos podem estudar, mas não trabalhar."</td>
+<td>"Toda a família vai poder trabalhar."</td>
+</tr>
+<tr>
+<td>"O prazo é uma estimativa e pode haver RFE."</td>
+<td>"Aprovação garantida." / "Seu caso é fácil."</td>
+</tr>
+<tr>
+<td>"Um green card no futuro pode ser avaliado pelo advogado."</td>
+<td>"O L-1 vira green card automaticamente."</td>
+</tr>
+<tr>
+<td>"A estrutura da empresa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</td>
+<td>"A gente monta a empresa do jeito que for mais barato."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Cruzar os documentos societários dos dois lados: nomes dos sócios, percentuais, datas e alterações precisam bater.</li>
+<li>Comprovar que a empresa no exterior opera de forma contínua e continuará operando durante a permanência do beneficiário.</li>
+<li>Montar a contagem do ano de trabalho fora dos EUA: datas de início e fim, viagens aos EUA no período (excluir esse tempo da contagem).</li>
+<li>Conferir organograma x folha de pagamento x descrições de cargo: nomes, cargos e salários devem ser os mesmos em todos os documentos.</li>
+<li>Descrições de cargo com funções concretas e percentual de tempo, evitando termos genéricos. <span class="tag mk">PRÁTICA DE MERCADO</span></li>
+<li>Escritório novo: contrato de locação assinado e adequado à atividade; prova da transferência e do uso do investimento.</li>
+<li>Escritório novo aprovado: abrir no controle do caso a data de vencimento e começar logo a reunir provas de operação para a extensão.</li>
+<li>L-2: conferir a anotação do I-94 do cônjuge e registrar a data de vencimento do status da família.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais são as quatro formas de relação qualificada entre as empresas no L-1? <strong>Resposta:</strong> matriz, filial, subsidiária e afiliada, desde que ambas estejam fazendo negócios de forma regular, sistemática e contínua.</li>
+<li>Qual é o requisito de tempo de trabalho fora dos EUA? <strong>Resposta:</strong> pelo menos 1 ano contínuo, em tempo integral, para a empresa qualificada fora dos EUA, nos 3 anos anteriores ao pedido, em função executiva, gerencial ou de conhecimento especializado <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>Qual é a diferença entre L-1A e L-1B e o limite total de cada um? <strong>Resposta:</strong> L-1A é para executivo ou gerente (máximo de 7 anos); L-1B é para conhecimento especializado (máximo de 5 anos) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>O que muda no escritório novo? <strong>Resposta:</strong> é preciso provar espaço físico garantido e, no L-1A, capacidade de sustentar função executiva ou gerencial em até 1 ano; a aprovação inicial é, em regra, de até 1 ano, e a extensão exige prova de operação real <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>O cliente diz que será "CEO" da empresa nos EUA, mas vai vender, atender e fazer a contabilidade sozinho. Isso é L-1A? <strong>Resposta:</strong> em regra, não: quem faz principalmente trabalho operacional não exerce função executiva ou gerencial. O comercial não promete nada e leva o caso ao advogado <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Letra da parte do Vol. 2 que trata do L (pelo conhecimento do instrutor, Parte L), capítulos e se todos estão publicados.</li>
+<li>☐ Definições de matriz, filial, subsidiária e afiliada, incluindo participação de 50% e controle de fato.</li>
+<li>☐ Conceito de "fazer negócios" e exigência nos EUA e em pelo menos um outro país.</li>
+<li>☐ Um ano contínuo nos 3 anos anteriores; efeito de viagens aos EUA.</li>
+<li>☐ Definições de executivo e gerente (INA 101(a)(44)); gerente de função essencial; supervisão de não profissionais.</li>
+<li>☐ Definição e análise de conhecimento especializado.</li>
+<li>☐ Beneficiário dono ou sócio relevante: provas exigidas.</li>
+<li>☐ Escritório novo: requisitos, prazo inicial e exigências da extensão.</li>
+<li>☐ Durações (inicial, extensões, máximos de 7 e 5 anos).</li>
+<li>☐ Restrições ao L-1B no local de cliente.</li>
+<li>☐ Dupla intenção no L-1.</li>
+<li>☐ Política atual de autorização de trabalho do cônjuge L-2 (I-94 anotado) e em qual volume do PM ela está.</li>
+<li>☐ Taxa de prevenção de fraude e taxa adicional para empregadores com muitos funcionários em H-1B/L (G-1055).</li>
+<li>☐ <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> Petição coletiva (blanket L) e etapa consular.</li>
+<li>☐ <span class="tag chk">CONFERIR: memorando, não PM</span> Memorando do USCIS de 2025 sobre NTA.</li>
+<li>☐ Valores das taxas no G-1055 e prazo do premium para L-1.</li>
+</ul></article>
+<nav class="pager"><a href="video-6.2-o1-habilidade-extraordinaria.html"><small>← Anterior · 6.2</small>O-1 (O-1A e O-1B): habilidade ou realização extraordinária</a><a class="next" href="video-6.4-e2-investidor-por-tratado.html"><small>Próximo · 6.4 →</small>E-2: investidor por tratado</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

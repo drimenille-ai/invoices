@@ -1,0 +1,115 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trilha 8 Fora do escopo do PM e referrals</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead"><h1 class="disp">Trilha 8 · Fora do escopo do PM e referrals</h1>
+<div class="chips"><span class="chip">3 vídeos</span><span class="chip">40 min no total</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h2>Vídeos</h2><ol style="list-style:none;padding:0"><li><a href="../v/video-8.1-servicos-fora-do-pm.html"><b>8.1</b> Serviços de suporte fora do Policy Manual</a> · 14 min</li><li><a href="../v/video-8.2-lawyer-referral-casos-imigratorios.html"><b>8.2</b> Lawyer Referral: casos imigratórios (deportação, asilo e SIJS)</a> · 13 min</li><li><a href="../v/video-8.3-lawyer-referral-nao-imigratorios-codigo-do-comercial.html"><b>8.3</b> Lawyer Referral: casos não imigratórios e o Código do Comercial</a> · 13 min</li></ol><h1>Trilha 8 — Serviços fora do escopo do Policy Manual: triagem comercial e encaminhamento</h1>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Apresentação do(a) instrutor(a)</h2>
+<p>Olá! Sou o(a) Instrutor(a) da Trilha 8, a trilha que fecha o treinamento. Aqui eu cuido dos pedidos que chegam todos os dias ao comercial, mas que <strong>não estão no Policy Manual (PM)</strong>: vistos no consulado, visto canadense, passaporte, imposto de renda e ITIN, abertura de empresas, divórcio, além dos casos que vão para o <strong>Lawyer Referral</strong>, o nosso serviço de encaminhamento a advogados (deportação, asilo, SIJS e casos não imigratórios, como acidentes e multas de trânsito). Por decisão da Dri, esta trilha <strong>não ensina as regras desses serviços</strong>: nada de requisitos, prazos legais, valores ou procedimentos de outros órgãos. Ela ensina a reconhecer qual órgão cuida do assunto, onde o PM toca o tema, que perguntas fazer na triagem, quando levar ao advogado, o que nunca prometer e como passar o caso para a equipe responsável ou para o advogado parceiro. A Total Help presta suporte imigratório e encaminha a advogados; <strong>não é escritório de advocacia e não dá aconselhamento jurídico</strong>.</p>
+<h2>Vídeos</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Vídeo</th>
+<th>Arquivo</th>
+<th>Duração</th>
+<th>Resumo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>8.1 — Serviços de suporte fora do PM</strong></td>
+<td><code>video-8.1-servicos-fora-do-pm.md</code></td>
+<td>~14 min (~1.760 palavras)</td>
+<td>Visto de turista e renovação, visto de estudante (etapa consular), visto canadense, passaporte, serviços consulares, imposto de renda e ITIN, abertura de empresas e divórcio: qual órgão cuida de cada um e por que está fora do PM. Mostra onde o PM toca cada tema (visto x status, viagem com pedido pendente, I-864, N-400, E-2/L-1, efeitos do divórcio) e os sinais de alerta.</td>
+</tr>
+<tr>
+<td><strong>8.2 — Lawyer Referral: casos imigratórios</strong></td>
+<td><code>video-8.2-lawyer-referral-casos-imigratorios.md</code></td>
+<td>~13 min (~1.610 palavras)</td>
+<td>Deportação (EOIR e ICE), asilo (afirmativo no USCIS, defensivo no tribunal) e SIJS (tribunal estadual + USCIS), com os pontos de contato com o PM e a política de NTA de 2025. Ensina os quatro sinais de urgência (audiência, detenção, ordem de deportação, prazos) e a escala ao advogado no mesmo dia.</td>
+</tr>
+<tr>
+<td><strong>8.3 — Lawyer Referral: casos não imigratórios e o Código do Comercial</strong></td>
+<td><code>video-8.3-lawyer-referral-nao-imigratorios-codigo-do-comercial.md</code></td>
+<td>~13 min (~1.600 palavras)</td>
+<td>Acidente de automóvel, mordida de cachorro, queda, acidente de trabalho e multa de trânsito (leis estaduais), a ficha de triagem em 7 blocos e o ponto de contato com o PM (bom caráter moral na naturalização). Fecha com o Código do Comercial, válido para todas as trilhas.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contagem de palavras feita com <code>wc -w</code> sobre as linhas de narração (<strong>Fala</strong>), sem os rótulos entre colchetes, a cerca de 130 palavras por minuto.</p>
+<h2>Base no Policy Manual</h2>
+<p>Os serviços desta trilha <strong>não são tratados no PM</strong>. Os pontos de contato citados são:<br />
+- <strong>Vol. 2 (Não imigrantes):</strong> status B-2 e F-1 dentro dos EUA (Trilha 1); E-2 e L-1 (Trilha 6) [Partes a confirmar].<br />
+- <strong>Vol. 6 (Imigrantes):</strong> Parte J, SIJS (Trilha 3) <span class="tag chk">CONFERIR NO PM</span>; residentes condicionais por casamento e efeitos do divórcio (Trilhas 4 e 7) [Parte a confirmar].<br />
+- <strong>Vol. 7 (Ajuste de status):</strong> Parte A, viagem com I-485 pendente e jurisdição sobre o I-485 de quem está em processo de remoção [capítulos a confirmar]; ajuste de status de asilados [Parte e capítulo a confirmar].<br />
+- <strong>Vol. 12 (Cidadania e naturalização):</strong> Parte D, residência contínua; Parte F, bom caráter moral (obrigações fiscais, infrações de trânsito, DUI, mandados pendentes) (Trilha 7) [capítulos a confirmar].<br />
+- <strong>Declaração de sustento (I-864):</strong> provas fiscais do patrocinador (Trilha 4) [Volume e Parte a confirmar].<br />
+- <strong>Fontes diferentes do PM</strong>, sempre rotuladas: Departamento de Estado, governo do Canadá (IRCC), autoridades brasileiras, IRS, estados, tribunais estaduais, EOIR, ICE, lei de imigração (INA) e memorandos de política do USCIS de 2025 <span class="tag chk">CONFERIR</span>.</p>
+<h2>O que cada vídeo traz (adaptação do modelo do guia)</h2>
+<p>No lugar dos critérios de elegibilidade, cada vídeo traz: o <strong>mapa</strong> "Órgão responsável / Por que está fora do PM / Onde o PM toca / Perguntas de triagem / Escalar quando", o <strong>checklist de triagem</strong> (no 8.3, a <strong>ficha de triagem</strong> em 7 blocos), tempo de processamento e taxas apenas quando o caso vira pedido ao USCIS (com o lembrete obrigatório), riscos e sinais de alerta, a tabela <strong>Diga / Não diga</strong>, pontos de atenção para o prep work, quiz de 5 perguntas e pontos a conferir. Custos e prazos de outros órgãos aparecem sempre como <strong><span class="tag src">FONTE DIFERENTE DO PM: consultar o órgão</span></strong>.</p>
+<h2>Código do Comercial (vale para todas as trilhas)</h2>
+<ol>
+<li><strong>Não prometer aprovação nem prazo.</strong> RFE, NOID e negativa existem; prazo é estimativa.</li>
+<li><strong>Sempre o lembrete de taxas.</strong> Os valores podem ser alterados sem aviso prévio; confirmar no G-1055 (USCIS) ou no órgão responsável antes de qualquer pagamento.</li>
+<li><strong>Separar regra oficial de prática de mercado.</strong> <span class="tag pm">REGRA OFICIAL – PM</span> não é a mesma coisa que <span class="tag mk">PRÁTICA DE MERCADO</span>.</li>
+<li><strong>Usar "vou levar ao advogado".</strong> "Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</li>
+</ol>
+<h2>Pendências para a coordenação</h2>
+<ul>
+<li><span class="tag fill">PREENCHER</span> prazos internos de encaminhamento (urgência alta e normal) e o canal oficial de envio ao advogado parceiro.</li>
+<li>Validar todos os itens <span class="tag chk">CONFERIR NO PM</span> e <span class="tag chk">CONFERIR</span> listados ao final de cada vídeo, em especial os memorandos de 2025 (NTA e bom caráter moral), que não são o PM.</li>
+</ul></article></main></body></html>

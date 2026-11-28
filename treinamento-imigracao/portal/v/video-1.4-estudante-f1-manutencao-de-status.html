@@ -1,0 +1,252 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>1.4 Estudante F-1: como manter o status depois da aprovação</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-1.html">Trilha 1 · Status de não-imigrante dentro dos EUA</a></div>
+<h1 class="disp">1.4 · Estudante F-1: como manter o status depois da aprovação</h1>
+<div class="chips"><span class="chip">11 min</span><span class="chip">~1445 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 1.4 — Estudante F-1: como manter o status depois da aprovação</h1>
+<p><strong>Trilha:</strong> 1 — Status de Não-Imigrante dentro dos EUA · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 1<br />
+<strong>Duração estimada:</strong> 11 min (~1.450 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 2 (Não-Imigrantes), Parte F (estudantes F) <span class="tag chk">CONFERIR se a parte tem conteúdo publicado e quais capítulos</span>; PM, Vol. 2, Parte A (mudança de status e reinstatement) [capítulo a confirmar]; PM, Vol. 10 (Autorização de trabalho), para o I-765 de OPT [Parte a confirmar] · Base regulatória que o PM aplica: 8 CFR 214.2(f) <span class="tag chk">CONFERIR</span> · Fora do PM: SEVP/ICE (SEVIS, regras do DSO, assinatura de viagem), Departamento de Estado (visto F-1).</p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Explicar o que significa "manter o status" de F-1 e quem acompanha isso (o aluno, o DSO da escola, o SEVP/ICE e o USCIS).</li>
+<li>Conhecer as obrigações principais: curso em tempo integral, I-20 válido, endereço atualizado, transferência e carga reduzida só com autorização.</li>
+<li>Dar uma visão geral do trabalho permitido (on-campus, CPT, OPT, STEM OPT), sem orientar o cliente a trabalhar.</li>
+<li>Reconhecer violações de status, as consequências e o caminho do reinstatement, sempre com o advogado.</li>
+<li>Saber o que o comercial diz, e não diz, ao cliente que acabou de virar estudante.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:00] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá! Este é o último vídeo da Trilha 1. Nos vídeos anteriores, vimos como o turista pede a mudança de status para estudante. Agora vamos falar do que acontece depois da aprovação, porque é aí que muitos clientes se perdem. Ser aprovado como F-1 não é o fim do processo: é o começo de uma rotina de obrigações. O status de estudante dura enquanto a pessoa cumprir as regras. Se ela deixar de cumprir, pode perder o status sem receber nenhuma carta do governo, e só descobrir isso muito tempo depois, quando pedir outro benefício. Por isso, mesmo que a Total Help não acompanhe o dia a dia escolar do cliente, o comercial e o prep work precisam saber o básico, para orientar o cliente a procurar as pessoas certas e para identificar riscos em atendimentos futuros."<br />
+<strong>Na tela:</strong> Título "F-1 aprovado: e agora?" · "Status = rotina de obrigações" · "Quem acompanha: aluno, DSO, SEVP/ICE, USCIS".</p>
+<h3>[01:00–02:30] Quem é quem: aluno, DSO, SEVP e USCIS</h3>
+<p class="fala"><strong>Fala:</strong> "Primeiro, vamos entender quem é quem. O aluno é o principal responsável pelo próprio status. A escola tem um funcionário chamado DSO, o Designated School Official. Ele emite e atualiza o I-20 e registra tudo no SEVIS, o sistema eletrônico do governo onde fica o histórico do aluno. O SEVP, que é o programa do ICE responsável pelas escolas e estudantes, supervisiona esse sistema. E o USCIS entra quando há um pedido formal: a mudança de status que já vimos, a autorização de trabalho do OPT e o pedido de restabelecimento do status, chamado reinstatement. Muitas das regras do dia a dia do estudante estão no regulamento 8 CFR 214.2(f) e nas orientações do SEVP, não no Policy Manual. <span class="tag chk">CONFERIR NO PM</span> No treinamento, quando uma regra vier do SEVP e não do PM, vamos dizer isso claramente. Na prática, para quase toda dúvida de rotina, a primeira pessoa a procurar é o DSO da escola."<br />
+<strong>Na tela:</strong> Diagrama de 4 blocos: "Aluno (responsável)" → "DSO (I-20 e SEVIS)" → "SEVP/ICE (supervisão)" · "USCIS (pedidos: mudança de status, OPT, reinstatement)". Rodapé: "Dúvida de rotina? Primeiro o DSO".</p>
+<h3>[02:30–04:30] As obrigações principais</h3>
+<p class="fala"><strong>Fala:</strong> "Quais são as obrigações principais? Vamos às cinco mais importantes. Primeira: estudar em tempo integral, o chamado full course of study. A carga mínima depende do tipo de curso. Em cursos de inglês, por exemplo, o regulamento exige uma carga semanal mínima de aulas presenciais, e as aulas online contam de forma limitada. <span class="tag chk">CONFERIR NO PM</span> O número exato de horas ou créditos é confirmado com o DSO, nunca de memória. Segunda: manter o I-20 válido. O I-20 tem uma data de término do programa. Se o aluno precisar de mais tempo, o DSO precisa estender o programa antes dessa data. Depois que ela passa, não há como estender. Terceira: manter o endereço atualizado com a escola em até 10 dias depois da mudança. <span class="tag chk">CONFERIR NO PM</span> Quarta: transferência de escola só com o procedimento correto, liberando o registro no SEVIS, e não simplesmente parando de frequentar uma escola e indo para outra. Quinta: carga reduzida, o reduced course load, só com autorização prévia do DSO e pelos motivos aceitos, como dificuldade acadêmica ou motivo médico. Diminuir as aulas por conta própria é violação de status."<br />
+<strong>Na tela:</strong> Lista numerada: "1. Tempo integral (carga mínima: confirmar com o DSO)" · "2. I-20 válido (estender ANTES do fim)" · "3. Endereço atualizado em até 10 dias <span class="tag chk">CONFERIR</span>" · "4. Transferência pelo SEVIS" · "5. Carga reduzida só com o DSO".</p>
+<h3>[04:30–06:45] Trabalho: o que existe, sem orientar o cliente a trabalhar</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o assunto que todo cliente pergunta: o estudante pode trabalhar? A resposta curta é: só nas formas autorizadas, e nunca por conta própria. Vamos à visão geral. Existe o trabalho dentro da escola, o on-campus, com limite de horas semanais durante o período de aulas. <span class="tag chk">CONFERIR NO PM</span> Existe o CPT, o estágio que faz parte do currículo, autorizado pelo DSO. Existe o OPT, o treinamento prático ligado à área de estudo, que depende de um pedido de autorização de trabalho ao USCIS no formulário I-765. E existe a extensão do OPT para áreas de ciência, tecnologia, engenharia e matemática, o STEM OPT, que também depende de I-765 e tem exigências para o empregador. Atenção a um ponto muito importante para o nosso público: pelo regulamento, quem faz apenas curso de inglês, em regra, não tem direito a CPT nem a OPT. <span class="tag chk">CONFERIR NO PM</span> Muitos clientes brasileiros fazem justamente a mudança de status para um curso de inglês. Então o comercial nunca pode dizer que 'estudante pode trabalhar'. Trabalho sem autorização é uma das violações mais graves e pode afetar todo o futuro imigratório da pessoa, inclusive um green card. Qualquer pergunta sobre trabalho vai para o DSO e, se envolver risco, para o advogado."<br />
+<strong>Na tela:</strong> Tabela: "On-campus (limite de horas) · CPT (DSO, parte do currículo) · OPT (I-765 ao USCIS) · STEM OPT (I-765 + empregador com exigências)". Em destaque: "Curso só de inglês: em regra, SEM CPT e SEM OPT <span class="tag chk">CONFERIR</span>" · "Trabalho sem autorização = violação grave".</p>
+<h3>[06:45–08:00] Dependentes F-2</h3>
+<p class="fala"><strong>Fala:</strong> "E a família? O cônjuge e os filhos menores de 21 anos do estudante podem ter o status F-2. O F-2 não pode trabalhar em nenhuma hipótese. Quanto ao estudo, os filhos podem frequentar a escola regular, do ensino fundamental ao médio. Já o cônjuge F-2 só pode estudar de forma limitada, em meio período ou em cursos recreativos. Se o cônjuge quiser estudar em tempo integral, precisa da própria mudança de status para F-1. <span class="tag chk">CONFERIR NO PM</span> O status do dependente depende do status do estudante principal. Se o principal perder o status, a família também perde. Esse é um ponto que o comercial deve explicar com cuidado quando a família inteira está no processo."<br />
+<strong>Na tela:</strong> "F-2: cônjuge e filhos menores de 21" · "F-2 NÃO trabalha" · "Filhos: escola regular OK" · "Cônjuge: estudo limitado; tempo integral = virar F-1 <span class="tag chk">CONFERIR</span>" · "Status do F-2 depende do F-1".</p>
+<h3>[08:00–09:15] Fim do curso, período de graça e viagens</h3>
+<p class="fala"><strong>Fala:</strong> "O que acontece quando o curso termina? Depois de concluir o programa, ou o OPT, o estudante tem um período de graça para se preparar e sair do país, mudar de status, se transferir ou começar outro programa. Esse período é de 60 dias quando o aluno cumpriu as regras. Se ele sair do curso com autorização do DSO, o período é menor. Se ele violar o status, não há período de graça. <span class="tag chk">CONFERIR NO PM</span> Sobre viagens: o visto F-1 no passaporte serve para entrar nos Estados Unidos. Ele pode vencer enquanto a pessoa está aqui, sem problema, desde que ela mantenha o status. Mas, se viajar, vai precisar de visto válido para voltar, e esse é um assunto do consulado, fora do PM. Para viajar, o aluno precisa também da assinatura de viagem do DSO no I-20. Antes de qualquer viagem, o cliente conversa com o DSO e, se houver qualquer histórico de problema, com o advogado."<br />
+<strong>Na tela:</strong> Linha do tempo: "Fim do programa ou do OPT" → "Período de graça: 60 dias (regular) · menor (saída autorizada) · zero (violação) <span class="tag chk">CONFERIR</span>". Bloco: "Visto vencido nos EUA ≠ status vencido" · "Viajar: visto válido + assinatura do DSO <span class="tag src">FONTE DIFERENTE DO PM</span>".</p>
+<h3>[09:15–11:00] Violação de status e reinstatement</h3>
+<p class="fala"><strong>Fala:</strong> "E se o estudante violar o status? Alguns exemplos comuns: parar de frequentar as aulas, reduzir a carga sem autorização, trabalhar sem autorização, deixar o I-20 vencer, não fazer a transferência corretamente. Quando isso acontece, o registro no SEVIS pode ser encerrado. Existe um caminho para pedir ao USCIS que restabeleça o status: o reinstatement, feito no formulário I-539, com um novo I-20 emitido pelo DSO recomendando o pedido. Pelo regulamento, em regra, o pedido deve ser feito dentro de cinco meses da violação, e o aluno precisa mostrar que a violação aconteceu por circunstâncias fora do seu controle, que não trabalhou sem autorização e que não tem violações repetidas. <span class="tag chk">CONFERIR NO PM</span> Atenção: enquanto o pedido está pendente, a pessoa não está em status, e uma negativa não tem recurso. Existe também o caminho de sair do país e voltar com um novo I-20, que depende do consulado e tem os próprios riscos. A escolha entre esses caminhos é sempre do advogado. Também é preciso saber que houve mudanças recentes nessa área: em 2025, por exemplo, ocorreram encerramentos de registros no SEVIS por iniciativa do governo, e o DHS propôs mudar a forma de admissão dos estudantes, que hoje é pelo tempo do curso, a chamada duration of status. <span class="tag chk">CONFERIR: fonte diferente do PM, proposta de regra do DHS e ações do ICE</span> Por isso, qualquer caso de violação é tratado com cuidado redobrado."<br />
+<strong>Na tela:</strong> "Violações comuns": faltar às aulas · carga reduzida sem autorização · trabalho não autorizado · I-20 vencido · transferência errada. Bloco: "Reinstatement = I-539 + novo I-20 do DSO · em regra até 5 meses <span class="tag chk">CONFERIR</span>" · "Pendente = fora de status" · "Negativa sem recurso". Em vermelho: "<span class="tag adv">LEVAR AO ADVOGADO</span>".</p>
+<h3>[11:00–12:15] O papel do comercial e do prep work</h3>
+<p class="fala"><strong>Fala:</strong> "Como tudo isso aparece no nosso atendimento? De três formas. Primeira: depois que a mudança de status é aprovada, o comercial reforça ao cliente que ele agora tem obrigações e que o DSO é a referência para a rotina. Segunda: quando um cliente que já foi estudante nos procura para outro serviço, como uma extensão, um green card ou uma naturalização no futuro, o histórico de estudante precisa ser levantado. Perguntas simples ajudam: você estudou em tempo integral? Trocou de escola? Trabalhou enquanto era estudante? Seu registro foi encerrado em algum momento? Qualquer resposta preocupante vai para o advogado antes de seguir. Terceira: o comercial nunca orienta o cliente a trabalhar, reduzir aulas, trocar de escola ou viajar. Ele explica que existem regras e indica o caminho correto. Lembrando sempre: prazos de pedidos como o OPT e o reinstatement são consultados no site oficial do USCIS, e as taxas podem mudar sem aviso prévio."<br />
+<strong>Na tela:</strong> "1. Pós-aprovação: obrigações + DSO" · "2. Novo serviço: levantar o histórico de estudante" · "3. Nunca orientar trabalho, redução, troca de escola ou viagem" · Rodapé: "Prazo: site oficial do USCIS · Taxas podem mudar sem aviso".</p>
+<h3>[12:15–13:00] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Para fechar a Trilha 1, guarde isto: ser aprovado como F-1 é o começo de uma rotina. O aluno estuda em tempo integral, mantém o I-20 válido e o endereço atualizado, só trabalha quando há autorização e procura o DSO antes de qualquer mudança. Quem faz só curso de inglês, em regra, não tem CPT nem OPT. Violação de status tem caminho, mas um caminho delicado, e sempre passa pelo advogado. E o nosso papel é informar com clareza, sem prometer e sem orientar o cliente a correr riscos. Obrigado e até a próxima trilha!"<br />
+<strong>Na tela:</strong> Resumo: "Tempo integral + I-20 válido + endereço" · "Trabalho só autorizado (inglês: em regra, sem CPT/OPT)" · "Antes de mudar algo: DSO" · "Violação: advogado" · "Não prometer, não orientar riscos".</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios para manter o status F-1</h3>
+<ul>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Matrícula e frequência em tempo integral (full course of study) em escola certificada pelo SEVP. A carga mínima varia por tipo de curso. <span class="tag chk">CONFERIR NO PM e no 8 CFR 214.2(f)</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> I-20 válido; extensão do programa feita pelo DSO <strong>antes</strong> da data de término. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Comunicação de mudança de endereço à escola no prazo do regulamento (10 dias). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Transferência pelo procedimento do SEVIS, com início na nova escola dentro do prazo do regulamento. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Carga reduzida (reduced course load) só com autorização prévia do DSO, pelos motivos aceitos (dificuldade acadêmica, motivo médico) e com os limites do regulamento. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Trabalho só nas formas autorizadas: on-campus, CPT (DSO), OPT e STEM OPT (I-765 ao USCIS), dificuldade econômica grave (I-765). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Alunos só de curso de inglês, em regra, não são elegíveis a treinamento prático (CPT/OPT). <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag pm">REGRA OFICIAL – PM</span> Período de graça: 60 dias após concluir o programa ou o OPT; menor em saída autorizada; nenhum em caso de violação. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><span class="tag src">FONTE DIFERENTE DO PM: SEVP/ICE</span> Assinatura de viagem no I-20 e regras de ausência prolongada dos EUA.</li>
+<li><span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span> Visto F-1 para reentrada.</li>
+</ul>
+<h3>Checklist de documentos (acompanhamento e pedidos ao USCIS)</h3>
+<p><strong>Para o cliente guardar (pós-aprovação):</strong><br />
+- ☐ I-797 de aprovação da mudança de status (original guardado, cópia digital).<br />
+- ☐ I-20 atual, assinado pelo DSO e pelo aluno, e todos os I-20 anteriores (o histórico importa em pedidos futuros).<br />
+- ☐ Recibo do SEVIS I-901.<br />
+- ☐ Comprovantes de matrícula e de frequência por período (transcripts, declarações da escola).<br />
+- ☐ Comprovantes financeiros atualizados.<br />
+- ☐ I-94 atualizado (consultar o site da CBP após a aprovação ou após cada entrada).<br />
+- ☐ Documentos dos dependentes F-2 (I-20 próprio, I-94, certidão de casamento ou nascimento com tradução).</p>
+<p><strong>Se houver pedido de OPT ou STEM OPT (I-765), montado com orientação do DSO:</strong><br />
+- ☐ I-765 com a categoria correta <span class="tag chk">CONFERIR com o DSO e o PM</span>.<br />
+- ☐ I-20 com a recomendação do DSO para o OPT.<br />
+- ☐ Cópias de autorizações anteriores (EAD, CPT), passaporte, I-94, fotos.<br />
+- ☐ Taxa do I-765 (e, se pedido, I-907 premium).<br />
+- ☐ Atenção à janela de envio do regulamento. <span class="tag chk">CONFERIR NO PM</span></p>
+<p><strong>Se houver reinstatement (I-539), SÓ com o advogado:</strong><br />
+- ☐ I-539 + taxa.<br />
+- ☐ Novo I-20 do DSO recomendando o reinstatement.<br />
+- ☐ Declaração explicando a violação e as circunstâncias fora do controle do aluno.<br />
+- ☐ Provas das circunstâncias (laudos médicos, documentos da escola etc., com tradução certificada se não estiverem em inglês).<br />
+- ☐ Provas financeiras, matrícula e frequência atuais.</p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span><br />
+- I-765 (OPT e STEM OPT): <span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span><br />
+- I-539 (reinstatement de F-1): <span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span><br />
+- Processamento premium: disponível para alguns I-765 de estudantes (OPT e STEM OPT) <span class="tag chk">CONFERIR prazo e elegibilidade</span>. O premium acelera só a decisão daquele formulário.<br />
+- <span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é estimativa, não promessa. Um RFE alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule); SEVIS: ICE/SEVP – DHS</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pedido</th>
+<th>Formulário</th>
+<th>Valor de referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPT / STEM OPT</td>
+<td>I-765</td>
+<td>US$ 520 (papel) / US$ 470 (online)</td>
+</tr>
+<tr>
+<td>Premium do OPT / STEM OPT</td>
+<td>I-907</td>
+<td>US$ 1.685 (valor de 26/02/2024; pode ter sido reajustado <span class="tag chk">CONFERIR</span>)</td>
+</tr>
+<tr>
+<td>Reinstatement</td>
+<td>I-539</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+</tr>
+<tr>
+<td>SEVIS (F-1)</td>
+<td>I-901</td>
+<td>US$ 350, pago na mudança de status; se um novo pagamento for exigido em um I-20 inicial novo <span class="tag chk">CONFERIR com o SEVP</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>Violações silenciosas:</strong> o aluno perde o status sem receber nenhuma carta e só descobre quando pede outro benefício (extensão, green card, naturalização).</li>
+<li><strong>Curso de inglês e trabalho:</strong> cliente que acredita poder fazer OPT ou CPT em curso só de inglês. Em regra, não pode. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Online demais:</strong> carga com aulas online acima do limite aceito. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>I-20 vencido:</strong> extensão pedida ao DSO depois da data de término.</li>
+<li><strong>Transferência malfeita:</strong> aluno que para de frequentar e se matricula em outra escola sem liberar o registro.</li>
+<li><strong>Registro encerrado no SEVIS</strong> (inclusive por ação do governo, como ocorreu em 2025 <span class="tag chk">CONFERIR</span>): é preciso o advogado imediatamente.</li>
+<li><strong>Negativa de reinstatement:</strong> não há recurso; a pessoa fica sem status e pode receber NTA (memorando de NTA de 2025, fonte diferente do PM <span class="tag chk">CONFERIR</span>).</li>
+<li><strong>Mudanças em discussão:</strong> proposta do DHS de substituir a admissão por "duration of status" por prazos fixos. <span class="tag chk">CONFERIR: proposta ou regra final, e data</span></li>
+<li><strong><span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> qualquer violação, registro encerrado, trabalho sem autorização, plano de viagem com histórico de problema, pedido de reinstatement, mudança para outro status.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Agora que você é estudante, a sua referência para a rotina é o DSO da escola."</td>
+<td>"Agora está tudo resolvido, pode relaxar."</td>
+</tr>
+<tr>
+<td>"Trabalho só existe nas formas autorizadas. Antes de qualquer coisa, fale com o DSO."</td>
+<td>"Estudante pode trabalhar 20 horas, pode sim."</td>
+</tr>
+<tr>
+<td>"Em curso só de inglês, em regra, não há CPT nem OPT. Vou confirmar o seu caso."</td>
+<td>"Depois do inglês você faz o OPT."</td>
+</tr>
+<tr>
+<td>"Se algo saiu do normal (faltas, troca de escola, registro encerrado), vou levar ao advogado."</td>
+<td>"Isso acontece com todo mundo, não dá nada."</td>
+</tr>
+<tr>
+<td>"Os prazos e as taxas são confirmados no site oficial no dia, e as taxas podem mudar sem aviso."</td>
+<td>"O OPT sai em X meses e custa tanto, fechado."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li>Em qualquer serviço novo para ex-estudante, pedir <strong>todos os I-20</strong> e o histórico escolar: lacunas entre programas e transferências aparecem nesses documentos.</li>
+<li>Conferir o <strong>I-94</strong> atual no site da CBP depois de cada entrada ou aprovação; a classe e a anotação "D/S" devem estar corretas.</li>
+<li>No I-765 de OPT, a <strong>categoria</strong> e a <strong>janela de envio</strong> são as causas mais comuns de problema. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>Documentos em português (laudos, declarações) sempre com <strong>tradução certificada</strong> (ver vídeo 7.4).</li>
+<li>Nunca montar um reinstatement sem o parecer do advogado e sem o novo I-20 do DSO.</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quem é a primeira pessoa a procurar para dúvidas de rotina do estudante F-1? <strong>Resposta:</strong> O DSO (Designated School Official) da escola.</li>
+<li>O estudante pode estender o I-20 depois da data de término do programa? <strong>Resposta:</strong> Não. A extensão precisa ser feita pelo DSO antes da data de término.</li>
+<li>Um cliente que fez a mudança de status para um curso só de inglês pode fazer OPT? <strong>Resposta:</strong> Em regra, não. Alunos só de curso de inglês não são elegíveis a treinamento prático. <span class="tag chk">CONFERIR NO PM</span></li>
+<li>O cônjuge F-2 pode trabalhar? <strong>Resposta:</strong> Não, em nenhuma hipótese.</li>
+<li>O que é o reinstatement e quem decide se o cliente deve pedir? <strong>Resposta:</strong> É o pedido ao USCIS (I-539) para restabelecer o status de F-1 depois de uma violação. A decisão de pedir, ou de seguir outro caminho, é do advogado.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Se o PM, Vol. 2, Parte F, tem conteúdo publicado sobre manutenção de status F-1 e quais capítulos.</li>
+<li>☐ Carga mínima por tipo de curso (inclusive cursos de inglês) e limite de aulas online.</li>
+<li>☐ Prazo para comunicar mudança de endereço (10 dias) e se o AR-11 também é exigido do F-1.</li>
+<li>☐ Regras de transferência (prazo para iniciar na nova escola) e de carga reduzida (motivos e limites).</li>
+<li>☐ Limite de horas do trabalho on-campus; regras do CPT; janela de envio e categorias do I-765 de OPT e STEM OPT; inelegibilidade de alunos só de inglês.</li>
+<li>☐ Período de graça (60 dias; saída autorizada; violação).</li>
+<li>☐ Reinstatement: prazo de 5 meses, requisitos e efeito de pedido pendente.</li>
+<li>☐ Contagem de presença ilegal para quem foi admitido por "duration of status". <span class="tag chk">CONFERIR NO PM</span></li>
+<li>☐ Fora do PM: proposta do DHS de 2025 sobre o fim do "duration of status"; encerramentos de registros SEVIS em 2025; assinatura de viagem e ausência prolongada (SEVP); visto F-1 (Departamento de Estado).</li>
+<li>☐ Valores no G-1055 (I-765, I-539, I-907) e da SEVIS no SEVP/ICE.</li>
+</ul></article>
+<nav class="pager"><a href="video-1.3-mudanca-status-turista-para-estudante-f1.html"><small>← Anterior · 1.3</small>Mudança de status de turista para estudante (B-1/B-2 → F-1): I-539, I-20 e SEVIS</a><a class="next" href="video-2.1-visto-t-elegibilidade.html"><small>Próximo · 2.1 →</small>Visto T: elegibilidade e provas</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

@@ -1,0 +1,378 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>8.1 Serviços de suporte fora do Policy Manual</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-8.html">Trilha 8 · Fora do escopo do PM e referrals</a></div>
+<h1 class="disp">8.1 · Serviços de suporte fora do Policy Manual</h1>
+<div class="chips"><span class="chip">14 min</span><span class="chip">~1877 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 8.1 — Serviços de suporte fora do Policy Manual</h1>
+<p><strong>Trilha:</strong> 8 — Serviços fora do escopo do Policy Manual: triagem comercial e encaminhamento · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 8<br />
+<strong>Duração estimada:</strong> 14 min (~1.760 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> os serviços deste vídeo <strong>não são tratados no PM</strong> (decisão da Dri). Pontos de contato com o PM: Vol. 2 (status B-2 e F-1 dentro dos EUA; E-2; L-1) [Partes a confirmar]; Vol. 7, Parte A (viagem com I-485 pendente) [capítulo a confirmar]; Vol. 12, Parte D (residência contínua) e Parte F (bom caráter moral) [capítulos a confirmar]; declaração de sustento I-864 [Volume e Parte a confirmar]; casamento e divórcio nos Vols. 6 e 12 [Partes a confirmar].</p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+<p><strong>Nota da Trilha 8:</strong> por decisão da Dri, os serviços desta trilha não são tratados no PM. Por isso, este vídeo <strong>não ensina regras de outros órgãos</strong> (requisitos, prazos legais, valores ou procedimentos). Ele ensina: qual órgão cuida do assunto, onde o PM toca o tema, as perguntas de triagem, os sinais de alerta, o que nunca prometer e a passagem do caso (handoff).</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Identificar qual órgão cuida de cada serviço (consulado, governo do Canadá, autoridades brasileiras, IRS, estado, tribunal de família) e explicar por que ele está fora do PM.</li>
+<li>Diferenciar <strong>visto</strong> (documento de entrada, consular) de <strong>status</strong> (condição dentro dos EUA, USCIS e PM).</li>
+<li>Reconhecer onde o PM toca cada tema (viagem com pedido pendente, I-864, N-400, E-2/L-1, casamento e divórcio).</li>
+<li>Aplicar as perguntas de triagem e os sinais de alerta que levam o caso ao advogado.</li>
+<li>Fazer a passagem do caso sem prometer prazo, valor de outro órgão ou resultado.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:10] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá, seja bem-vindo à Trilha 8, a última do nosso treinamento. Até aqui, todas as trilhas tiveram uma base comum: o Policy Manual do USCIS, que a gente chama de PM. Agora vamos falar de um grupo de serviços que o cliente pede todos os dias, mas que não estão no PM: visto de turista no consulado, visto canadense, passaporte, imposto de renda, abertura de empresa e divórcio. Por decisão da Dri, esta trilha não ensina as regras desses serviços. Nada de requisitos, prazos legais ou valores de outros órgãos. Ela ensina quatro coisas: qual órgão cuida do assunto, onde o PM encosta no tema, que perguntas fazer na triagem e quando passar o caso para a equipe responsável ou para o advogado parceiro. E vale repetir: a Total Help presta suporte imigratório e encaminha clientes a advogados. Nós não somos escritório de advocacia e não damos aconselhamento jurídico."<br />
+<strong>Na tela:</strong> "Trilha 8 · Vídeo 8.1 — Serviços fora do Policy Manual". Quatro ícones: Qual órgão? · Onde o PM toca? · Perguntas de triagem · Para quem passar?</p>
+<h3>[01:10–02:50] O que é "fora do PM" e a diferença entre visto e status</h3>
+<p class="fala"><strong>Fala:</strong> "Primeiro, o conceito. O Policy Manual é o manual de políticas do USCIS, o Serviço de Cidadania e Imigração dos Estados Unidos. Ele orienta como o USCIS decide os pedidos que chegam a ele: extensões, mudanças de status, green card, naturalização. Tudo o que é decidido por outro órgão fica fora do PM. O visto que vai colado no passaporte é emitido pelo Departamento de Estado, nos consulados e embaixadas. O passaporte brasileiro é das autoridades brasileiras. O imposto é da Receita Federal americana, o IRS. A empresa é registrada no estado. O divórcio é decidido por um tribunal estadual. E o visto canadense é do governo do Canadá. Aqui vale uma distinção que confunde muito cliente: visto e status não são a mesma coisa. O visto é o documento de entrada, emitido pelo consulado. O status é a condição em que a pessoa está dentro dos Estados Unidos, registrada no I-94, o registro de entrada e saída. O visto pode vencer e o status continuar válido, e o contrário também acontece <span class="tag chk">CONFERIR NO PM</span>. Por isso, a primeira pergunta de triagem é sempre: o cliente está fora ou dentro dos Estados Unidos? Se está dentro e quer estender ou mudar o status, isso é USCIS e é PM. Se quer um visto no passaporte, isso é consulado."<br />
+<strong>Na tela:</strong> Diagrama com o PM no centro e os órgãos ao redor: Departamento de Estado (vistos) · Autoridades brasileiras (passaporte BR) · IRS (imposto, ITIN) · Estado (empresas) · Tribunal estadual (divórcio) · Canadá (IRCC). Quadro: <strong>Visto</strong> = documento de entrada (consulado) · <strong>Status</strong> = condição dentro dos EUA (I-94, USCIS).</p>
+<h3>[02:50–04:55] Vistos no consulado: turista, renovação e estudante</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos ao primeiro grupo: vistos no consulado. O visto de turista, o B-1/B-2, e a renovação desse visto são do Departamento de Estado. As regras de entrevista, documentos, agendamento e custos são do consulado e mudam com frequência; em 2025, por exemplo, houve mudanças nas dispensas de entrevista <span class="tag chk">CONFERIR: fonte é o Departamento de Estado, não o PM</span>. Então, quando o cliente perguntar quanto custa ou quanto tempo demora, a resposta é: vou confirmar no site oficial do Departamento de Estado e te retorno. Nunca estime. Agora, atenção: o status de turista dentro dos Estados Unidos é outra história. Extensão de permanência e mudança de status, por exemplo de turista para estudante, são pedidos ao USCIS, no formulário I-539, e estão no PM. Esse tema é da Trilha 1. O visto de estudante segue a mesma lógica. A escola emite o formulário I-20, a taxa SEVIS é paga ao programa que administra o sistema de estudantes, o SEVP, ligado ao ICE, e a entrevista é no consulado. Essa etapa consular está fora do PM. Já a mudança de status para estudante dentro do país está no PM e também é tema da Trilha 1. Sinais de alerta neste grupo: o cliente ficou nos Estados Unidos além da data do I-94, ou seja, fez overstay; já teve visto negado ou cancelado; entrou como turista já com o plano de estudar ou trabalhar; ou tem qualquer problema com a polícia ou com a imigração. Nesses casos, não explique consequências por conta própria. Overstay, por exemplo, pode afetar o visto e gerar barreiras para voltar ao país. Essa análise é do advogado: vou levar ao advogado e retorno com a orientação. <span class="tag adv">LEVAR AO ADVOGADO</span>"<br />
+<strong>Na tela:</strong> Duas colunas. <strong>Fora do PM (consulado):</strong> visto B-1/B-2 · renovação · entrevista do F-1. <strong>No PM (USCIS):</strong> extensão de B-2 (I-539) · mudança de status B-2 → F-1 (ver Trilha 1). Faixa vermelha: overstay · negativa anterior · intenção de estudar/trabalhar ao entrar como turista → <span class="tag adv">LEVAR AO ADVOGADO</span>.</p>
+<h3>[04:55–06:10] Visto canadense e viagens com pedido pendente</h3>
+<p class="fala"><strong>Fala:</strong> "Segundo grupo: o visto canadense. Ele é do governo do Canadá, pelo órgão de imigração canadense, o IRCC <span class="tag src">FONTE DIFERENTE DO PM: governo do Canadá</span>. Nada disso está no PM, e nós não interpretamos regras canadenses. Mas existe um ponto em que o PM toca esse assunto, e é um ponto sério: a viagem. Se o cliente tem um pedido pendente no USCIS, como um ajuste de status para green card, sair dos Estados Unidos sem a autorização de viagem adequada pode ser tratado como abandono do pedido, com exceções <span class="tag chk">CONFERIR NO PM, Vol. 7, Parte A</span>. Quem tem pedido de extensão ou de mudança de status pendente também corre riscos ao viajar <span class="tag chk">CONFERIR NO PM</span>. E quem tem green card e faz viagens longas pode afetar a residência contínua exigida para a naturalização <span class="tag chk">CONFERIR NO PM, Vol. 12, Parte D</span>. Então, a pergunta de triagem é: você tem algum pedido em andamento no USCIS, ou algum processo de imigração? Se a resposta for sim, a viagem para o Canadá, ou para qualquer outro país, vai para o advogado antes de qualquer passo."<br />
+<strong>Na tela:</strong> "Visto canadense = governo do Canadá (IRCC)". Alerta: <strong>Pedido pendente no USCIS + viagem = <span class="tag adv">LEVAR AO ADVOGADO</span></strong>. Três exemplos: I-485 pendente · I-539 pendente · green card + viagem longa.</p>
+<h3>[06:10–07:50] Passaporte e serviços consulares</h3>
+<p class="fala"><strong>Fala:</strong> "Terceiro grupo: passaporte e serviços consulares. O passaporte brasileiro é emitido pelas autoridades brasileiras; aqui nos Estados Unidos, pelos consulados do Brasil. Procurações, registros de nascimento e de casamento e outros atos consulares brasileiros também são de lá. O passaporte americano é do Departamento de Estado, e é só para quem é cidadão americano. Onde o PM toca? O passaporte aparece como prova de identidade e de entrada em vários pedidos ao USCIS. E qualquer documento estrangeiro, como uma certidão brasileira, entregue ao USCIS precisa ir com tradução completa para o inglês e certificação do tradutor (base citada: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span>. Ou seja, o consulado emite o documento, e a nossa equipe de prep work cuida da tradução e da montagem quando o documento vira prova num pedido. Traduções são tema da Trilha 7. Dois alertas importantes. Primeiro: cliente com green card que quer tirar passaporte americano. Green card não é cidadania. O passaporte americano só vem depois da naturalização, e a naturalização é PM, Volume 12. Segundo: se o cliente conta que já se declarou cidadão americano para conseguir alguma coisa, como um emprego, um documento ou o voto, pare a conversa sobre o serviço. Declaração falsa de cidadania é um problema grave na lei de imigração <span class="tag chk">CONFERIR NO PM</span>. Esse caso vai para o advogado. <span class="tag adv">LEVAR AO ADVOGADO</span>"<br />
+<strong>Na tela:</strong> Passaporte BR → consulados do Brasil / autoridades brasileiras · Passaporte americano → Departamento de Estado, só para cidadão · Documento estrangeiro no USCIS → tradução completa e certificada (ver Trilha 7). Alertas: green card ≠ cidadania · declaração falsa de cidadania → <span class="tag adv">LEVAR AO ADVOGADO</span>.</p>
+<h3>[07:50–09:40] Imposto de renda e ITIN</h3>
+<p class="fala"><strong>Fala:</strong> "Quarto grupo: imposto de renda e ITIN. O ITIN é o número de identificação de contribuinte emitido pelo IRS para quem precisa declarar imposto e não tem número de Seguro Social. Imposto e ITIN são do IRS, não do USCIS. Regras de declaração, valores e prazos fiscais ficam com a equipe responsável por esse serviço ou com o profissional de contabilidade habilitado. Uma frase que você nunca vai dizer: com o ITIN você fica legal, ou com o ITIN você pode trabalhar. ITIN não dá status imigratório nem autorização de trabalho. Ele serve para fins fiscais. Agora, onde o PM toca. Primeiro, na declaração de sustento, o formulário I-864, que o patrocinador assina no green card por família: as declarações de imposto, ou os comprovantes oficiais do IRS, servem como prova de renda <span class="tag chk">CONFERIR NO PM e nas instruções do I-864</span>. Segundo, na naturalização, o N-400: o cumprimento das obrigações fiscais pode ser analisado no bom caráter moral, que está no PM, Volume 12, Parte F <span class="tag chk">CONFERIR NO PM</span>. E, em 2025, o USCIS publicou orientação reforçando uma análise mais ampla do bom caráter moral <span class="tag chk">CONFERIR: fonte é memorando de política, não o PM; verificar se já foi incorporado</span>. Sinais de alerta: o cliente não declarou imposto em anos em que deveria; tem dívida com o IRS; ou, tendo green card, declarou-se como não residente para fins fiscais. Esses pontos podem pesar num pedido de imigração <span class="tag chk">CONFERIR NO PM</span>. Não opine. Leve ao advogado. E nunca sugira ao cliente declarar ou deixar de declarar alguma coisa para ajudar o caso de imigração."<br />
+<strong>Na tela:</strong> "Imposto e ITIN = IRS". Quadro vermelho: <strong>ITIN não dá status nem autorização de trabalho.</strong> Onde o PM toca: I-864 (prova de renda) · N-400 (bom caráter moral, Vol. 12, Parte F). Alertas: imposto não declarado · dívida com o IRS · green card + declaração como não residente → <span class="tag adv">LEVAR AO ADVOGADO</span>.</p>
+<h3>[09:40–11:25] Abertura de empresas</h3>
+<p class="fala"><strong>Fala:</strong> "Quinto grupo: abertura de empresa. Empresa nos Estados Unidos é registrada no estado, e cada estado tem as suas leis. O número de identificação fiscal da empresa é do IRS. Nada disso está no PM. Onde o PM toca? Nos vistos de investidor e de transferência entre empresas, que são tema da Trilha 6. No E-2, o PM pede uma empresa real e operante, com investimento de verdade, e não uma empresa só no papel <span class="tag chk">CONFERIR NO PM, Vol. 2</span>. No L-1, o PM olha a relação entre a empresa no exterior e a empresa americana e, quando se trata de um escritório novo, se ele existe de fato <span class="tag chk">CONFERIR NO PM, Vol. 2</span>. Ou seja: abrir a empresa é um passo, mas não é o visto. Por isso, o que você nunca diz: abre a empresa que o visto sai. Abrir uma empresa não dá status, não dá visto e não dá autorização de trabalho. E se o cliente está nos Estados Unidos sem autorização de trabalho e pretende trabalhar na própria empresa, isso pode criar um problema imigratório sério. Leve ao advogado. Pergunta de triagem: a empresa é só um negócio próprio ou faz parte de um plano de visto? Se fizer parte de um plano de visto, o advogado precisa ver o plano antes do registro, porque a estrutura, a sociedade e o investimento podem pesar no pedido."<br />
+<strong>Na tela:</strong> "Empresa = leis do estado · número fiscal = IRS". Onde o PM toca: E-2 (empresa real e operante) · L-1 (relação entre as empresas; escritório novo) → Trilha 6. Quadro vermelho: <strong>Abrir empresa ≠ visto ≠ autorização de trabalho.</strong></p>
+<h3>[11:25–12:45] Divórcio</h3>
+<p class="fala"><strong>Fala:</strong> "Sexto grupo: divórcio. O processo de divórcio em si é decidido por um tribunal estadual, com as leis daquele estado. Guarda de filhos, pensão e partilha de bens também. Não está no PM. Mas o divórcio mexe com muitos casos de imigração, e esse é tema da Trilha 7. Alguns exemplos de onde o PM toca: no green card por casamento, a boa-fé do casamento é analisada; no green card condicional de dois anos, a forma de pedir a remoção da condição muda quando o casamento termina; quem vai se casar de novo precisa provar que os casamentos anteriores terminaram legalmente; e, na naturalização pelo caminho de casamento com cidadão americano, a união conjugal importa <span class="tag chk">CONFERIR NO PM, Vols. 6 e 12</span>. Então, quando o cliente fala em divórcio, a primeira pergunta é: você tem algum pedido de imigração baseado nesse casamento, pendente ou já aprovado? Se tiver, o caso vai para o advogado antes de qualquer passo no divórcio. E, se o cliente mencionar violência doméstica ou abuso, acolha, não faça perguntas além do necessário e escale com prioridade."<br />
+<strong>Na tela:</strong> "Divórcio = tribunal estadual". Onde o PM toca: boa-fé do casamento · remoção de condição (I-751) · casamentos anteriores encerrados · naturalização por casamento → Trilha 7. Alertas: caso imigratório baseado no casamento · violência doméstica → <span class="tag adv">LEVAR AO ADVOGADO</span> com prioridade.</p>
+<h3>[12:45–14:00] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos fechar. Diante de qualquer serviço fora do PM, faça três perguntas. Primeira: qual órgão cuida disso? Segunda: o cliente tem algum pedido, status ou processo de imigração que esse serviço pode afetar? Terceira: existe algum sinal de alerta, como overstay, negativa anterior, problema com a polícia, imposto em atraso, viagem com pedido pendente ou caso baseado em casamento? Depois, faça a passagem do caso. Registre os dados objetivos, as datas e os documentos que o cliente já tem, e passe para a equipe responsável pelo serviço ou, se houver risco imigratório, para o advogado parceiro. E não prometa nada: nem prazo, nem valor de outro órgão, nem resultado. Quando a pergunta for sobre custo ou prazo de outro órgão, a resposta é: vou confirmar no site oficial do órgão e te retorno. No próximo vídeo, vamos aos casos imigratórios que vão direto para o advogado: deportação, asilo e SIJS. Até lá."<br />
+<strong>Na tela:</strong> Resumo: 1) Qual órgão? 2) Afeta algum pedido ou status? 3) Há sinal de alerta? 4) Registrar e passar o caso. 5) Não prometer prazo, valor de outro órgão ou resultado.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Mapa dos serviços: órgão, PM e triagem</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>Órgão responsável</th>
+<th>Por que está fora do PM</th>
+<th>Onde o PM toca</th>
+<th>Perguntas de triagem</th>
+<th>Escalar quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visto de turista (B-1/B-2) e renovação</td>
+<td>Departamento de Estado (consulados e embaixadas) <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span></td>
+<td>O PM orienta o USCIS; a emissão de visto é consular</td>
+<td>Status B-2 <strong>dentro</strong> dos EUA (extensão e mudança pelo I-539) está no PM, Vol. 2 [Parte a confirmar] → Trilha 1</td>
+<td>Está dentro ou fora dos EUA? Visto anterior? Já teve negativa? Ficou além do I-94?</td>
+<td>Overstay; negativa ou cancelamento anterior; entrada recusada; prisão ou processo de imigração → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Visto de estudante (etapa consular)</td>
+<td>Escola certificada (I-20); SEVP/ICE (taxa SEVIS); Departamento de Estado (entrevista)</td>
+<td>Emissão do visto é consular; SEVIS é do ICE/SEVP</td>
+<td>Mudança de status para F-1 dentro dos EUA e regras de status de estudante: PM, Vol. 2 [Parte a confirmar] → Trilha 1</td>
+<td>Já tem I-20? Está dentro ou fora dos EUA? Entrou como turista com plano de estudar?</td>
+<td>Entrou como turista já com intenção de estudar (intenção preconcebida) <span class="tag chk">CONFERIR NO PM</span>; overstay; negativa anterior → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Visto canadense</td>
+<td>Governo do Canadá (IRCC) <span class="tag src">FONTE DIFERENTE DO PM: governo do Canadá</span></td>
+<td>Não é governo americano</td>
+<td>Viagem com pedido pendente no USCIS (abandono do I-485 sem autorização de viagem, com exceções: PM, Vol. 7, Parte A) <span class="tag chk">CONFERIR NO PM</span>; residência contínua para N-400 (Vol. 12, Parte D) <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Tem pedido pendente no USCIS? Tem green card? Quanto tempo ficará fora?</td>
+<td>Qualquer pedido ou processo pendente nos EUA + viagem → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Passaporte brasileiro</td>
+<td>Autoridades brasileiras (consulados do Brasil nos EUA)</td>
+<td>Documento de outro país</td>
+<td>Passaporte como prova de identidade e de entrada nos pedidos <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Para que precisa do passaporte? Tem pedido pendente que depende dele?</td>
+<td>Passaporte perdido com pedido pendente ou com I-94 vinculado → equipe de case; dúvida de status → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Passaporte americano</td>
+<td>Departamento de Estado</td>
+<td>Emissão de passaporte não é do USCIS</td>
+<td>Naturalização (N-400): PM, Vol. 12 → Trilha 7</td>
+<td>É cidadão americano (nascido ou naturalizado)? Tem certificado de naturalização?</td>
+<td>Cliente com green card achando que é cidadão; declaração falsa de cidadania <span class="tag chk">CONFERIR NO PM</span> → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Serviços consulares brasileiros (procurações, registros civis, certidões)</td>
+<td>Autoridades brasileiras</td>
+<td>Atos de outro país</td>
+<td>Documento estrangeiro entregue ao USCIS exige tradução completa e certificada (base citada: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span> → Trilha 7</td>
+<td>O documento vai ser usado em pedido ao USCIS? Qual pedido? Precisa de tradução?</td>
+<td>Documento com divergência de nome ou data em relação a outros documentos → equipe de case; se afetar elegibilidade → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Imposto de renda e ITIN</td>
+<td>IRS <span class="tag src">FONTE DIFERENTE DO PM: IRS</span></td>
+<td>Matéria fiscal, não imigratória</td>
+<td>I-864: declarações de imposto como prova de renda <span class="tag chk">CONFERIR NO PM; Volume e Parte a confirmar</span>; N-400: obrigações fiscais no bom caráter moral, Vol. 12, Parte F <span class="tag chk">CONFERIR NO PM</span></td>
+<td>Para que precisa (declarar, ITIN, patrocínio I-864, naturalização)? Declarou nos anos anteriores? Tem green card?</td>
+<td>Anos sem declarar; dívida com o IRS; green card + declaração como não residente <span class="tag chk">CONFERIR NO PM</span>; cliente pedindo para "ajeitar" a declaração por causa da imigração → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Abertura de empresas</td>
+<td>Estado onde a empresa é registrada; IRS (número fiscal da empresa)</td>
+<td>Leis estaduais e fiscais</td>
+<td>E-2: empresa real e operante, investimento real (PM, Vol. 2) <span class="tag chk">CONFERIR NO PM</span>; L-1: relação entre as empresas e escritório novo (PM, Vol. 2) <span class="tag chk">CONFERIR NO PM</span> → Trilha 6</td>
+<td>É negócio próprio ou parte de plano de visto? Quem são os sócios? Tem autorização de trabalho?</td>
+<td>Empresa ligada a plano de visto; cliente sem autorização de trabalho pretendendo trabalhar na empresa → <span class="tag adv">LEVAR AO ADVOGADO</span></td>
+</tr>
+<tr>
+<td>Divórcio (o processo em si)</td>
+<td>Tribunal estadual de família</td>
+<td>Leis estaduais de família</td>
+<td>Boa-fé do casamento; remoção de condição (I-751) quando o casamento termina; prova do fim de casamentos anteriores; naturalização por casamento com cidadão (PM, Vols. 6 e 12) <span class="tag chk">CONFERIR NO PM</span> → Trilhas 4 e 7</td>
+<td>Tem pedido de imigração baseado no casamento, pendente ou aprovado? Green card condicional? N-400 planejado?</td>
+<td>Qualquer caso imigratório baseado no casamento; violência doméstica ou abuso → <span class="tag adv">LEVAR AO ADVOGADO</span> com prioridade</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Checklist de triagem</h3>
+<p><strong>Situação do cliente</strong><br />
+- ☐ Onde o cliente está hoje: dentro ou fora dos EUA (registrar; não interpretar o status).<br />
+- ☐ Qual serviço quer e qual é o objetivo final (ex.: "renovar visto para visitar a filha", "abrir empresa para pedir E-2").<br />
+- ☐ Tem pedido pendente no USCIS? Qual formulário e número de recibo (receipt number)?<br />
+- ☐ Tem green card? Condicional (2 anos) ou de 10 anos? Planeja pedir cidadania?</p>
+<p><strong>Sinais de alerta (se algum for "sim", marcar <span class="tag adv">LEVAR AO ADVOGADO</span>)</strong><br />
+- ☐ Ficou além da data do I-94 (overstay) ou entrou sem inspeção.<br />
+- ☐ Visto negado ou cancelado, entrada recusada ou pedido negado no USCIS.<br />
+- ☐ Prisão, citação, acusação ou processo criminal, em qualquer país.<br />
+- ☐ Processo de imigração, audiência ou contato com o ICE.<br />
+- ☐ Viagem planejada com pedido pendente no USCIS.<br />
+- ☐ Imposto não declarado, dívida com o IRS ou declaração como não residente tendo green card.<br />
+- ☐ Já se declarou cidadão americano sem ser.<br />
+- ☐ Caso imigratório baseado em casamento + divórcio; menção a violência doméstica.<br />
+- ☐ Empresa como parte de plano de visto; trabalho sem autorização.</p>
+<p><strong>Documentos que o cliente já tem (pedir foto ou cópia; não exigir tudo antes do encaminhamento)</strong><br />
+- ☐ Passaporte (validade) e visto atual (se houver).<br />
+- ☐ I-94 mais recente.<br />
+- ☐ Recibos e notificações do USCIS.<br />
+- ☐ Documentos do outro órgão (cartas do IRS, registro da empresa, ação de divórcio etc.).</p>
+<p><strong>Passagem do caso</strong><br />
+- ☐ Autorização do cliente para compartilhar dados com a equipe responsável ou com o advogado parceiro.<br />
+- ☐ Encaminhado para: ( ) equipe responsável pelo serviço ( ) advogado parceiro · data · responsável.<br />
+- ☐ Datas críticas registradas (viagem marcada, entrevista, prazos informados pelo outro órgão).</p>
+<h3>Tempo de processamento</h3>
+<ul>
+<li><strong>Serviços deste vídeo (consulado, Canadá, autoridades brasileiras, IRS, estado, tribunal):</strong> <span class="tag src">FONTE DIFERENTE DO PM: consultar o órgão</span>. Não estimar prazos de outros órgãos.</li>
+<li><strong>Quando o caso vira pedido ao USCIS</strong> <span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span>:</li>
+<li>I-539 – Extensão de turista (B-1/B-2): ~9 meses em 80% dos casos.</li>
+<li>I-539 – Mudança de status (ex.: B-2 → F-1): ~9 meses em 80% dos casos.</li>
+<li>Demais pedidos citados (I-485, I-751, N-400, I-129 E/L):<br />
+    &gt; <span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></li>
+<li><span class="tag mk">PRÁTICA DE MERCADO</span> Prazo é <strong>estimativa</strong>, não promessa. Pode haver RFE (pedido de evidências adicionais), e o RFE reinicia ou alonga a contagem.</li>
+</ul>
+<h3>Taxas</h3>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<ul>
+<li><strong>Custos de outros órgãos</strong> (taxas consulares, governo do Canadá, passaporte, IRS, registro de empresa no estado, custas judiciais de divórcio): <span class="tag src">FONTE DIFERENTE DO PM: consultar o órgão</span>. Não informar valores de memória. Mudanças de 2025 em custos ligados a vistos (por exemplo, a taxa criada pela lei H.R. 1 de 2025 vinculada à emissão de vistos) devem ser confirmadas no órgão <span class="tag chk">CONFERIR</span>.</li>
+<li><strong>Quando o caso vira pedido ao USCIS</strong>, use só a tabela central (seção 7 do guia) <span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span>:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-539</td>
+<td>Extensão ou mudança de status de não-imigrante</td>
+<td>US$ 470 (papel) / US$ 420 (online)</td>
+<td>Biometria incluída na taxa desde 2024 <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td><strong>SEVIS I-901</strong></td>
+<td><span class="tag src">FONTE DIFERENTE DO PM: ICE/SEVP – DHS</span></td>
+<td>F-1/M-1: US$ 350 · J-1: US$ 220 (J de curta duração: US$ 35)</td>
+<td>Pago <strong>antes</strong> de enviar a mudança de status para F-1 ou de ir à entrevista consular <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-129 (E-1/E-2)</td>
+<td>Tratado de comércio ou investimento (mudança/extensão nos EUA)</td>
+<td>US$ 1.015 (pequeno empregador/sem fins lucrativos: US$ 510)</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>I-129 (L-1)</td>
+<td>Transferência intracompanhia</td>
+<td>US$ 1.385 (pequeno empregador/sem fins lucrativos: US$ 695)</td>
+<td>+ Asylum Program Fee</td>
+</tr>
+<tr>
+<td>Asylum Program Fee</td>
+<td>Cobrada com I-129 e I-140</td>
+<td>US$ 600 (até 25 funcionários: US$ 300; sem fins lucrativos: US$ 0)</td>
+<td>Autopeticionário de I-140 (EB-1A, NIW) paga o valor cheio <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-864 / I-693</td>
+<td>Declaração de sustento / exame médico</td>
+<td>Sem taxa do USCIS</td>
+<td>Médico civil credenciado cobra à parte</td>
+</tr>
+<tr>
+<td>I-751</td>
+<td>Remoção de condição (green card de 2 anos por casamento)</td>
+<td>US$ 750</td>
+<td></td>
+</tr>
+<tr>
+<td>N-400</td>
+<td>Naturalização (cidadania)</td>
+<td>US$ 760 (papel) / US$ 710 (online); taxa reduzida: US$ 380</td>
+<td>Taxa reduzida depende da renda <span class="tag chk">CONFERIR</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum ligado a estes temas:</strong> <span class="tag mk">PRÁTICA DE MERCADO</span> no I-864, falta de declaração de imposto ou de comprovante oficial do IRS do patrocinador; no E-2 e no L-1, provas insuficientes de que a empresa é real e está operando <span class="tag chk">CONFERIR NO PM</span>; no pedido com documento estrangeiro, tradução incompleta ou sem certificação.</li>
+<li><strong>Motivos frequentes de NOID (aviso de intenção de negar) ou negativa ligados a estes temas:</strong> empresa sem operação real (E-2/L-1) <span class="tag chk">CONFERIR NO PM</span>; problemas no bom caráter moral do N-400, inclusive obrigações fiscais <span class="tag chk">CONFERIR NO PM</span>; casamento sem boa-fé comprovada <span class="tag chk">CONFERIR NO PM</span>; abandono do I-485 por viagem sem autorização <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li><strong>Consequências de uma negativa:</strong> perda de status, presença ilegal, possibilidade de NTA (notificação para comparecer ao tribunal de imigração) e processo de deportação (ver vídeo 8.2), inadmissibilidade futura. No consulado: negativa de visto, que pode pesar em pedidos futuros <span class="tag src">FONTE DIFERENTE DO PM: Departamento de Estado</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong> overstay; entrada sem inspeção; negativa anterior (visto ou USCIS); histórico criminal; viagem com pedido pendente; green card + viagens longas; declaração falsa de cidadania; imposto não declarado ou declaração como não residente com green card; empresa como parte de plano de visto; trabalho sem autorização; divórcio com caso imigratório baseado no casamento; violência doméstica.</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Visto no consulado é com o Departamento de Estado. Vou confirmar no site oficial e te retorno."</td>
+<td>"O consulado cobra tanto e a entrevista sai em tantos dias."</td>
+</tr>
+<tr>
+<td>"Você está dentro dos Estados Unidos? Então extensão ou mudança de status é com o USCIS; vou passar para a equipe que cuida disso."</td>
+<td>"Visto vencido = você está ilegal." (visto e status são coisas diferentes)</td>
+</tr>
+<tr>
+<td>"Você tem algum pedido pendente no USCIS? Antes de viajar, vou levar ao advogado."</td>
+<td>"Pode viajar tranquilo para o Canadá."</td>
+</tr>
+<tr>
+<td>"O ITIN serve para fins fiscais. Ele não muda o seu status imigratório."</td>
+<td>"Com o ITIN você fica legal / pode trabalhar."</td>
+</tr>
+<tr>
+<td>"Abrir a empresa é um passo, mas não é o visto. Se faz parte de um plano de visto, o advogado precisa ver antes."</td>
+<td>"Abre a empresa que o visto sai."</td>
+</tr>
+<tr>
+<td>"Green card não é cidadania. O passaporte americano vem depois da naturalização."</td>
+<td>"Com green card você já pode tirar passaporte americano."</td>
+</tr>
+<tr>
+<td>"Como existe um pedido baseado no casamento, essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</td>
+<td>"Pode se divorciar, isso não afeta o seu green card."</td>
+</tr>
+<tr>
+<td>"Custo de outro órgão eu confirmo na fonte oficial antes de te passar."</td>
+<td>Qualquer valor de outro órgão dito de memória.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção e passagem do caso</h3>
+<ul>
+<li>Receber da triagem: serviço pedido, objetivo final, situação (dentro/fora dos EUA), pedidos pendentes (com número de recibo), sinais de alerta marcados e documentos já recebidos.</li>
+<li>Se o serviço for de outro órgão, <strong>não preencher formulário de outro órgão com base em suposição</strong>: seguir a orientação da equipe responsável por aquele serviço.</li>
+<li>Documento estrangeiro que vai virar prova num pedido ao USCIS: conferir tradução completa e certificada (ver Trilha 7) e consistência de nomes e datas com os demais documentos.</li>
+<li>I-864: conferir se as provas fiscais do patrocinador estão completas e coerentes com o formulário <span class="tag chk">CONFERIR NO PM e nas instruções do I-864</span>; divergência de renda → avisar o advogado.</li>
+<li>Qualquer sinal de alerta encontrado na montagem (ex.: carta do IRS, citação, viagem recente com pedido pendente) volta para o advogado antes do envio.</li>
+<li>Registrar no sistema a data do encaminhamento, o responsável e o canal usado (sempre o canal oficial da empresa).</li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>O cliente está no Brasil e quer renovar o visto de turista. Isso está no Policy Manual? <strong>Resposta:</strong> Não. A emissão e a renovação de visto são do Departamento de Estado, no consulado. Custos e prazos são confirmados no site oficial do órgão, nunca estimados.</li>
+<li>Qual a diferença entre visto e status? <strong>Resposta:</strong> Visto é o documento de entrada emitido pelo consulado; status é a condição da pessoa dentro dos EUA, registrada no I-94. Extensão e mudança de status são pedidos ao USCIS e estão no PM (Trilha 1).</li>
+<li>Cliente com I-485 pendente quer passar uma semana no Canadá. O que fazer? <strong>Resposta:</strong> Não orientar. Viajar com pedido pendente pode ser tratado como abandono, com exceções <span class="tag chk">CONFERIR NO PM, Vol. 7, Parte A</span>. <span class="tag adv">LEVAR AO ADVOGADO</span> antes de qualquer passo.</li>
+<li>O cliente pergunta se, com o ITIN, ele pode trabalhar legalmente. Qual a resposta correta? <strong>Resposta:</strong> O ITIN é um número para fins fiscais, emitido pelo IRS; ele não dá status nem autorização de trabalho. Se houver dúvida sobre trabalho ou status → <span class="tag adv">LEVAR AO ADVOGADO</span>.</li>
+<li>Cliente com green card condicional por casamento diz que vai se divorciar. Qual é a pergunta de triagem e o próximo passo? <strong>Resposta:</strong> Perguntar se há pedido imigratório baseado no casamento (pendente ou aprovado) e registrar. O divórcio em si é do tribunal estadual, mas afeta a remoção da condição (PM) <span class="tag chk">CONFERIR NO PM</span> → <span class="tag adv">LEVAR AO ADVOGADO</span> antes de qualquer passo.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Distinção visto x status e validade do status com visto vencido (PM, Vol. 2) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Parte do Vol. 2 que trata de B-1/B-2, F-1, E-2 e L-1 (letras das Partes) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Viagem com I-485 pendente sem autorização de viagem = abandono, e as exceções (PM, Vol. 7, Parte A) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Efeito de viagem com I-539 pendente <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Viagens longas e residência contínua para naturalização (PM, Vol. 12, Parte D) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Exigência de tradução completa e certificada (base citada: 8 CFR 103.2(b)(3)) <span class="tag chk">CONFERIR</span>.</li>
+<li>☐ Declaração falsa de cidadania americana como problema de inadmissibilidade (onde o PM trata) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Provas fiscais no I-864 (onde o PM trata a declaração de sustento) <span class="tag chk">CONFERIR NO PM e nas instruções do I-864</span>.</li>
+<li>☐ Obrigações fiscais e declaração como não residente no bom caráter moral e na residência (PM, Vol. 12, Parte F) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Memorando de 2025 sobre análise mais ampla do bom caráter moral: data, alcance e se já foi incorporado ao PM <span class="tag chk">CONFERIR</span>.</li>
+<li>☐ E-2 (empresa real e operante) e L-1 (escritório novo) no PM, Vol. 2 <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Efeitos do divórcio: I-751, prova do fim de casamentos anteriores e naturalização por casamento (PM, Vols. 6 e 12) <span class="tag chk">CONFERIR NO PM</span>.</li>
+<li>☐ Mudanças de 2025 nas dispensas de entrevista consular e na taxa ligada à emissão de vistos (H.R. 1) <span class="tag chk">CONFERIR: fonte é o Departamento de Estado/lei, não o PM</span>.</li>
+</ul></article>
+<nav class="pager"><a href="video-7.4-traducoes-certificadas.html"><small>← Anterior · 7.4</small>Traduções certificadas para o USCIS</a><a class="next" href="video-8.2-lawyer-referral-casos-imigratorios.html"><small>Próximo · 8.2 →</small>Lawyer Referral: casos imigratórios (deportação, asilo e SIJS)</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>

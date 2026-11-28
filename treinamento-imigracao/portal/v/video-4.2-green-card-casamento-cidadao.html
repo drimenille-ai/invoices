@@ -1,0 +1,318 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>4.2 Green card por casamento com cidadão americano</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151413,#f2eee7);--mute:light-dark(#5d5850,#b4ada2);--line:light-dark(#e3ded5,#2f2c28);--soft:light-dark(#f6f3ee,#1b1917);--gold:#f2b005;--gold-ink:light-dark(#8a6200,#f6c64a);--black:light-dark(#151413,#f2eee7);--pm:light-dark(#0b5c3b,#6fd3a2);--pmb:light-dark(#e3f4ea,#12291e);--chk:light-dark(#8a4b00,#ffc074);--chkb:light-dark(#fff1d6,#2e2210);--src:light-dark(#234e8c,#9cc2ff);--srcb:light-dark(#e6eefb,#16233a);--adv:light-dark(#9b1c1c,#ff9b9b);--advb:light-dark(#fde8e8,#351616);--mk:light-dark(#5b4a8a,#c6b6ff);--mkb:light-dark(#efeafb,#231d38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.tag.pm{color:var(--pm);background:var(--pmb)}
+.tag.chk{color:var(--chk);background:var(--chkb)}
+.tag.src{color:var(--src);background:var(--srcb);white-space:normal}
+.tag.adv{color:var(--adv);background:var(--advb)}
+.tag.mk{color:var(--mk);background:var(--mkb)}
+.tag.fill{color:var(--chk);background:var(--chkb);white-space:normal;border:1px dashed currentColor}
+.notice{border-left:6px solid var(--gold);background:var(--soft);padding:12px 16px;margin:0 0 1.2em;font-size:15px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:8px solid var(--black)}
+.brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand b{color:var(--gold-ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+
+.vhead{border-bottom:2px solid var(--black);padding-bottom:18px}
+.crumbs{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+.vhead h1{font-size:clamp(32px,4.6vw,52px);margin:10px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--soft)}
+.chip.k{background:var(--gold);color:#151413;border-color:var(--gold);font-weight:700}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{display:none}
+.doc h2{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:32px;line-height:1.1;margin:1.6em 0 .4em;padding-top:.5em;border-top:3px solid var(--black)}
+.doc h3{font-size:19px;margin:1.4em 0 .3em}
+.doc blockquote{margin:1em 0;border-left:6px solid var(--gold);background:var(--soft);padding:10px 16px}
+.doc blockquote p{margin:.3em 0}
+.doc p.fala{border-left:4px solid var(--gold);padding:2px 0 2px 16px;font-size:17px}
+.doc p.tela{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:15px}
+.doc code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:3px}
+.doc pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto}
+.doc li{margin:.25em 0}
+.doc details{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:32px auto 0}
+.pager a{display:block;border:2px solid var(--black);padding:12px 14px;text-decoration:none;font-weight:600}
+.pager a small{display:block;color:var(--mute);font-weight:500}
+.pager a.next{text-align:right;grid-column:2}
+@media(max-width:600px){.pager{grid-template-columns:minmax(0,1fr)}.pager a.next{grid-column:1}}
+</style></head><body>
+<div class="band topbar"><span class="brand">TOTAL HELP <b>· Treinamento interno</b></span><a href="../index.html">← Mapa do treinamento</a></div>
+<header class="band" style="padding-top:8px"><div class="wrap vhead">
+<div class="crumbs"><a href="../t/trilha-4.html">Trilha 4 · Green card familiar, casamento e K-1</a></div>
+<h1 class="disp">4.2 · Green card por casamento com cidadão americano</h1>
+<div class="chips"><span class="chip">12 min</span><span class="chip">~1611 palavras de narração</span><span class="chip">Comercial · Prep Work &amp; Case</span></div></div></header>
+<main class="band" style="padding-top:0"><article class="doc"><h1>Vídeo 4.2 — Green card por casamento com cidadão americano</h1>
+<p><strong>Trilha:</strong> 4 — Green Card Familiar, por Casamento e Visto K-1 · <strong>Instrutor(a):</strong> Instrutor(a) da Trilha 4<br />
+<strong>Duração estimada:</strong> 12 min (~1590 palavras de narração)<br />
+<strong>Público:</strong> Comercial · Prep Work &amp; Case<br />
+<strong>Base no Policy Manual:</strong> PM, Vol. 6, Parte B (imigrantes por vínculo familiar; casamento e estado civil) [capítulos a confirmar]; PM, Vol. 7, Partes A e B (ajuste de status) [capítulos a confirmar]; PM, Vol. 8, Parte B (exame médico) e parte sobre declaração de sustento <span class="tag chk">CONFERIR NO PM</span>; PM, Vol. 10 (autorização de trabalho) <span class="tag chk">CONFERIR NO PM</span></p>
+<blockquote>
+<p>⚠️ <strong>Aviso de versão (v1):</strong> conteúdo elaborado a partir do conhecimento do instrutor sobre o USCIS Policy Manual (até meados de 2026), <strong>sem verificação direta na fonte</strong>, porque o site do USCIS bloqueou o acesso automatizado. Todos os pontos marcados <span class="tag chk">CONFERIR NO PM</span> devem ser validados no Policy Manual antes da gravação. Este material é treinamento interno e <strong>não é aconselhamento jurídico</strong>.</p>
+</blockquote>
+<h2>Objetivos do vídeo</h2>
+<ul>
+<li>Conhecer o pacote de ajuste por casamento com cidadão: <strong>I-130 + I-130A + I-485 + I-864 + I-693</strong>, mais os opcionais <strong>I-765</strong> e <strong>I-131</strong>.</li>
+<li>Entender o que é <strong>casamento de boa-fé</strong> e quais provas o sustentam, e como funciona a <strong>entrevista</strong>.</li>
+<li>Reconhecer a <strong>fraude matrimonial</strong> e a barreira permanente da <strong>INA 204(c)</strong>.</li>
+<li>Identificar os casos de <strong>casamento durante processo de deportação</strong> e de <strong>casamento com residente permanente (F2A)</strong>.</li>
+<li>Garantir que <strong>casamentos anteriores</strong> estejam legalmente dissolvidos antes de montar o pacote.</li>
+</ul>
+<h2>Roteiro de gravação</h2>
+<h3>[00:00–01:00] Abertura</h3>
+<p class="fala"><strong>Fala:</strong> "Olá, bem-vindo ao segundo vídeo da Trilha 4. Hoje o tema é o green card por casamento com cidadão americano, o caso que mais chega ao nosso atendimento. Ele parece simples, porque o cônjuge de cidadão é parente imediato e não espera fila. E é justamente por parecer simples que ele gera promessas erradas. Neste vídeo vamos ver o pacote completo de formulários, o que significa casamento de boa-fé, como provar, como é a entrevista e quais são os riscos sérios: fraude matrimonial, casamento durante processo de deportação, casamento com residente permanente em vez de cidadão e casamentos anteriores que não foram desfeitos legalmente. A base é o Policy Manual, Volume 6, na parte de imigrantes por vínculo familiar, e Volume 7, sobre ajuste de status."<br />
+<strong>Na tela:</strong> Título "Green card por casamento com cidadão americano" · Agenda: pacote · boa-fé e provas · entrevista · fraude · deportação · cônjuge residente · casamentos anteriores.</p>
+<h3>[01:00–03:10] O pacote de formulários</h3>
+<p class="fala"><strong>Fala:</strong> "Vamos ao pacote para quem está nos Estados Unidos e pode ajustar. São cinco documentos principais e dois opcionais. Primeiro, o I-130, a petição do cidadão para o cônjuge. Segundo, o I-130A, com as informações complementares do cônjuge beneficiário. Terceiro, o I-485, o pedido de ajuste de status, que é o pedido do green card propriamente dito. Quarto, o I-864, a declaração de sustento, em que o cidadão assume um compromisso financeiro com o cônjuge imigrante. Em regra, o peticionário precisa demonstrar renda de pelo menos 125 por cento da linha de pobreza federal para o tamanho da família; se não alcançar, pode entrar um copatrocinador <span class="tag chk">CONFERIR NO PM</span>. Esse compromisso é jurídico, sério e pode durar anos, e o cliente precisa entender isso antes de assinar. Quinto, o I-693, o exame médico feito por um médico civil credenciado pelo USCIS. Pela política mais recente, o I-693 precisa ir junto com o I-485 no protocolo; confira essa regra antes de montar o pacote <span class="tag chk">CONFERIR NO PM</span>. Os opcionais: o I-765, para pedir autorização de trabalho enquanto o caso está pendente, e o I-131, para pedir o documento de viagem chamado advance parole. E aqui vai um alerta importante: sair dos Estados Unidos com o I-485 pendente, sem o advance parole aprovado, em regra, faz o pedido ser considerado abandonado. E para quem tem histórico de presença ilegal, até viajar com advance parole precisa de avaliação prévia do advogado. Outro ponto recente: em 2025, o governo encerrou a prorrogação automática de muitas autorizações de trabalho na renovação. Isso vem de uma regra do Departamento de Segurança Interna, não do Policy Manual, e deve ser conferido <span class="tag chk">CONFERIR</span>. Na prática, renovação de autorização de trabalho precisa ser planejada com bastante antecedência."<br />
+<strong>Na tela:</strong> Pacote em blocos: <strong>I-130</strong> (petição) · <strong>I-130A</strong> (dados do cônjuge) · <strong>I-485</strong> (green card) · <strong>I-864</strong> (sustento, ~125% da linha de pobreza <span class="tag chk">CONFERIR</span>) · <strong>I-693</strong> (exame médico, junto com o I-485 <span class="tag chk">CONFERIR</span>). Opcionais: <strong>I-765</strong> (EAD) · <strong>I-131</strong> (advance parole). Alerta: "Viajar sem advance parole = I-485 abandonado."</p>
+<h3>[03:10–04:50] Casamento de boa-fé e as provas típicas</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o coração do caso: o casamento de boa-fé. Para o USCIS, não basta o casamento ser válido no papel. O casal precisa ter se casado com a intenção real de construir uma vida juntos, e não para obter um benefício de imigração. O que importa é a intenção no momento do casamento, e isso se prova com a vida real do casal. As provas típicas são: contrato de aluguel ou escritura no nome dos dois; contas bancárias conjuntas, com movimentação de verdade; declaração de imposto de renda conjunta; seguro de saúde, de carro ou de vida em que um aparece como dependente ou beneficiário do outro; contas da casa no nome dos dois; certidão de nascimento de filhos do casal; fotos ao longo do tempo, com família e amigos, e não só do dia do casamento; e declarações de pessoas que conhecem o casal. A regra prática é: qualidade e coerência valem mais do que volume. Mil fotos tiradas na mesma semana pesam menos do que um contrato de aluguel conjunto e um extrato com as despesas da casa. E as provas precisam bater com o que está nos formulários: endereços, datas, empregos. Contradição entre documentos é o caminho mais curto para um RFE, o pedido de evidências adicionais, ou para uma entrevista difícil."<br />
+<strong>Na tela:</strong> "Boa-fé = intenção real de vida em comum no momento do casamento." Ícones: moradia · conta conjunta · imposto conjunto · seguros · contas da casa · filhos · fotos ao longo do tempo · declarações de terceiros. Destaque: "Qualidade e coerência &gt; volume."</p>
+<h3>[04:50–06:15] A entrevista</h3>
+<p class="fala"><strong>Fala:</strong> "Falando em entrevista: nos casos de casamento, o USCIS costuma entrevistar o casal num escritório local, embora possa dispensar a entrevista em alguns casos <span class="tag chk">CONFERIR NO PM</span>. Os dois comparecem, com documentos originais e, se for necessário, com intérprete, conforme as regras do escritório. O oficial pergunta sobre a história do casal, a rotina, a casa, a família. Se houver dúvida sobre a veracidade do casamento, o oficial pode entrevistar cada cônjuge separadamente e comparar as respostas. O nosso papel no prep work é organizar os documentos e explicar como funciona a entrevista. Nunca, em hipótese nenhuma, ensinamos respostas ou combinamos versões. O casal responde a verdade. E se o cliente tem qualquer histórico sensível, como prisão, deportação anterior, entrada irregular ou negativa anterior, o advogado precisa avaliar o caso antes da entrevista e, muitas vezes, acompanhar o casal. Um cenário comum entre brasileiros merece atenção especial: a pessoa entrou como turista e se casou pouco tempo depois. Se o oficial entender que, na entrada, ela já pretendia casar e ficar, pode questionar se houve declaração falsa ao agente de imigração <span class="tag chk">CONFERIR NO PM</span>. Esse cenário também vai para o advogado antes do protocolo."<br />
+<strong>Na tela:</strong> Entrevista: casal junto · originais · intérprete se necessário. Possível entrevista separada. Faixa: "Organizamos documentos. NUNCA ensinamos respostas." · <span class="tag adv">LEVAR AO ADVOGADO</span> histórico sensível antes da entrevista.</p>
+<h3>[06:15–07:35] Fraude matrimonial e a barreira da INA 204(c)</h3>
+<p class="fala"><strong>Fala:</strong> "Agora, o risco mais grave deste vídeo: a fraude matrimonial. Casamento feito só para obter green card é fraude, é crime federal e tem uma consequência migratória devastadora. Pela seção 204(c) da lei de imigração, aplicada pelo Policy Manual, se o USCIS concluir que o estrangeiro tentou ou conspirou para entrar num casamento com o objetivo de fraudar a imigração, nenhuma petição futura poderá ser aprovada para essa pessoa <span class="tag chk">CONFERIR NO PM</span>. Nenhuma. Nem por um casamento verdadeiro anos depois, nem por um filho cidadão, nem por um empregador. É uma barreira permanente. E ela pode ser aplicada mesmo que o casamento anterior tenha acontecido há muito tempo e mesmo que aquela petição antiga nunca tenha sido aprovada <span class="tag chk">CONFERIR NO PM</span>. Por isso, se em qualquer momento do atendimento surgir sinal de casamento arranjado, pagamento para casar ou um casal que claramente não vive junto, você não segue com o caso e leva imediatamente à coordenação e ao advogado. A Total Help não participa de fraude, e montar um pacote fraudulento coloca em risco também quem o prepara."<br />
+<strong>Na tela:</strong> "Fraude matrimonial = crime federal + barreira PERMANENTE (INA 204(c)) <span class="tag chk">CONFERIR</span>". Lista de sinais de alerta: casamento arranjado · pagamento · casal não mora junto · versões que não batem. Faixa: "Sinal de fraude → pare e leve à coordenação e ao advogado."</p>
+<h3>[07:35–08:40] Casamento durante processo de deportação</h3>
+<p class="fala"><strong>Fala:</strong> "Outra situação que exige muito cuidado: o casamento celebrado enquanto o estrangeiro está em processo de deportação, ou seja, em processo de remoção na corte de imigração. Pela lei, nas seções 204(g) e 245(e), nesse caso existe uma presunção contra o casamento <span class="tag chk">CONFERIR NO PM</span>. Em regra, a pessoa teria que morar fora dos Estados Unidos por dois anos depois do casamento antes de a petição ser aprovada. Existe uma exceção de boa-fé, mas o padrão de prova é mais alto do que o normal: prova clara e convincente de que o casamento é verdadeiro. Além disso, quem está em processo na corte, em geral, não tem o ajuste decidido pelo USCIS, e sim pelo juiz de imigração <span class="tag chk">CONFERIR NO PM</span>. Resumo para você: cliente em processo de deportação, com audiência marcada ou com ordem de deportação, vai para o advogado antes de qualquer formulário."<br />
+<strong>Na tela:</strong> "Casou durante processo de deportação?" → presunção contra o casamento (INA 204(g) e 245(e)) <span class="tag chk">CONFERIR</span> → exceção de boa-fé exige <strong>prova clara e convincente</strong>. Faixa vermelha: <span class="tag adv">LEVAR AO ADVOGADO</span> antes de qualquer formulário.</p>
+<h3>[08:40–09:50] E se o cônjuge for residente permanente?</h3>
+<p class="fala"><strong>Fala:</strong> "E se o cônjuge não for cidadão, mas residente permanente, com green card? Aí o caso muda de categoria. O cônjuge de residente permanente está na F2A, uma categoria de preferência. Isso significa duas coisas. Primeiro, pode haver fila, conforme o Visa Bulletin do mês. Segundo, e mais grave: os impedimentos da seção 245(c) se aplicam. Quem está fora de status, ficou além do prazo do visto ou trabalhou sem autorização, em regra, não pode ajustar na F2A, salvo se estiver protegido pela 245(i) <span class="tag chk">CONFERIR NO PM</span>. Esse cliente talvez precise do processo consular, com todos os riscos de sair do país que vimos no vídeo anterior. Às vezes, a naturalização do cônjuge muda o cenário, mas essa é uma estratégia que só o advogado pode avaliar. Então, a primeira pergunta é sempre: o seu cônjuge é cidadão ou tem green card? E confira com documento, não só com a palavra do cliente."<br />
+<strong>Na tela:</strong> Comparativo: <strong>Cônjuge de cidadão</strong> = parente imediato, sem fila, isento de parte da 245(c) <span class="tag chk">CONFERIR</span> · <strong>Cônjuge de residente</strong> = F2A, pode ter fila, 245(c) se aplica, fora de status em regra não ajusta. Pergunta-chave: "Seu cônjuge é cidadão ou residente? (com documento)".</p>
+<h3>[09:50–10:50] Casamentos anteriores precisam estar desfeitos</h3>
+<p class="fala"><strong>Fala:</strong> "Último ponto, e muito frequente entre brasileiros: casamentos anteriores. Para o novo casamento ser válido, os casamentos anteriores dos dois cônjuges precisam ter sido legalmente desfeitos, por divórcio, anulação ou morte, antes da nova cerimônia. Separação de fato não é divórcio. Se a pessoa ainda estava casada no Brasil quando casou nos Estados Unidos, o novo casamento pode não ter validade, e o pacote inteiro fica comprometido. No prep work, peça a sentença ou a escritura de divórcio e a certidão do casamento anterior com a averbação do divórcio. Se o divórcio ainda não foi feito, ou se existe dúvida sobre ele, o caminho é o vídeo de divórcio da Trilha 7 e, conforme o caso, o advogado. Nunca protocole um I-130 sem a prova da dissolução de todos os casamentos anteriores."<br />
+<strong>Na tela:</strong> Regra: "Todos os casamentos anteriores (dos dois) desfeitos ANTES do novo casamento." · Documentos: sentença ou escritura de divórcio · certidão com averbação · certidão de óbito, se viuvez. Link: "Trilha 7 – divórcio e efeitos imigratórios".</p>
+<h3>[10:50–11:30] Taxas e prazos</h3>
+<p class="fala"><strong>Fala:</strong> "Sobre valores, a referência do pacote dentro dos Estados Unidos é: I-130 em papel, 675 dólares; I-485, 1.440 dólares; I-765 com o I-485 pendente, 260 dólares; e I-131, 630 dólares. O I-864 e o I-693 não têm taxa do USCIS, mas o médico civil cobra o exame à parte. Esses valores podem ser alterados sem aviso prévio e devem ser conferidos no G-1055 antes de qualquer informação ao cliente. Prazos são estimativas, consultadas no site do USCIS, e podem ser alongados por RFE."<br />
+<strong>Na tela:</strong> Tabela de referência: I-130 US$ 675 (papel) · I-485 US$ 1.440 · I-765 US$ 260 (com I-485) · I-131 US$ 630 · I-864/I-693 sem taxa do USCIS. Selo: "Conferir no G-1055 antes de informar".</p>
+<h3>[11:30–12:15] Encerramento e resumo</h3>
+<p class="fala"><strong>Fala:</strong> "Para fechar: o cônjuge de cidadão é parente imediato e, se entrou legalmente, pode ajustar com o pacote I-130, I-130A, I-485, I-864 e I-693, mais os opcionais I-765 e I-131. O casamento precisa ser de boa-fé, comprovado pela vida real do casal. Fraude matrimonial gera barreira permanente. Casamento durante processo de deportação exige prova clara e convincente e vai para o advogado. Cônjuge de residente permanente está na F2A e, fora de status, em regra não ajusta. E casamentos anteriores precisam estar legalmente desfeitos. No próximo vídeo: o green card condicional de dois anos e o I-751."<br />
+<strong>Na tela:</strong> Resumo: Pacote de 5 + 2 formulários · Boa-fé se prova com vida real · 204(c) = barreira permanente · Deportação e F2A = advogado · Divórcio anterior comprovado.</p>
+<h2>Material de apoio (para consulta, não precisa ser lido no vídeo)</h2>
+<h3>Critérios de elegibilidade</h3>
+<ul>
+<li><strong>Peticionário cidadão americano</strong>, com prova de cidadania. <span class="tag pm">REGRA OFICIAL – PM</span></li>
+<li><strong>Casamento legalmente válido no local da celebração.</strong> Casamento por procuração (sem os dois presentes) só é reconhecido em situações específicas, como consumação posterior. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Todos os casamentos anteriores</strong> do peticionário e do beneficiário legalmente dissolvidos antes do casamento atual. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Casamento de boa-fé</strong>: intenção de estabelecer vida em comum no momento do casamento, e não de obter benefício imigratório. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Ajuste de status (INA 245(a))</strong>: inspeção e admissão ou parole; cônjuge de cidadão é parente imediato e fica isento de parte dos impedimentos da 245(c) (por exemplo, overstay e trabalho sem autorização). <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM quais incisos</span></li>
+<li><strong>Admissibilidade</strong>: antecedentes criminais, fraude ou declaração falsa em pedido ou entrada anterior (base citada pelo PM: INA 212(a)(6)(C)(i)) <span class="tag chk">CONFERIR</span>, deportação anterior, presença ilegal, motivos de saúde, carga pública. <span class="tag adv">LEVAR AO ADVOGADO</span> quando houver qualquer um deles.</li>
+<li><strong>Declaração de sustento (I-864)</strong>: obrigatória, em regra, nos casos familiares; renda mínima de 125% da linha de pobreza federal (100% para militar na ativa que peticiona cônjuge ou filho); copatrocinador permitido; membro da casa pode somar renda com o I-864A. <span class="tag chk">CONFERIR NO PM</span> Tabela de renda: <span class="tag src">FONTE DIFERENTE DO PM: USCIS, formulário I-864P, com base nas diretrizes de pobreza do HHS</span>.</li>
+<li><strong>Carga pública:</strong> a regra de 2022 é a base de referência; houve proposta de alteração em 2025. <span class="tag chk">CONFERIR – fonte: regra do DHS, não o PM</span></li>
+<li><strong>Peticionário com condenação por certos crimes contra menores</strong> (Lei Adam Walsh) pode ser impedido de peticionar. <span class="tag chk">CONFERIR NO PM</span> <span class="tag adv">LEVAR AO ADVOGADO</span></li>
+<li><strong>Fraude matrimonial (INA 204(c))</strong>: barreira permanente à aprovação de qualquer petição futura em favor de quem tentou ou conspirou para casar com fim de fraudar a imigração; exige prova substancial e probatória no processo. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Casamento durante processo de remoção (INA 204(g) e 245(e))</strong>: presunção contra o casamento; exceção de boa-fé com prova clara e convincente, pedida por escrito. <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Cônjuge de residente permanente</strong>: categoria F2A; impedimentos da 245(c) se aplicam; ajuste só com status mantido ou proteção da 245(i). <span class="tag pm">REGRA OFICIAL – PM</span> <span class="tag chk">CONFERIR NO PM</span></li>
+</ul>
+<h3>Checklist de documentos</h3>
+<p><strong>Formulários</strong><br />
+- ☐ I-130 assinado pelo peticionário (edição vigente; assinatura em todos os campos exigidos).<br />
+- ☐ I-130A (dados do cônjuge beneficiário; conferir assinatura do beneficiário quando ele está nos EUA). <span class="tag chk">CONFERIR nas instruções</span><br />
+- ☐ I-485 assinado pelo beneficiário.<br />
+- ☐ I-864 assinado pelo peticionário (e I-864 do copatrocinador ou I-864A do membro da casa, se houver).<br />
+- ☐ I-693 preenchido e assinado pelo médico civil credenciado, na forma de entrega exigida pelas instruções vigentes; conferir a regra de envio junto com o I-485 e o prazo de validade da assinatura do médico. <span class="tag chk">CONFERIR NO PM</span><br />
+- ☐ Opcional: I-765 (categoria de ajuste pendente) e I-131 (advance parole).</p>
+<p><strong>Documentos pessoais</strong><br />
+- ☐ Passaporte do beneficiário (páginas com vistos e carimbos; validade).<br />
+- ☐ I-94 da última entrada. Sem I-94 ou entrada sem inspeção: <span class="tag adv">LEVAR AO ADVOGADO</span>.<br />
+- ☐ Certidão de nascimento do beneficiário (inteiro teor, com averbações).<br />
+- ☐ Fotos no padrão do USCIS. <span class="tag chk">CONFERIR quantidade</span><br />
+- ☐ Registros judiciais completos de qualquer prisão ou processo, no Brasil ou nos EUA. <span class="tag adv">LEVAR AO ADVOGADO</span></p>
+<p><strong>Provas de elegibilidade</strong><br />
+- ☐ Cidadania do peticionário: passaporte americano, certificado de naturalização ou certidão de nascimento americana.<br />
+- ☐ Certidão de casamento atual.<br />
+- ☐ Dissolução de todos os casamentos anteriores dos dois: sentença ou escritura de divórcio, certidão com averbação, certidão de óbito.<br />
+- ☐ Prova de mudança de nome, se houver.<br />
+- ☐ Provas de boa-fé: moradia conjunta, contas conjuntas, imposto conjunto, seguros, contas da casa, filhos, fotos ao longo do tempo, declarações de terceiros (com nome, endereço, como conhece o casal e assinatura). <span class="tag chk">CONFERIR nas instruções</span><br />
+- ☐ Provas do I-864: declaração de imposto do ano mais recente (ou transcrição do IRS), comprovantes de renda atuais (W-2, contracheques, carta do empregador). <span class="tag chk">CONFERIR nas instruções</span></p>
+<p><strong>Traduções</strong><br />
+- ☐ Tradução integral para o inglês, com declaração de competência e exatidão do tradutor (ver Trilha 7).</p>
+<p><strong>Taxas</strong><br />
+- ☐ Valores conferidos no G-1055 na semana do envio; uma taxa por formulário, conforme as instruções vigentes. <span class="tag chk">CONFERIR</span></p>
+<h3>Tempo médio de processamento</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS Processing Times – egov.uscis.gov/processing-times</span></p>
+<ul>
+<li>
+<p><strong>I-130 – cônjuge de cidadão:</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>I-485 – ajuste com base familiar:</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>I-765 – autorização de trabalho com I-485 pendente:</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+<li>
+<p><strong>I-131 – advance parole:</strong></p>
+<blockquote>
+<p><span class="tag fill">PREENCHER: consultar egov.uscis.gov/processing-times. Registrar formulário, categoria, centro de serviço, data da consulta e o percentil informado (80% dos casos).</span></p>
+</blockquote>
+</li>
+</ul>
+<p><strong>Prática de mercado obrigatória no discurso:</strong> prazo é <strong>estimativa</strong>, não promessa. Sempre informe o cliente que pode haver RFE, e que o RFE reinicia ou alonga a contagem.</p>
+<h3>Taxas</h3>
+<p><span class="tag src">FONTE DIFERENTE DO PM: USCIS, Formulário G-1055 (Fee Schedule)</span></p>
+<blockquote>
+<p>⚠️ <strong>Lembrete obrigatório:</strong> os valores das taxas de imigração e da taxa SEVIS <strong>podem ser alterados sem aviso prévio</strong>. Antes de informar o cliente ou enviar qualquer pagamento, confirme o valor atual no site oficial do USCIS (Formulário G-1055 – Fee Schedule) e, no caso da SEVIS, no site oficial do SEVP/ICE.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Formulário</th>
+<th>Uso</th>
+<th>Valor de referência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-130</td>
+<td>Petição familiar</td>
+<td>US$ 675 (papel) / US$ 625 (online)</td>
+<td></td>
+</tr>
+<tr>
+<td>I-485</td>
+<td>Ajuste de status (green card dentro dos EUA)</td>
+<td>US$ 1.440 (menor de 14 anos com pedido de um dos pais: US$ 950)</td>
+<td>Desde 2024, I-765 e I-131 são cobrados à parte. Algumas categorias humanitárias têm isenção <span class="tag chk">CONFERIR isenção específica</span></td>
+</tr>
+<tr>
+<td>I-765</td>
+<td>Autorização de trabalho (EAD)</td>
+<td>US$ 520 (papel) / US$ 470 (online); com I-485 pendente: US$ 260</td>
+<td>A lei H.R. 1 (2025) criou taxas próprias de EAD para algumas categorias humanitárias <span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-131</td>
+<td>Documento de viagem (advance parole, reentry permit)</td>
+<td>US$ 630</td>
+<td><span class="tag chk">CONFERIR</span></td>
+</tr>
+<tr>
+<td>I-864 / I-693</td>
+<td>Declaração de sustento / exame médico</td>
+<td>Sem taxa do USCIS</td>
+<td>Médico civil credenciado cobra à parte</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Soma de referência do pacote completo (ajuste nos EUA):</strong> I-130 em papel (US$ 675) + I-485 (US$ 1.440) = US$ 2.115; com I-765 (US$ 260) e I-131 (US$ 630) = US$ 3.005, sem contar o exame médico. Conferir cada valor no G-1055 antes de informar.</p>
+<h3>Riscos e sinais de alerta</h3>
+<ul>
+<li><strong>RFE comum:</strong> I-864 com renda insuficiente ou sem documentos de suporte; I-693 ausente, incompleto ou fora do prazo de validade; falta de prova da dissolução de casamentos anteriores; provas de boa-fé fracas ou só com fotos; I-94 ausente; tradução incompleta; endereços e empregos que não batem entre I-130A, I-485 e documentos.</li>
+<li><strong>Motivos frequentes de NOID ou negativa:</strong> dúvida sobre a boa-fé do casamento (respostas contraditórias na entrevista, falta de vida em comum); aplicação da INA 204(c); inelegibilidade para ajuste (entrada sem inspeção, F2A fora de status); inadmissibilidade (criminal, fraude na entrada, deportação anterior); não comparecimento à biometria ou à entrevista. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Consequências de uma negativa:</strong> perda das taxas; fim da autorização de trabalho e do advance parole vinculados ao I-485 <span class="tag chk">CONFERIR NO PM</span>; risco de NTA para quem está sem status, ampliado pelo memorando de NTA de 2025 <span class="tag chk">CONFERIR – fonte: memorando, não o PM</span>; achado de fraude pode gerar barreira permanente (204(c)) e consequências criminais.</li>
+<li><strong>Mudança recente:</strong> fim da prorrogação automática de EAD em renovações protocoladas a partir do fim de 2025 <span class="tag chk">CONFERIR – fonte: regra do DHS, não o PM</span>; mudanças na validade máxima do EAD por I-485 pendente <span class="tag chk">CONFERIR NO PM, Vol. 10</span>.</li>
+<li><strong>Situações <span class="tag adv">LEVAR AO ADVOGADO</span>:</strong></li>
+<li>Entrada sem inspeção, papel de soltura na fronteira ou dúvida sobre o I-94.</li>
+<li>Cliente em processo de deportação, com audiência, ordem de remoção ou saída voluntária anterior.</li>
+<li>Casamento celebrado durante processo de remoção.</li>
+<li>Cônjuge residente permanente (F2A) e beneficiário fora de status.</li>
+<li>Qualquer prisão, acusação ou condenação, do beneficiário ou do peticionário.</li>
+<li>Petição anterior por casamento (do beneficiário ou do peticionário), especialmente negada ou retirada.</li>
+<li>Divórcio anterior ainda não concluído ou com dúvida de validade.</li>
+<li>Sinais de casamento arranjado ou de pagamento: parar o atendimento e escalar à coordenação.</li>
+<li>Qualquer plano de viagem com I-485 pendente quando houver histórico de presença ilegal.</li>
+<li>Entrada como turista pouco antes do casamento (possível alegação de declaração falsa na entrada).</li>
+</ul>
+<h3>Para o Comercial: o que dizer e o que NÃO dizer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Diga</th>
+<th>Não diga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Casamento com cidadão é um caminho importante, mas o resultado depende da sua história migratória e da prova de que o casamento é verdadeiro."</td>
+<td>"Casou com americano, o green card é garantido."</td>
+</tr>
+<tr>
+<td>"O USCIS vai querer ver a vida real do casal: casa, contas, rotina. Vamos organizar essas provas com você."</td>
+<td>"Junta umas fotos que está ótimo."</td>
+</tr>
+<tr>
+<td>"Na entrevista, vocês respondem a verdade. Nós organizamos os documentos."</td>
+<td>"Vou te passar as perguntas e as respostas da entrevista."</td>
+</tr>
+<tr>
+<td>"Antes de viajar, mesmo com advance parole, precisamos da avaliação do advogado."</td>
+<td>"Pode viajar tranquilo, o processo continua."</td>
+</tr>
+<tr>
+<td>"Seu cônjuge é cidadão ou tem green card? Isso muda a categoria e o que é possível."</td>
+<td>"Residente ou cidadão, é a mesma coisa."</td>
+</tr>
+<tr>
+<td>"O divórcio anterior precisa estar concluído e comprovado antes de protocolarmos."</td>
+<td>"Divórcio a gente resolve depois."</td>
+</tr>
+<tr>
+<td>"Essa é uma decisão estratégica; vou levar ao advogado e retorno com a orientação."</td>
+<td>"Já vi casos piores serem aprovados."</td>
+</tr>
+<tr>
+<td>"Os valores são de referência e serão conferidos no site do USCIS antes do pagamento."</td>
+<td>"O pacote todo custa exatamente isso."</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Para Prep Work &amp; Case: pontos de atenção na montagem</h3>
+<ul>
+<li><strong>Linha do tempo migratória e conjugal</strong> dos dois cônjuges antes de qualquer formulário: entradas, status, casamentos e divórcios, filhos, endereços dos últimos anos, empregos.</li>
+<li><strong>Consistência total</strong> entre I-130, I-130A, I-485, I-864 e documentos: nomes, datas, endereços, empregos. Divergência gera RFE ou dúvida na entrevista.</li>
+<li><strong>I-864:</strong> use a tabela de renda vigente (I-864P) e confira se a renda atual e a do último imposto atendem ao mínimo; se não, avalie copatrocinador ou membro da casa e explique ao cliente o peso jurídico do compromisso. <span class="tag chk">CONFERIR</span></li>
+<li><strong>I-693:</strong> confira se o médico é civil credenciado, a forma de entrega e o prazo de validade da assinatura do médico na data do protocolo. <span class="tag chk">CONFERIR NO PM</span></li>
+<li><strong>Provas de boa-fé:</strong> organize por tipo e por período; prefira documentos com terceiros (banco, locador, seguradora, governo) a documentos produzidos pelo próprio casal.</li>
+<li><strong>Entrevista:</strong> prepare pasta com originais e cópias; explique o formato; nunca ensine respostas. Histórico sensível: o advogado avalia antes.</li>
+<li><strong>Agenda:</strong> registre biometria, entrevista, validade do EAD e do advance parole; planeje renovação de EAD com antecedência (fim da prorrogação automática <span class="tag chk">CONFERIR</span>).</li>
+<li><strong>Divórcio anterior:</strong> sem sentença ou averbação, não protocole; direcione para a Trilha 7 e para o advogado.</li>
+<li><strong>Mudança de endereço:</strong> lembre o cliente de atualizar o endereço no USCIS dentro do prazo legal. <span class="tag chk">CONFERIR prazo e forma</span></li>
+</ul>
+<h3>Quiz de fixação (5 perguntas com gabarito)</h3>
+<ol>
+<li>Quais formulários compõem o pacote básico de ajuste por casamento com cidadão, e quais são opcionais? <strong>Resposta:</strong> Básico: I-130, I-130A, I-485, I-864 e I-693. Opcionais: I-765 (autorização de trabalho) e I-131 (advance parole).</li>
+<li>O que acontece, em regra, se o cliente viajar para fora dos EUA com o I-485 pendente e sem advance parole? <strong>Resposta:</strong> O pedido de ajuste é, em regra, considerado abandonado. Com histórico de presença ilegal, qualquer viagem exige avaliação prévia do advogado.</li>
+<li>Qual é a consequência da INA 204(c)? <strong>Resposta:</strong> Se o USCIS concluir que a pessoa tentou ou conspirou para casar com o objetivo de fraudar a imigração, nenhuma petição futura pode ser aprovada em favor dela: barreira permanente.</li>
+<li>Casamento celebrado durante processo de deportação: qual padrão de prova a exceção de boa-fé exige? <strong>Resposta:</strong> Prova clara e convincente de que o casamento é verdadeiro (INA 204(g) e 245(e)) <span class="tag chk">CONFERIR NO PM</span>. Caso vai ao advogado.</li>
+<li>A cliente casou nos EUA, mas o divórcio do casamento anterior no Brasil só saiu depois da cerimônia. O que fazer? <strong>Resposta:</strong> Não protocolar. O casamento atual pode não ser válido. Levar ao advogado e usar o conteúdo da Trilha 7 (divórcio) para orientar a regularização.</li>
+</ol>
+<h3>Pontos a conferir no Policy Manual antes de gravar</h3>
+<ul>
+<li>☐ Parte e capítulos do PM, Vol. 6, Parte B, sobre validade do casamento, casamento por procuração e boa-fé.</li>
+<li>☐ Texto do PM sobre a INA 204(c): padrão "prova substancial e probatória" e aplicação a petições antigas não aprovadas.</li>
+<li>☐ Texto do PM sobre INA 204(g) e 245(e): exceção de boa-fé, prova clara e convincente, forma de pedir, competência do juiz de imigração.</li>
+<li>☐ Isenções da 245(c) para parentes imediatos (quais incisos).</li>
+<li>☐ Regra vigente de envio do I-693 junto com o I-485 e prazo de validade da assinatura do médico civil.</li>
+<li>☐ Parte do PM sobre a declaração de sustento (I-864): percentual de 125%, exceção militar, copatrocinador, I-864A.</li>
+<li>☐ Hipóteses de dispensa de entrevista em casos de casamento.</li>
+<li>☐ Abandono do I-485 por viagem sem advance parole e exceções.</li>
+<li>☐ Fim da prorrogação automática do EAD (regra do DHS de 2025) e validade máxima do EAD por I-485 pendente (PM, Vol. 10).</li>
+<li>☐ Proposta de 2025 sobre a regra de carga pública e o que está em vigor na data da gravação.</li>
+</ul></article>
+<nav class="pager"><a href="video-4.1-green-card-familiar-visao-geral.html"><small>← Anterior · 4.1</small>Green card familiar: visão geral</a><a class="next" href="video-4.3-residencia-condicional-i-751.html"><small>Próximo · 4.3 →</small>Residência condicional e o I-751</a></nav></main>
+<footer class="band"><div class="wrap">Material interno da Total Help Immigration Support. Não é aconselhamento jurídico. Versão 1, a conferir no USCIS Policy Manual antes da gravação.</div></footer></body></html>
